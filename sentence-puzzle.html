@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>文パズル — Sentence Puzzle N4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(ellipse at 50% 20%, #1a1030 0%, #0a0518 60%, #04020e 100%);
+  color: #e8e6f0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.jp { font-family: 'Noto Sans JP', 'Noto Serif JP', sans-serif; }
+.jp-serif { font-family: 'Noto Serif JP', serif; }
+
+/* ========== SCREENS ========== */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  padding: 16px;
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.screen.active { display: flex; }
+
+/* ========== START SCREEN ========== */
+#startScreen {
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: 24px 20px;
+}
+.title-block { margin-top: 24px; }
+.title-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 44px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff6b47 0%, #ffd93d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 4px;
+  text-shadow: 0 0 40px rgba(255, 107, 71, 0.3);
+}
+.title-sub {
+  font-size: 12px;
+  color: #8a8398;
+  letter-spacing: 6px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.title-tag {
+  font-size: 11px;
+  color: #4ecdc4;
+  margin-top: 12px;
+  letter-spacing: 2px;
+}
+
+.mode-picker {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+.mode-card {
+  background: rgba(78, 205, 196, 0.06);
+  border: 1.5px solid rgba(78, 205, 196, 0.2);
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+}
+.mode-card:active { transform: scale(0.98); }
+.mode-card.selected {
+  background: rgba(255, 107, 71, 0.1);
+  border-color: #ff6b47;
+  box-shadow: 0 0 20px rgba(255, 107, 71, 0.25);
+}
+.mode-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mode-card-title .jp { font-size: 13px; color: #4ecdc4; }
+.mode-card-desc {
+  font-size: 12px;
+  color: #a8a3b8;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.grammar-picker {
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 12px;
+  display: none;
+}
+.grammar-picker.visible { display: block; }
+.grammar-label {
+  font-size: 11px;
+  color: #8a8398;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  text-align: left;
+}
+.grammar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.grammar-chip {
+  background: rgba(78, 205, 196, 0.08);
+  border: 1px solid rgba(78, 205, 196, 0.25);
+  border-radius: 8px;
+  padding: 8px 6px;
+  font-size: 11px;
+  color: #c8c3d8;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  text-align: center;
+}
+.grammar-chip:active { transform: scale(0.96); }
+.grammar-chip.selected {
+  background: rgba(78, 205, 196, 0.25);
+  border-color: #4ecdc4;
+  color: #fff;
+  font-weight: 600;
+}
+.grammar-chip .cnt { color: #8a8398; font-size: 9px; margin-left: 2px; }
+
+.start-btn {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(135deg, #ff6b47 0%, #ff4757 100%);
+  color: #fff;
+  border: none;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 800;
+  font-family: inherit;
+  letter-spacing: 3px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(255, 107, 71, 0.35);
+  transition: all 0.15s;
+  text-transform: uppercase;
+}
+.start-btn:active { transform: scale(0.97); box-shadow: 0 4px 12px rgba(255, 107, 71, 0.35); }
+.start-btn:disabled { opacity: 0.4; box-shadow: none; }
+
+/* ========== GAME SCREEN ========== */
+#gameScreen {
+  padding: 12px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  gap: 8px;
+}
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  font-size: 12px;
+}
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+}
+.hud-label { font-size: 9px; color: #8a8398; letter-spacing: 2px; text-transform: uppercase; }
+.hud-val { font-size: 18px; font-weight: 800; color: #fff; line-height: 1.1; }
+.hud-val.gold { color: #ffd93d; }
+.hud-val.teal { color: #4ecdc4; }
+.hud-val.danger { color: #ff4757; }
+.hud-timer.warn { animation: pulse-warn 0.6s ease-in-out infinite alternate; }
+@keyframes pulse-warn {
+  from { color: #ff4757; }
+  to { color: #ffd93d; text-shadow: 0 0 10px #ff4757; }
+}
+
+.grammar-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(78, 205, 196, 0.12);
+  border: 1px solid rgba(78, 205, 196, 0.3);
+  border-radius: 999px;
+  font-size: 11px;
+  color: #4ecdc4;
+  letter-spacing: 1px;
+}
+.grammar-tag .jp { font-weight: 700; }
+
+.meaning-box {
+  background: rgba(255, 217, 61, 0.06);
+  border-left: 3px solid #ffd93d;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #ffedb8;
+  font-weight: 500;
+}
+.meaning-box .label {
+  font-size: 9px;
+  color: #ffd93d;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.drop-zone {
+  flex: 0 1 auto;
+  min-height: 90px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-start;
+  align-content: flex-start;
+  transition: border-color 0.2s;
+}
+.drop-zone.correct {
+  border-color: #51cf66;
+  background: rgba(81, 207, 102, 0.08);
+  animation: correct-flash 0.5s ease-out;
+}
+.drop-zone.wrong {
+  border-color: #ff4757;
+  animation: shake 0.4s cubic-bezier(.36,.07,.19,.97);
+}
+@keyframes correct-flash {
+  0% { box-shadow: 0 0 0 0 rgba(81, 207, 102, 0.6); }
+  100% { box-shadow: 0 0 30px 8px rgba(81, 207, 102, 0); }
+}
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(3px); }
+  30%, 50%, 70% { transform: translateX(-5px); }
+  40%, 60% { transform: translateX(5px); }
+}
+
+.drop-slot {
+  min-width: 28px;
+  min-height: 40px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.bank {
+  flex: 1;
+  min-height: 0;
+  background: rgba(255, 107, 71, 0.04);
+  border: 1px solid rgba(255, 107, 71, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: flex-start;
+  overflow-y: auto;
+}
+.bank .empty-msg {
+  width: 100%;
+  text-align: center;
+  color: #6a6378;
+  font-size: 12px;
+  padding: 20px 0;
+  font-style: italic;
+}
+
+.chunk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  min-height: 40px;
+  background: linear-gradient(135deg, #2a1f3d 0%, #1f1830 100%);
+  border: 1.5px solid rgba(255, 107, 71, 0.4);
+  border-radius: 10px;
+  color: #fff;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.15s, background 0.15s;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.chunk:active { transform: scale(0.94); }
+.chunk.placed {
+  background: linear-gradient(135deg, #1e3a5f 0%, #16283f 100%);
+  border-color: rgba(78, 205, 196, 0.5);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 0 12px rgba(78, 205, 196, 0.15);
+}
+.chunk.right-slot {
+  border-color: #51cf66;
+  background: linear-gradient(135deg, #1e3f2a 0%, #162f1f 100%);
+  animation: chunk-glow 0.4s ease-out;
+}
+.chunk.wrong-slot {
+  border-color: #ff4757;
+  background: linear-gradient(135deg, #3f1e28 0%, #2f161c 100%);
+  animation: chunk-shake 0.3s ease-out;
+}
+.chunk.hint-locked {
+  border-color: #ffd93d;
+  background: linear-gradient(135deg, #3f331e 0%, #2f2716 100%);
+  pointer-events: none;
+  opacity: 0.9;
+}
+.chunk.particle-hint {
+  box-shadow: 0 0 0 2px #ffd93d, 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+@keyframes chunk-glow {
+  from { box-shadow: 0 0 24px 4px #51cf66; }
+  to { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+}
+@keyframes chunk-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.action-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.hint-cluster {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+}
+.hint-btn, .skip-btn, .quit-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #c8c3d8;
+  padding: 10px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1;
+}
+.hint-btn:active, .skip-btn:active, .quit-btn:active { transform: scale(0.95); }
+.hint-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.hint-btn .icon { font-size: 16px; }
+.hint-btn .lbl { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: #8a8398; }
+.skip-btn { flex: 0 0 auto; background: rgba(255, 71, 87, 0.08); border-color: rgba(255, 71, 87, 0.25); color: #ff8794; padding: 10px 16px; }
+.quit-btn { flex: 0 0 auto; background: transparent; border-color: rgba(255, 255, 255, 0.08); padding: 10px 12px; }
+
+/* ========== RESULT SCREEN ========== */
+#resultScreen {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+  padding: 24px 20px;
+}
+.result-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffd93d 0%, #ff6b47 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 3px;
+}
+.stats-grid {
+  width: 100%;
+  max-width: 340px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.stat-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px 12px;
+}
+.stat-lbl { font-size: 10px; color: #8a8398; letter-spacing: 2px; text-transform: uppercase; }
+.stat-val { font-size: 26px; font-weight: 800; color: #fff; margin-top: 4px; }
+.stat-val.teal { color: #4ecdc4; }
+.stat-val.gold { color: #ffd93d; }
+.stat-val.green { color: #51cf66; }
+
+.result-btns {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+.result-btns button {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  border: none;
+  text-transform: uppercase;
+}
+.result-btns .primary {
+  background: linear-gradient(135deg, #ff6b47 0%, #ff4757 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(255, 107, 71, 0.3);
+}
+.result-btns .secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #c8c3d8;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.result-btns button:active { transform: scale(0.97); }
+
+/* ========== FLOATING POINTS ========== */
+.float-pts {
+  position: fixed;
+  pointer-events: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  color: #ffd93d;
+  text-shadow: 0 0 12px rgba(255, 217, 61, 0.6);
+  animation: float-up 1.2s ease-out forwards;
+  z-index: 100;
+}
+@keyframes float-up {
+  0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+  20% { transform: translate(-50%, -20px) scale(1.2); opacity: 1; }
+  100% { transform: translate(-50%, -80px) scale(1); opacity: 0; }
+}
+
+/* ========== ANSWER OVERLAY ========== */
+.answer-reveal {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 2, 14, 0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.answer-reveal.show { opacity: 1; pointer-events: auto; }
+.answer-box {
+  background: linear-gradient(135deg, #2a1f3d 0%, #1a1030 100%);
+  border: 1.5px solid rgba(255, 217, 61, 0.4);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 400px;
+  text-align: center;
+}
+.answer-box .lbl { font-size: 11px; color: #ffd93d; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+.answer-box .jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  color: #fff;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+/* combo pulse */
+@keyframes combo-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.3); color: #ffd93d; }
+  100% { transform: scale(1); }
+}
+.combo-pop { animation: combo-pop 0.4s ease-out; }
+</style>
+</head>
+<body>
+
+<!-- ========== START SCREEN ========== -->
+<div id="startScreen" class="screen active">
+  <div class="title-block">
+    <div class="title-jp">文パズル</div>
+    <div class="title-sub">Sentence Puzzle</div>
+    <div class="title-tag">JLPT N4 · GRAMMAR DRILL</div>
+  </div>
+
+  <div class="mode-picker">
+    <button class="mode-card selected" data-mode="grammar" onclick="selectMode('grammar')">
+      <div class="mode-card-title">Grammar Focus <span class="jp">文法特訓</span></div>
+      <div class="mode-card-desc">Pilih grammar point yang mau di-drill. Kalimat difilter sesuai.</div>
+    </button>
+    <button class="mode-card" data-mode="timeattack" onclick="selectMode('timeattack')">
+      <div class="mode-card-title">Time Attack <span class="jp">時間制限</span></div>
+      <div class="mode-card-desc">3 menit. Solve sebanyak mungkin. Mix all grammar. Speed bonus aktif.</div>
+    </button>
+  </div>
+
+  <div id="grammarPicker" class="grammar-picker visible">
+    <div class="grammar-label">Pilih Grammar (multi-select)</div>
+    <div id="grammarGrid" class="grammar-grid"></div>
+  </div>
+
+  <button id="startBtn" class="start-btn" onclick="startGame()">開始 · START</button>
+</div>
+
+<!-- ========== GAME SCREEN ========== -->
+<div id="gameScreen" class="screen">
+  <div class="hud">
+    <div class="hud-item">
+      <div class="hud-label">Score</div>
+      <div id="hudScore" class="hud-val gold">0</div>
+    </div>
+    <div class="hud-item">
+      <div class="hud-label">Combo</div>
+      <div id="hudCombo" class="hud-val teal">×1</div>
+    </div>
+    <div class="hud-item">
+      <div class="hud-label" id="hudRightLabel">Solved</div>
+      <div id="hudRight" class="hud-val">0</div>
+    </div>
+  </div>
+
+  <div id="grammarTag" class="grammar-tag"><span class="jp">文法</span><span id="grammarTagText">—</span></div>
+
+  <div class="meaning-box">
+    <span class="label">Arti · 意味</span>
+    <div id="meaningText">—</div>
+  </div>
+
+  <div id="dropZone" class="drop-zone"></div>
+  <div id="bank" class="bank"></div>
+
+  <div class="action-bar">
+    <div class="hint-cluster">
+      <button class="hint-btn" id="hint1Btn" onclick="useHint(1)">
+        <span class="icon">🔒</span><span class="lbl">First</span>
+      </button>
+      <button class="hint-btn" id="hint2Btn" onclick="useHint(2)">
+        <span class="icon">✨</span><span class="lbl">Particle</span>
+      </button>
+      <button class="hint-btn" id="hint3Btn" onclick="useHint(3)">
+        <span class="icon">👁</span><span class="lbl">Answer</span>
+      </button>
+    </div>
+    <button class="skip-btn" onclick="skipSentence()">Skip</button>
+    <button class="quit-btn" onclick="quitToMenu()">×</button>
+  </div>
+
+  <div id="answerReveal" class="answer-reveal">
+    <div class="answer-box">
+      <div class="lbl">Jawaban · 答え</div>
+      <div id="answerText" class="jp">—</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RESULT SCREEN ========== -->
+<div id="resultScreen" class="screen">
+  <div class="result-title" id="resultTitle">お疲れ様!</div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-lbl">Score</div>
+      <div id="resScore" class="stat-val gold">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Solved</div>
+      <div id="resSolved" class="stat-val green">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Perfect</div>
+      <div id="resPerfect" class="stat-val teal">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Best Combo</div>
+      <div id="resCombo" class="stat-val gold">×1</div>
+    </div>
+  </div>
+
+  <div class="result-btns">
+    <button class="secondary" onclick="quitToMenu()">Menu</button>
+    <button class="primary" onclick="restartGame()">Retry</button>
+  </div>
+</div>
+
+<script>
+// ========== DATASET ==========
+// Field: jp (kalimat lengkap referensi), chunks (urutan bener), distractors (chunk salah mirip),
+// meaning (arti ID), grammar (tag bucket), level (1-6).
+// Convention: partikel gabung sama noun sebelumnya (e.g. "昨日は"), konjugasi verb utuh.
+const SENTENCES = [
+  // ---- particle-basic ----
+  {jp:"昨日は学校で友達に会いました。", meaning:"Kemarin (gue) ketemu temen di sekolah.", chunks:["昨日は","学校で","友達に","会いました。"], distractors:["昨日を","学校に","友達を"], grammar:"particle-basic", level:1},
+  {jp:"母が台所でご飯を作っています。", meaning:"Ibu lagi masak nasi di dapur.", chunks:["母が","台所で","ご飯を","作っています。"], distractors:["母は","台所を","ご飯に"], grammar:"particle-basic", level:1},
+  {jp:"駅から家まで歩いて帰りました。", meaning:"(Gue) jalan pulang dari stasiun ke rumah.", chunks:["駅から","家まで","歩いて","帰りました。"], distractors:["駅まで","家から","走って"], grammar:"particle-basic", level:1},
+  {jp:"本屋で漫画を三冊買いました。", meaning:"(Gue) beli tiga komik di toko buku.", chunks:["本屋で","漫画を","三冊","買いました。"], distractors:["本屋に","漫画が","三本"], grammar:"particle-basic", level:1},
+  {jp:"公園に犬がたくさんいます。", meaning:"Ada banyak anjing di taman.", chunks:["公園に","犬が","たくさん","います。"], distractors:["公園で","犬を","あります。"], grammar:"particle-basic", level:1},
+
+  // ---- kara-node ----
+  {jp:"雨が降ったから学校に行きませんでした。", meaning:"Karena hujan turun, (gue) nggak pergi ke sekolah.", chunks:["雨が","降ったから","学校に","行きませんでした。"], distractors:["雨を","降ったので","学校を"], grammar:"kara-node", level:2},
+  {jp:"時間がないので急いでください。", meaning:"Karena nggak ada waktu, tolong buru-buru.", chunks:["時間が","ないので","急いで","ください。"], distractors:["時間を","ないから","急ぎ"], grammar:"kara-node", level:2},
+  {jp:"風邪をひいたから今日は休みます。", meaning:"Karena kena flu, hari ini (gue) libur.", chunks:["風邪を","ひいたから","今日は","休みます。"], distractors:["風邪が","ひいたので","今日を"], grammar:"kara-node", level:2},
+  {jp:"寒いから窓を閉めてください。", meaning:"Karena dingin, tolong tutup jendelanya.", chunks:["寒いから","窓を","閉めて","ください。"], distractors:["寒いので","窓が","閉めた"], grammar:"kara-node", level:2},
+
+  // ---- te-iru / te-aru ----
+  {jp:"弟は今テレビを見ています。", meaning:"Adik lagi nonton TV sekarang.", chunks:["弟は","今","テレビを","見ています。"], distractors:["弟が","昨日","テレビに"], grammar:"te-iru", level:2},
+  {jp:"部屋の電気がついています。", meaning:"Lampu kamar lagi nyala.", chunks:["部屋の","電気が","ついて","います。"], distractors:["部屋に","電気を","あります。"], grammar:"te-iru", level:2},
+  {jp:"机の上にノートが置いてあります。", meaning:"Ada buku catatan yang (sengaja) diletakkan di atas meja.", chunks:["机の","上に","ノートが","置いてあります。"], distractors:["机が","上で","置いています。"], grammar:"te-aru", level:3},
+  {jp:"ドアが開けてあります。", meaning:"Pintunya (sengaja) dibuka.", chunks:["ドアが","開けて","あります。"], distractors:["ドアを","開いて","います。"], grammar:"te-aru", level:2},
+  {jp:"猫が窓の外を見ています。", meaning:"Kucing lagi ngeliat ke luar jendela.", chunks:["猫が","窓の","外を","見ています。"], distractors:["猫を","窓で","外に"], grammar:"te-iru", level:2},
+
+  // ---- te-oku ----
+  {jp:"明日の会議のために資料を作っておきます。", meaning:"(Gue) siapin materi buat rapat besok.", chunks:["明日の","会議の","ために","資料を","作っておきます。"], distractors:["会議に","ように","資料が","作ってしまいます。"], grammar:"te-oku", level:3},
+  {jp:"お客さんが来る前に部屋を掃除しておきます。", meaning:"Sebelum tamu datang, (gue) bersihin kamar dulu.", chunks:["お客さんが","来る前に","部屋を","掃除しておきます。"], distractors:["お客さんを","来た後で","掃除してしまいます。"], grammar:"te-oku", level:3},
+  {jp:"旅行の前にチケットを買っておいた方がいい。", meaning:"Sebelum liburan, mendingan beli tiket dulu.", chunks:["旅行の","前に","チケットを","買っておいた","方がいい。"], distractors:["旅行を","後で","買ってしまった","方が悪い。"], grammar:"te-oku", level:4},
+
+  // ---- te-shimau ----
+  {jp:"大事な鍵をなくしてしまいました。", meaning:"(Gue) kehilangan kunci penting.", chunks:["大事な","鍵を","なくして","しまいました。"], distractors:["大事に","鍵が","おきました。"], grammar:"te-shimau", level:3},
+  {jp:"宿題を全部忘れてしまった。", meaning:"(Gue) lupa semua PR-nya.", chunks:["宿題を","全部","忘れて","しまった。"], distractors:["宿題が","少し","おいた。"], grammar:"te-shimau", level:3},
+  {jp:"ケーキを一人で食べてしまいました。", meaning:"(Gue) makan cake-nya sendirian sampe habis.", chunks:["ケーキを","一人で","食べて","しまいました。"], distractors:["ケーキが","一緒に","あります。"], grammar:"te-shimau", level:3},
+
+  // ---- conditional-tara ----
+  {jp:"雨が降ったら家にいます。", meaning:"Kalo hujan turun, (gue) di rumah.", chunks:["雨が","降ったら","家に","います。"], distractors:["雨を","降ると","家で"], grammar:"conditional-tara", level:3},
+  {jp:"時間があったら映画を見に行きたい。", meaning:"Kalo ada waktu, (gue) mau nonton film.", chunks:["時間が","あったら","映画を","見に","行きたい。"], distractors:["時間を","あると","映画に","見て"], grammar:"conditional-tara", level:3},
+  {jp:"駅に着いたら電話してください。", meaning:"Kalo udah nyampe stasiun, tolong telpon.", chunks:["駅に","着いたら","電話して","ください。"], distractors:["駅を","着けば","電話が"], grammar:"conditional-tara", level:3},
+
+  // ---- conditional-ba ----
+  {jp:"薬を飲めば元気になります。", meaning:"Kalo minum obat, bakal jadi sehat.", chunks:["薬を","飲めば","元気に","なります。"], distractors:["薬が","飲むと","元気が"], grammar:"conditional-ba", level:3},
+  {jp:"安ければ買います。", meaning:"Kalo murah, (gue) beli.", chunks:["安ければ","買います。"], distractors:["安いと","買っています。"], grammar:"conditional-ba", level:2},
+
+  // ---- conditional-to ----
+  {jp:"春になると桜が咲きます。", meaning:"Kalo (udah) musim semi, sakura mekar.", chunks:["春に","なると","桜が","咲きます。"], distractors:["春が","なったら","桜を"], grammar:"conditional-to", level:3},
+  {jp:"このボタンを押すとドアが開きます。", meaning:"Kalo pencet tombol ini, pintunya kebuka.", chunks:["この","ボタンを","押すと","ドアが","開きます。"], distractors:["その","ボタンが","押せば","開けます。"], grammar:"conditional-to", level:3},
+
+  // ---- conditional-nara ----
+  {jp:"日本に行くなら京都がおすすめです。", meaning:"Kalo (rencana) ke Jepang, gue rekomen Kyoto.", chunks:["日本に","行くなら","京都が","おすすめです。"], distractors:["日本を","行ったら","京都に"], grammar:"conditional-nara", level:4},
+  {jp:"分からないなら先生に聞いてください。", meaning:"Kalo nggak ngerti, tanya ke guru.", chunks:["分からない","なら","先生に","聞いて","ください。"], distractors:["分かった","たら","先生を","聞けば"], grammar:"conditional-nara", level:4},
+
+  // ---- passive ----
+  {jp:"財布を電車で盗まれました。", meaning:"(Gue) dicuri dompet di kereta.", chunks:["財布を","電車で","盗まれ","ました。"], distractors:["財布が","電車に","盗みまし"], grammar:"passive", level:4},
+  {jp:"先生に名前を呼ばれた。", meaning:"(Gue) dipanggil namanya sama guru.", chunks:["先生に","名前を","呼ばれた。"], distractors:["先生が","名前が","呼びました。"], grammar:"passive", level:3},
+  {jp:"友達に笑われて恥ずかしかった。", meaning:"Ditertawakan sama temen, jadi malu.", chunks:["友達に","笑われて","恥ずかしかった。"], distractors:["友達を","笑わせて","恥ずかしいです。"], grammar:"passive", level:4},
+
+  // ---- causative ----
+  {jp:"母は弟に野菜を食べさせました。", meaning:"Ibu maksa adek makan sayur.", chunks:["母は","弟に","野菜を","食べさせ","ました。"], distractors:["母が","弟を","野菜が","食べられ"], grammar:"causative", level:4},
+  {jp:"先生は学生に本を読ませます。", meaning:"Guru nyuruh murid baca buku.", chunks:["先生は","学生に","本を","読ませます。"], distractors:["先生が","学生を","本が","読まれます。"], grammar:"causative", level:4},
+  {jp:"父は私を大学に行かせてくれた。", meaning:"Ayah ngizinin gue kuliah.", chunks:["父は","私を","大学に","行かせて","くれた。"], distractors:["父が","私に","大学を","行かれて","もらった。"], grammar:"causative", level:5},
+
+  // ---- you-ni / tame-ni ----
+  {jp:"日本語が話せるようになりました。", meaning:"(Gue) jadi bisa ngomong bahasa Jepang.", chunks:["日本語が","話せる","ように","なりました。"], distractors:["日本語を","話す","ために","しました。"], grammar:"you-ni", level:3},
+  {jp:"忘れないようにメモを取ります。", meaning:"Biar nggak lupa, (gue) catet.", chunks:["忘れない","ように","メモを","取ります。"], distractors:["忘れた","ために","メモが"], grammar:"you-ni", level:3},
+  {jp:"健康のために毎日運動します。", meaning:"Demi kesehatan, (gue) olahraga tiap hari.", chunks:["健康の","ために","毎日","運動します。"], distractors:["健康を","ように","運動されました。"], grammar:"you-ni", level:3},
+
+  // ---- noni ----
+  {jp:"たくさん勉強したのに試験に落ちた。", meaning:"Padahal udah belajar banyak, tetep aja gagal ujian.", chunks:["たくさん","勉強したのに","試験に","落ちた。"], distractors:["少し","勉強したから","試験を","受かった。"], grammar:"noni", level:4},
+  {jp:"高いのに美味しくない。", meaning:"Padahal mahal, tapi nggak enak.", chunks:["高いのに","美味しくない。"], distractors:["高いから","美味しいです。"], grammar:"noni", level:3}
+];
+
+const GRAMMAR_LABELS = {
+  "particle-basic":  {jp:"助詞", id:"Partikel dasar (は・が・を・に・で)"},
+  "kara-node":       {jp:"から・ので", id:"Sebab (kara / node)"},
+  "te-iru":          {jp:"〜ている", id:"Aspek progresif/state"},
+  "te-aru":          {jp:"〜てある", id:"Preparasi statis"},
+  "te-oku":          {jp:"〜ておく", id:"Persiapan (te-oku)"},
+  "te-shimau":       {jp:"〜てしまう", id:"Selesai/nyesel (te-shimau)"},
+  "conditional-tara":{jp:"〜たら", id:"Conditional tara"},
+  "conditional-ba":  {jp:"〜ば", id:"Conditional ba"},
+  "conditional-to":  {jp:"〜と", id:"Conditional to (natural result)"},
+  "conditional-nara":{jp:"〜なら", id:"Conditional nara (jika topik)"},
+  "passive":         {jp:"受身", id:"Passive (rareru)"},
+  "causative":       {jp:"使役", id:"Causative (saseru)"},
+  "you-ni":          {jp:"〜ように・ために", id:"Purpose (you-ni / tame-ni)"},
+  "noni":            {jp:"〜のに", id:"Contrast (noni)"}
+};
+
+// ========== STATE ==========
+const state = {
+  mode: 'grammar',           // 'grammar' or 'timeattack'
+  selectedGrammar: new Set(),
+  pool: [],
+  currentIdx: -1,
+  current: null,
+  chunks: [],                // {id, text, isDistractor, correctPos}
+  slots: [],                 // chunkId per slot (null if empty)
+  slotCount: 0,
+  score: 0,
+  combo: 0,
+  bestCombo: 0,
+  solved: 0,
+  perfect: 0,
+  mistakesThisSentence: 0,
+  hintsUsedThisSentence: new Set(),
+  hintsLeft: 3,
+  lockedSlot: -1,           // slot index yang di-lock hint tier 1
+  particleHintActive: false,
+  sentenceStartTime: 0,
+  timerInterval: null,
+  timeLeft: 180,
+  attemptedAutoCheck: false
+};
+
+// ========== SCREENS ==========
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ========== START SCREEN ==========
+function renderGrammarPicker() {
+  const grid = document.getElementById('grammarGrid');
+  const counts = {};
+  SENTENCES.forEach(s => counts[s.grammar] = (counts[s.grammar] || 0) + 1);
+  const keys = Object.keys(GRAMMAR_LABELS).filter(k => counts[k]);
+  grid.innerHTML = '';
+  keys.forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'grammar-chip';
+    b.dataset.grammar = k;
+    b.innerHTML = '<span class="jp">' + GRAMMAR_LABELS[k].jp + '</span><span class="cnt">(' + counts[k] + ')</span>';
+    b.onclick = () => toggleGrammar(k, b);
+    grid.appendChild(b);
+  });
+  // preselect all
+  keys.forEach(k => state.selectedGrammar.add(k));
+  grid.querySelectorAll('.grammar-chip').forEach(c => c.classList.add('selected'));
+}
+
+function toggleGrammar(k, btn) {
+  if (state.selectedGrammar.has(k)) {
+    state.selectedGrammar.delete(k);
+    btn.classList.remove('selected');
+  } else {
+    state.selectedGrammar.add(k);
+    btn.classList.add('selected');
+  }
+  document.getElementById('startBtn').disabled = state.mode === 'grammar' && state.selectedGrammar.size === 0;
+}
+
+function selectMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll('.mode-card').forEach(c => {
+    c.classList.toggle('selected', c.dataset.mode === mode);
+  });
+  document.getElementById('grammarPicker').classList.toggle('visible', mode === 'grammar');
+  document.getElementById('startBtn').disabled = mode === 'grammar' && state.selectedGrammar.size === 0;
+}
+
+// ========== GAME START ==========
+function startGame() {
+  // build pool
+  if (state.mode === 'grammar') {
+    state.pool = SENTENCES.filter(s => state.selectedGrammar.has(s.grammar));
+  } else {
+    state.pool = SENTENCES.slice();
+  }
+  state.pool = shuffle(state.pool.slice());
+  state.currentIdx = -1;
+  state.score = 0;
+  state.combo = 0;
+  state.bestCombo = 0;
+  state.solved = 0;
+  state.perfect = 0;
+  state.hintsLeft = 3;
+  updateHUD();
+
+  // HUD label swap
+  document.getElementById('hudRightLabel').textContent = state.mode === 'timeattack' ? 'Time' : 'Solved';
+
+  if (state.mode === 'timeattack') {
+    state.timeLeft = 180;
+    updateTimerDisplay();
+    state.timerInterval = setInterval(tickTimer, 1000);
+  }
+
+  showScreen('gameScreen');
+  nextSentence();
+}
+
+function tickTimer() {
+  state.timeLeft--;
+  updateTimerDisplay();
+  if (state.timeLeft <= 0) {
+    clearInterval(state.timerInterval);
+    endGame();
+  }
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(state.timeLeft / 60);
+  const s = state.timeLeft % 60;
+  const el = document.getElementById('hudRight');
+  el.textContent = m + ':' + String(s).padStart(2, '0');
+  el.classList.toggle('warn', state.timeLeft <= 20);
+  el.classList.toggle('hud-timer', true);
+  el.classList.toggle('danger', state.timeLeft <= 20);
+}
+
+function updateHUD() {
+  document.getElementById('hudScore').textContent = state.score;
+  const comboEl = document.getElementById('hudCombo');
+  comboEl.textContent = '×' + comboMultiplier().toFixed(comboMultiplier() % 1 === 0 ? 0 : 1);
+  if (state.mode !== 'timeattack') {
+    document.getElementById('hudRight').textContent = state.solved;
+    document.getElementById('hudRight').classList.remove('warn', 'danger');
+  }
+  document.getElementById('hint1Btn').disabled = state.hintsLeft <= 0 || state.hintsUsedThisSentence.has(1);
+  document.getElementById('hint2Btn').disabled = state.hintsLeft <= 0 || state.hintsUsedThisSentence.has(2);
+  document.getElementById('hint3Btn').disabled = state.hintsLeft <= 0 || state.hintsUsedThisSentence.has(3);
+}
+
+function comboMultiplier() {
+  if (state.combo >= 20) return 5;
+  if (state.combo >= 10) return 3;
+  if (state.combo >= 6) return 2;
+  if (state.combo >= 3) return 1.5;
+  return 1;
+}
+
+// ========== NEXT SENTENCE ==========
+function nextSentence() {
+  state.currentIdx++;
+  if (state.currentIdx >= state.pool.length) {
+    if (state.mode === 'timeattack') {
+      // reshuffle & continue
+      state.pool = shuffle(state.pool);
+      state.currentIdx = 0;
+    } else {
+      endGame();
+      return;
+    }
+  }
+  state.current = state.pool[state.currentIdx];
+  state.mistakesThisSentence = 0;
+  state.hintsUsedThisSentence = new Set();
+  state.attemptedAutoCheck = false;
+  state.lockedSlot = -1;
+  state.particleHintActive = false;
+  state.sentenceStartTime = Date.now();
+
+  // grammar tag
+  document.getElementById('grammarTagText').textContent = GRAMMAR_LABELS[state.current.grammar].id;
+
+  // meaning
+  document.getElementById('meaningText').textContent = state.current.meaning;
+
+  // build chunks (correct + distractors) then shuffle
+  const correct = state.current.chunks.map((t, i) => ({
+    id: 'c' + i,
+    text: t,
+    isDistractor: false,
+    correctPos: i
+  }));
+  state.slotCount = correct.length;
+  const distractors = (state.current.distractors || []).map((t, i) => ({
+    id: 'd' + i,
+    text: t,
+    isDistractor: true,
+    correctPos: -1
+  }));
+  state.chunks = shuffle(correct.concat(distractors));
+  state.slots = new Array(state.slotCount).fill(null);
+
+  renderDropZone();
+  renderBank();
+  updateHUD();
+}
+
+function renderDropZone() {
+  const dz = document.getElementById('dropZone');
+  dz.innerHTML = '';
+  dz.classList.remove('correct', 'wrong');
+  for (let i = 0; i < state.slotCount; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'drop-slot';
+    slot.dataset.slot = i;
+    const chunkId = state.slots[i];
+    if (chunkId) {
+      const chunk = state.chunks.find(c => c.id === chunkId);
+      const isLocked = (i === state.lockedSlot);
+      const el = renderChunk(chunk, true, isLocked);
+      slot.appendChild(el);
+    }
+    dz.appendChild(slot);
+  }
+  applyParticleHintIfActive();
+}
+
+function renderBank() {
+  const bank = document.getElementById('bank');
+  bank.innerHTML = '';
+  const inSlot = new Set(state.slots.filter(Boolean));
+  const remaining = state.chunks.filter(c => !inSlot.has(c.id));
+  if (remaining.length === 0) {
+    const msg = document.createElement('div');
+    msg.className = 'empty-msg';
+    msg.textContent = 'Semua chunk udah ditaruh — auto-check...';
+    bank.appendChild(msg);
+    return;
+  }
+  remaining.forEach(c => bank.appendChild(renderChunk(c, false, false)));
+  applyParticleHintIfActive();
+}
+
+function renderChunk(chunk, placed, locked) {
+  const el = document.createElement('button');
+  el.className = 'chunk jp' + (placed ? ' placed' : '') + (locked ? ' hint-locked' : '');
+  el.textContent = chunk.text;
+  el.dataset.id = chunk.id;
+  if (!locked) el.onclick = () => onChunkTap(chunk.id, placed);
+  return el;
+}
+
+function applyParticleHintIfActive() {
+  if (!state.particleHintActive) return;
+  const particleRe = /(は|が|を|に|で|と|へ|から|まで|より|の)$/;
+  document.querySelectorAll('.bank .chunk, .drop-zone .chunk').forEach(el => {
+    const c = state.chunks.find(x => x.id === el.dataset.id);
+    if (c && particleRe.test(c.text)) el.classList.add('particle-hint');
+  });
+}
+
+// ========== TAP-TO-PLACE ==========
+function onChunkTap(chunkId, placedInSlot) {
+  if (state.attemptedAutoCheck) return;
+  if (placedInSlot) {
+    // remove from slot
+    const idx = state.slots.indexOf(chunkId);
+    if (idx >= 0) state.slots[idx] = null;
+  } else {
+    // place in first empty slot
+    const emptyIdx = state.slots.indexOf(null);
+    if (emptyIdx < 0) return;
+    state.slots[emptyIdx] = chunkId;
+  }
+  renderDropZone();
+  renderBank();
+  // auto-check if all slots filled
+  if (state.slots.every(s => s !== null)) {
+    state.attemptedAutoCheck = true;
+    setTimeout(checkAnswer, 200);
+  }
+}
+
+// ========== CHECK ==========
+function checkAnswer() {
+  let allCorrect = true;
+  const slotChunks = state.slots.map(id => state.chunks.find(c => c.id === id));
+  slotChunks.forEach((c, i) => {
+    if (c.isDistractor || c.correctPos !== i) allCorrect = false;
+  });
+
+  const dz = document.getElementById('dropZone');
+  if (allCorrect) {
+    dz.classList.add('correct');
+    dz.querySelectorAll('.chunk').forEach(el => el.classList.add('right-slot'));
+    onSolved();
+  } else {
+    dz.classList.add('wrong');
+    // highlight wrong-position chunks
+    slotChunks.forEach((c, i) => {
+      const slotEl = dz.children[i];
+      const chunkEl = slotEl && slotEl.querySelector('.chunk');
+      if (!chunkEl) return;
+      if (c.isDistractor || c.correctPos !== i) {
+        chunkEl.classList.add('wrong-slot');
+      }
+    });
+    state.combo = 0;
+    state.mistakesThisSentence++;
+    updateHUD();
+    // after 900ms, bounce back wrong chunks to bank
+    setTimeout(bounceBackWrong, 900);
+  }
+}
+
+function bounceBackWrong() {
+  const dz = document.getElementById('dropZone');
+  dz.classList.remove('wrong');
+  const slotChunks = state.slots.map(id => state.chunks.find(c => c.id === id));
+  slotChunks.forEach((c, i) => {
+    if (c && (c.isDistractor || c.correctPos !== i)) {
+      state.slots[i] = null;
+    }
+  });
+  state.attemptedAutoCheck = false;
+  renderDropZone();
+  renderBank();
+}
+
+// ========== SOLVED ==========
+function onSolved() {
+  const timeElapsed = (Date.now() - state.sentenceStartTime) / 1000;
+  const isPerfect = state.mistakesThisSentence === 0 && state.hintsUsedThisSentence.size === 0;
+  const usedShowAnswer = state.hintsUsedThisSentence.has(3);
+
+  let base = 100;
+  let bonus = 0;
+  if (isPerfect) bonus += 100;
+  if (timeElapsed < 5) bonus += 100;
+  else if (timeElapsed < 10) bonus += 50;
+
+  const mult = comboMultiplier();
+  const pts = usedShowAnswer ? 0 : Math.round((base + bonus) * mult);
+
+  if (!usedShowAnswer) {
+    state.score += pts;
+    state.combo++;
+    if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+    if (isPerfect) state.perfect++;
+  }
+  state.solved++;
+
+  // combo pulse
+  document.getElementById('hudCombo').classList.remove('combo-pop');
+  void document.getElementById('hudCombo').offsetWidth;
+  document.getElementById('hudCombo').classList.add('combo-pop');
+
+  updateHUD();
+
+  if (pts > 0) showFloatingPoints(pts);
+  setTimeout(nextSentence, 850);
+}
+
+function showFloatingPoints(pts) {
+  const el = document.createElement('div');
+  el.className = 'float-pts';
+  el.textContent = '+' + pts;
+  const dz = document.getElementById('dropZone');
+  const rect = dz.getBoundingClientRect();
+  el.style.left = (rect.left + rect.width / 2) + 'px';
+  el.style.top = (rect.top + rect.height / 2) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1300);
+}
+
+// ========== HINTS ==========
+function useHint(tier) {
+  if (state.hintsLeft <= 0 || state.hintsUsedThisSentence.has(tier)) return;
+  state.hintsLeft--;
+  state.hintsUsedThisSentence.add(tier);
+
+  if (tier === 1) hintFirstChunk();
+  else if (tier === 2) hintParticles();
+  else if (tier === 3) hintShowAnswer();
+
+  updateHUD();
+}
+
+function hintFirstChunk() {
+  const firstCorrect = state.chunks.find(c => !c.isDistractor && c.correctPos === 0);
+  if (!firstCorrect) return;
+  const otherIdx = state.slots.indexOf(firstCorrect.id);
+  if (otherIdx >= 0 && otherIdx !== 0) state.slots[otherIdx] = null;
+  state.slots[0] = firstCorrect.id;
+  state.lockedSlot = 0;
+  renderDropZone();
+  renderBank();
+}
+
+function hintParticles() {
+  state.particleHintActive = true;
+  applyParticleHintIfActive();
+}
+
+function hintShowAnswer() {
+  document.getElementById('answerText').textContent = state.current.jp;
+  const overlay = document.getElementById('answerReveal');
+  overlay.classList.add('show');
+  setTimeout(() => {
+    overlay.classList.remove('show');
+    // auto-fill correct answer and trigger solved (with 0 pts since hint 3 used)
+    autoFillCorrect();
+    state.attemptedAutoCheck = true;
+    setTimeout(checkAnswer, 250);
+  }, 2800);
+}
+
+function autoFillCorrect() {
+  // clear slots
+  state.slots = new Array(state.slotCount).fill(null);
+  // place correct chunks in order
+  state.current.chunks.forEach((text, i) => {
+    const chunk = state.chunks.find(c => !c.isDistractor && c.correctPos === i);
+    if (chunk) state.slots[i] = chunk.id;
+  });
+  renderDropZone();
+  renderBank();
+}
+
+// ========== SKIP / QUIT ==========
+function skipSentence() {
+  state.combo = 0;
+  updateHUD();
+  nextSentence();
+}
+
+function quitToMenu() {
+  if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+  showScreen('startScreen');
+}
+
+function restartGame() {
+  if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+  startGame();
+}
+
+// ========== END GAME ==========
+function endGame() {
+  if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+  document.getElementById('resScore').textContent = state.score;
+  document.getElementById('resSolved').textContent = state.solved;
+  document.getElementById('resPerfect').textContent = state.perfect;
+  document.getElementById('resCombo').textContent = '×' + state.bestCombo;
+  const title = state.mode === 'timeattack' ? '時間切れ!' : 'クリア!';
+  document.getElementById('resultTitle').textContent = title;
+  showScreen('resultScreen');
+}
+
+// ========== UTIL ==========
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ========== INIT ==========
+renderGrammarPicker();
+selectMode('grammar');
+</script>
+</body>
+</html>

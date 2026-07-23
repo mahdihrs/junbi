@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>漢字レイン — Kanji Rain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e17;
+  --surface:#141928;
+  --surface2:#1b2136;
+  --line:#252c45;
+  --text:#e8ecf5;
+  --dim:#6b7391;
+  --orange:#ff6b47;
+  --teal:#4ecdc4;
+  --gold:#ffd93d;
+  --red:#ff4757;
+  --green:#51cf66;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(ellipse 120% 60% at 50% -10%, rgba(78,205,196,0.07), transparent 60%),
+                   radial-gradient(ellipse 100% 50% at 50% 115%, rgba(255,107,71,0.06), transparent 60%);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  user-select:none;-webkit-user-select:none;
+  touch-action:manipulation;
+}
+button{font-family:inherit;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+#app{
+  height:100dvh;height:100vh;height:100dvh;
+  max-width:520px;margin:0 auto;
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+}
+#app.shake{animation:shake .38s ease}
+@keyframes shake{
+  0%,100%{transform:translate(0,0)}
+  15%{transform:translate(-7px,3px)}30%{transform:translate(6px,-4px)}
+  45%{transform:translate(-5px,2px)}60%{transform:translate(4px,-2px)}
+  75%{transform:translate(-2px,1px)}
+}
+@media (prefers-reduced-motion:reduce){
+  #app.shake{animation:none}
+}
+
+/* ---------- HUD ---------- */
+#hud{
+  display:flex;align-items:center;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;
+  background:linear-gradient(to bottom, rgba(11,14,23,0.95), rgba(11,14,23,0.6));
+  position:relative;z-index:5;
+}
+#lives{display:flex;gap:3px;font-size:17px;letter-spacing:1px}
+#lives span{color:var(--red);text-shadow:0 0 8px rgba(255,71,87,0.7);transition:opacity .2s}
+#lives span.lost{color:#3a4056;text-shadow:none}
+#combo{
+  font-weight:800;font-size:14px;color:var(--gold);
+  min-width:64px;text-align:center;opacity:.35;transition:opacity .15s;
+}
+#combo.on{opacity:1;text-shadow:0 0 10px rgba(255,217,61,0.5)}
+#combo .streak{font-size:10px;color:var(--dim);font-weight:600;display:block;line-height:1.1}
+#combo.on .streak{color:rgba(255,217,61,0.7)}
+body.blaze #combo{
+  background:linear-gradient(90deg,var(--gold),var(--orange),var(--red),var(--gold));
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:blazeflow 1.2s linear infinite;
+}
+@keyframes blazeflow{to{background-position:300% 0}}
+#score{
+  margin-left:auto;font-weight:800;font-size:19px;color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+#score small{font-size:9px;font-weight:600;color:var(--dim);display:block;text-align:right;letter-spacing:1.5px}
+.hbtn{
+  width:34px;height:34px;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface);color:var(--dim);font-size:15px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.hbtn:active{background:var(--surface2)}
+#chips{
+  position:absolute;top:100%;left:0;right:0;
+  display:flex;gap:6px;justify-content:center;padding-top:6px;pointer-events:none;
+}
+.chip{
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;
+  background:rgba(20,25,40,0.9);border:1px solid var(--line);
+  display:none;font-variant-numeric:tabular-nums;
+}
+.chip.show{display:block}
+#chipSlow{color:var(--teal);border-color:rgba(78,205,196,0.4)}
+#chipShield{color:var(--gold);border-color:rgba(255,217,61,0.4)}
+
+/* ---------- FIELD ---------- */
+#field{flex:1;position:relative;overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+body.slowmo #field{background:radial-gradient(ellipse at 50% 40%, rgba(78,205,196,0.08), transparent 70%)}
+
+.kanji{
+  position:absolute;top:0;left:0;
+  font-family:'Noto Sans JP',sans-serif;font-weight:900;
+  font-size:34px;line-height:1;color:var(--text);
+  text-shadow:0 0 14px rgba(78,205,196,0.55),0 0 34px rgba(78,205,196,0.25);
+  will-change:transform;z-index:3;white-space:nowrap;
+  transition:color .2s;
+}
+.kanji.target{
+  color:#fff;
+  text-shadow:0 0 12px rgba(255,107,71,0.9),0 0 30px rgba(255,107,71,0.5),0 0 60px rgba(255,107,71,0.3);
+}
+.kanji.target::after{
+  content:"";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);
+  border-left:6px solid transparent;border-right:6px solid transparent;
+  border-top:7px solid var(--orange);
+  filter:drop-shadow(0 0 5px rgba(255,107,71,0.8));
+}
+.kanji.urgent{animation:urgentPulse .45s ease-in-out infinite alternate}
+@keyframes urgentPulse{
+  from{text-shadow:0 0 12px rgba(255,71,87,0.9),0 0 30px rgba(255,71,87,0.5)}
+  to{text-shadow:0 0 20px rgba(255,71,87,1),0 0 55px rgba(255,71,87,0.8)}
+}
+.kanji.boss{
+  font-size:58px;
+  text-shadow:0 0 18px rgba(255,217,61,0.8),0 0 50px rgba(255,217,61,0.4);
+}
+.kanji.boss.target{
+  text-shadow:0 0 18px rgba(255,217,61,1),0 0 50px rgba(255,217,61,0.6),0 0 90px rgba(255,107,71,0.4);
+}
+.kanji.boss::before{
+  content:"BOSS";position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  font-family:'Inter',sans-serif;font-size:9px;font-weight:800;letter-spacing:2px;
+  color:var(--gold);
+}
+.kanji.reading-hint{
+  display:block;font-family:'Inter',sans-serif;font-weight:600;
+  font-size:11px;letter-spacing:2px;color:var(--dim);
+  text-shadow:none;margin-top:4px;text-align:center;opacity:.6;
+}
+.kanji.mode-reverse{
+  font-family:'Inter',sans-serif;font-weight:800;font-size:19px;
+  letter-spacing:.3px;line-height:1.2;text-align:center;
+  max-width:220px;white-space:normal;
+  text-shadow:0 0 12px rgba(78,205,196,0.5),0 0 26px rgba(78,205,196,0.22);
+}
+.kanji.mode-reverse.boss{font-size:28px;max-width:280px;line-height:1.15}
+.kanji.mode-reverse.target::after{bottom:-11px}
+
+.power{
+  position:absolute;top:0;left:0;width:52px;height:52px;margin-left:-26px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:24px;cursor:pointer;z-index:4;will-change:transform;
+  background:radial-gradient(circle at 35% 30%, rgba(78,205,196,0.35), rgba(20,25,40,0.9));
+  border:2px solid var(--teal);
+  box-shadow:0 0 16px rgba(78,205,196,0.6),inset 0 0 10px rgba(78,205,196,0.2);
+  animation:powerSpin 3s linear infinite;
+}
+@keyframes powerSpin{
+  0%,100%{box-shadow:0 0 12px rgba(78,205,196,0.5),inset 0 0 8px rgba(78,205,196,0.2)}
+  50%{box-shadow:0 0 24px rgba(78,205,196,0.9),inset 0 0 14px rgba(78,205,196,0.35)}
+}
+
+.float-pts{
+  position:absolute;z-index:4;pointer-events:none;
+  font-weight:800;font-size:17px;color:var(--gold);
+  text-shadow:0 0 10px rgba(255,217,61,0.7);
+  animation:floatUp .85s ease-out forwards;white-space:nowrap;transform:translateX(-50%);
+}
+.float-pts.bad{color:var(--red);text-shadow:0 0 10px rgba(255,71,87,0.7)}
+.float-pts.pw{color:var(--teal);text-shadow:0 0 10px rgba(78,205,196,0.7)}
+@keyframes floatUp{
+  0%{opacity:0;margin-top:0}
+  15%{opacity:1}
+  100%{opacity:0;margin-top:-56px}
+}
+
+#dangerLine{
+  position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;
+  background:linear-gradient(90deg,transparent,var(--red) 15%,var(--red) 85%,transparent);
+  box-shadow:0 0 12px rgba(255,71,87,0.8),0 0 30px rgba(255,71,87,0.4);
+  animation:lineBreathe 2s ease-in-out infinite;
+}
+@keyframes lineBreathe{
+  0%,100%{opacity:.75}50%{opacity:1}
+}
+#dangerLabel{
+  position:absolute;right:10px;bottom:8px;z-index:3;
+  font-family:'Noto Sans JP',sans-serif;font-size:10px;font-weight:700;
+  color:rgba(255,71,87,0.65);letter-spacing:4px;pointer-events:none;
+}
+
+#announce{
+  position:absolute;top:34%;left:0;right:0;text-align:center;z-index:6;
+  font-weight:800;font-size:26px;letter-spacing:3px;color:var(--gold);
+  text-shadow:0 0 20px rgba(255,217,61,0.8);
+  opacity:0;pointer-events:none;transform:scale(.8);
+}
+#announce.show{animation:announcePop 1.15s ease forwards}
+@keyframes announcePop{
+  0%{opacity:0;transform:scale(.7)}
+  18%{opacity:1;transform:scale(1.08)}
+  30%{transform:scale(1)}
+  80%{opacity:1}
+  100%{opacity:0;transform:scale(1.05)}
+}
+
+/* ---------- ANSWER PAD ---------- */
+#pad{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;
+  padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 14px);
+  background:linear-gradient(to top, rgba(11,14,23,0.98), rgba(11,14,23,0.75));
+  position:relative;z-index:5;
+}
+.ans{
+  min-height:58px;border-radius:13px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);font-size:15px;font-weight:600;
+  padding:8px 10px;cursor:pointer;
+  transition:transform .08s, background .12s, border-color .12s, opacity .15s;
+  line-height:1.25;
+}
+.ans.jp{
+  font-family:'Noto Sans JP',sans-serif;font-weight:700;
+  font-size:22px;letter-spacing:.5px;
+}
+.ans:active{transform:scale(.96)}
+.ans.good{background:rgba(81,207,102,0.18);border-color:var(--green);color:var(--green)}
+.ans.bad{background:rgba(255,71,87,0.18);border-color:var(--red);color:var(--red)}
+#pad.locked .ans{opacity:.45;pointer-events:none}
+#pad.empty .ans{opacity:.3;pointer-events:none}
+
+/* ---------- OVERLAYS ---------- */
+.overlay{
+  position:absolute;inset:0;z-index:20;
+  background:rgba(11,14,23,0.92);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:28px;gap:0;
+}
+.overlay.hidden{display:none}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:5px;color:var(--teal);margin-bottom:10px}
+.title-jp{
+  font-family:'Noto Sans JP',sans-serif;font-weight:900;font-size:52px;line-height:1.15;
+  color:#fff;
+  text-shadow:0 0 18px rgba(255,107,71,0.8),0 0 55px rgba(255,107,71,0.35);
+  margin-bottom:6px;
+}
+.title-sub{color:var(--dim);font-size:13px;margin-bottom:26px}
+.howto{
+  font-size:13px;color:var(--dim);line-height:1.75;margin-bottom:26px;max-width:300px;
+}
+.howto b{color:var(--text);font-weight:600}
+.howto .hl{color:var(--orange);font-weight:700}
+.bigbtn{
+  min-width:220px;padding:16px 30px;border-radius:15px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--orange),#ff8f47);
+  color:#160905;font-size:17px;font-weight:800;letter-spacing:1px;
+  box-shadow:0 0 26px rgba(255,107,71,0.45);
+  transition:transform .1s;
+}
+.bigbtn:active{transform:scale(.96)}
+.stats-row{
+  display:flex;gap:22px;justify-content:center;margin-top:26px;flex-wrap:wrap;
+}
+.stat .num{font-weight:800;font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat .lbl{font-size:10px;font-weight:600;letter-spacing:1.5px;color:var(--dim);margin-top:2px}
+.mini-toggle{
+  margin-top:24px;background:none;border:1px solid var(--line);border-radius:10px;
+  color:var(--dim);font-size:13px;padding:9px 16px;cursor:pointer;
+}
+.mode-select{
+  display:flex;gap:6px;margin:-6px 0 22px;flex-wrap:wrap;justify-content:center;
+}
+.mode-pill{
+  background:var(--surface);border:1px solid var(--line);color:var(--dim);
+  padding:8px 13px;border-radius:22px;font-size:11px;font-weight:700;
+  letter-spacing:1.2px;cursor:pointer;transition:all .15s;
+  font-family:inherit;
+}
+.mode-pill .jp{
+  font-family:'Noto Sans JP',sans-serif;font-weight:800;margin-right:6px;font-size:13px;
+}
+.mode-pill.active{
+  background:rgba(255,107,71,0.15);border-color:var(--orange);color:var(--orange);
+  box-shadow:0 0 14px rgba(255,107,71,0.28);
+}
+.mode-badge{
+  display:inline-block;font-family:'Noto Sans JP',sans-serif;
+  font-size:11px;font-weight:800;letter-spacing:2px;
+  padding:3px 10px;border-radius:12px;
+  background:rgba(78,205,196,0.14);border:1px solid rgba(78,205,196,0.4);
+  color:var(--teal);margin-left:8px;vertical-align:middle;
+}
+
+#newRecord{
+  display:none;font-weight:800;font-size:13px;letter-spacing:2px;color:var(--gold);
+  background:rgba(255,217,61,0.12);border:1px solid rgba(255,217,61,0.5);
+  border-radius:20px;padding:6px 16px;margin-bottom:16px;
+  animation:recordPulse 1s ease infinite alternate;
+}
+#newRecord.show{display:block}
+@keyframes recordPulse{
+  from{box-shadow:0 0 8px rgba(255,217,61,0.3)}
+  to{box-shadow:0 0 22px rgba(255,217,61,0.7)}
+}
+#finalScore{
+  font-weight:800;font-size:56px;color:#fff;line-height:1;
+  text-shadow:0 0 22px rgba(255,217,61,0.5);
+  font-variant-numeric:tabular-nums;margin-bottom:4px;
+}
+#overStats{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;margin:22px 0 28px;
+}
+#overStats .num{font-size:17px}
+
+#pauseOverlay .title-jp{font-size:38px}
+
+/* ---------- COMBO MILESTONE FLASH ---------- */
+#milestone{
+  position:absolute;inset:0;z-index:7;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 45%, rgba(255,217,61,0.28), transparent 55%);
+}
+#milestone.show{animation:msFlash 1.15s ease forwards}
+#milestone .ms-jp{
+  font-family:'Noto Sans JP',sans-serif;font-weight:900;
+  font-size:58px;letter-spacing:6px;line-height:1;
+  color:#fff;
+  text-shadow:0 0 22px rgba(255,217,61,0.95),0 0 55px rgba(255,107,71,0.6),0 0 90px rgba(255,71,87,0.4);
+}
+#milestone .ms-sub{
+  margin-top:14px;font-weight:800;font-size:13px;letter-spacing:5px;color:var(--gold);
+  text-shadow:0 0 12px rgba(255,217,61,0.7);
+}
+@keyframes msFlash{
+  0%{opacity:0;transform:scale(.55)}
+  15%{opacity:1;transform:scale(1.15)}
+  32%{transform:scale(1)}
+  80%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.08)}
+}
+@media (prefers-reduced-motion:reduce){
+  #milestone.show{animation:msFlashLite .9s ease forwards}
+  @keyframes msFlashLite{0%{opacity:0}20%{opacity:1}85%{opacity:1}100%{opacity:0}}
+}
+
+/* ---------- BELT PROMOTION ---------- */
+#promotion{
+  position:absolute;inset:0;z-index:8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 45%, rgba(255,107,71,0.32), transparent 60%),
+             linear-gradient(180deg, rgba(11,14,23,0.6), rgba(11,14,23,0.75));
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+#promotion.show{animation:promoFlash 1.6s ease forwards}
+#promotion .p-eyebrow{
+  font-family:'Noto Sans JP',sans-serif;font-weight:800;
+  font-size:14px;letter-spacing:8px;color:var(--orange);
+  text-shadow:0 0 14px rgba(255,107,71,0.7);margin-bottom:14px;
+}
+#promotion .p-jp{
+  font-family:'Noto Sans JP',sans-serif;font-weight:900;
+  font-size:88px;line-height:1;
+}
+#promotion .p-label{
+  margin-top:16px;font-weight:800;font-size:13px;letter-spacing:6px;color:#fff;
+  opacity:.85;
+}
+@keyframes promoFlash{
+  0%{opacity:0;transform:scale(.7)}
+  12%{opacity:1;transform:scale(1.08)}
+  22%{transform:scale(1)}
+  85%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.05)}
+}
+@media (prefers-reduced-motion:reduce){
+  #promotion.show{animation:promoLite 1.4s ease forwards}
+  @keyframes promoLite{0%{opacity:0}18%{opacity:1}85%{opacity:1}100%{opacity:0}}
+}
+
+/* ---------- REVIEW CARDS (game over) ---------- */
+.review-wrap{display:none;flex-direction:column;gap:8px;max-width:340px;width:100%;margin:0 0 24px}
+.review-wrap.show{display:flex}
+.review-hd{
+  font-size:10px;letter-spacing:2.5px;font-weight:700;color:var(--dim);
+  text-align:left;padding:0 4px 4px;
+}
+.review-list{display:flex;flex-direction:column;gap:6px}
+.rev{
+  display:flex;align-items:center;gap:12px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:11px;padding:9px 12px;text-align:left;
+}
+.rev .rk{
+  font-family:'Noto Sans JP',sans-serif;font-weight:900;
+  font-size:22px;color:var(--orange);
+  min-width:64px;flex-shrink:0;line-height:1.1;
+  text-shadow:0 0 10px rgba(255,107,71,0.35);
+}
+.rev .rtxt{flex:1;min-width:0}
+.rev .rr{
+  font-family:'Noto Sans JP',sans-serif;font-weight:700;
+  font-size:13px;color:var(--teal);
+}
+.rev .rm{font-size:12px;color:var(--dim);margin-top:2px;line-height:1.35}
+.rev.tts{cursor:pointer;transition:background .12s, border-color .12s}
+.rev.tts:active{background:var(--surface2);border-color:var(--teal)}
+.rev-spk{
+  flex-shrink:0;width:34px;height:34px;border-radius:50%;
+  background:rgba(78,205,196,0.12);border:1px solid rgba(78,205,196,0.35);
+  color:var(--teal);font-size:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .1s, background .12s;
+}
+.rev-spk:active{transform:scale(.9);background:rgba(78,205,196,0.22)}
+.rev-spk.play{animation:spkPulse .55s ease}
+@keyframes spkPulse{
+  0%{box-shadow:0 0 0 0 rgba(78,205,196,0.6)}
+  100%{box-shadow:0 0 0 14px rgba(78,205,196,0)}
+}
+
+/* ---------- BELT EARNED (game over) ---------- */
+#beltEarned{
+  display:none;margin:-8px 0 20px;
+  font-size:13px;letter-spacing:2px;font-weight:700;color:var(--dim);
+}
+#beltEarned.show{display:block}
+#beltEarned .be-jp{
+  font-family:'Noto Sans JP',sans-serif;font-weight:900;font-size:18px;
+  margin-right:8px;vertical-align:middle;
+}
+
+/* ---------- PEAK BELT stat pill ---------- */
+#stBelt.jp{font-family:'Noto Sans JP',sans-serif;font-size:16px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div id="hud">
+    <div id="lives" aria-label="nyawa"><span>&#9829;</span><span>&#9829;</span><span>&#9829;</span></div>
+    <div id="combo"><span id="comboMult">&times;1</span><span class="streak" id="comboStreak">combo</span></div>
+    <div id="score">0<small>SCORE</small></div>
+    <button class="hbtn" id="btnPause" aria-label="pause">&#10073;&#10073;</button>
+    <button class="hbtn" id="btnMute" aria-label="suara"></button>
+    <div id="chips">
+      <div class="chip" id="chipSlow">&#9203; SLOW <span id="slowT">5</span>s</div>
+      <div class="chip" id="chipShield">&#128737;&#65039; SHIELD</div>
+    </div>
+  </div>
+
+  <div id="field">
+    <canvas id="fx"></canvas>
+    <div id="dangerLine"></div>
+    <div id="dangerLabel">危険</div>
+    <div id="announce"></div>
+    <div id="milestone"></div>
+    <div id="promotion"></div>
+  </div>
+
+  <div id="pad" class="empty">
+    <button class="ans" data-i="0">&hellip;</button>
+    <button class="ans" data-i="1">&hellip;</button>
+    <button class="ans" data-i="2">&hellip;</button>
+    <button class="ans" data-i="3">&hellip;</button>
+  </div>
+
+  <!-- START -->
+  <div class="overlay" id="startOverlay">
+    <div class="eyebrow">KANJI RAIN &middot; N4</div>
+    <div class="title-jp">漢字<br>レイン</div>
+    <div class="title-sub" id="startSub">Meaning Rain &mdash; tap arti sebelum jatuh</div>
+    <div class="mode-select" id="modeSelect">
+      <button class="mode-pill" data-mode="meaning"><span class="jp">意味</span>MEANING</button>
+      <button class="mode-pill" data-mode="reading"><span class="jp">読み</span>READING</button>
+      <button class="mode-pill" data-mode="reverse"><span class="jp">逆</span>REVERSE</button>
+      <button class="mode-pill" data-mode="chaos"><span class="jp">混沌</span>CHAOS</button>
+    </div>
+    <div class="mode-select" id="levelSelect">
+      <button class="mode-pill" data-level="all"><span class="jp">全部</span>ALL</button>
+      <button class="mode-pill" data-level="n4"><span class="jp">四級</span>N4</button>
+    </div>
+    <div class="howto" id="startHow">
+      Kanji turun dari atas. Tap <b>arti</b> dari kanji yang ditandai <span class="hl">&#9660; oranye</span> (paling deket garis merah).<br>
+      Salah atau kelewatan = <b>-1 nyawa</b>.<br>
+      Jawab cepet = poin gede. Jaga <b>combo</b>-mu!
+    </div>
+    <button class="bigbtn" id="btnStart">&#9654;&#xFE0E; MULAI</button>
+    <div class="stats-row">
+      <div class="stat"><div class="num" id="stHigh">0</div><div class="lbl">HIGH SCORE</div></div>
+      <div class="stat"><div class="num" id="stCombo">0</div><div class="lbl">BEST COMBO</div></div>
+      <div class="stat"><div class="num" id="stGames">0</div><div class="lbl">TOTAL MAIN</div></div>
+      <div class="stat"><div class="num jp" id="stBelt">白帯</div><div class="lbl">PEAK BELT</div></div>
+    </div>
+    <button class="mini-toggle" id="btnMute2"></button>
+  </div>
+
+  <!-- GAME OVER -->
+  <div class="overlay hidden" id="overOverlay">
+    <div class="eyebrow">GAME OVER</div>
+    <div id="newRecord">&#9889; NEW RECORD!</div>
+    <div id="finalScore">0</div>
+    <div class="title-sub">SCORE</div>
+    <div id="overStats">
+      <div class="stat"><div class="num" id="ovCombo">0</div><div class="lbl">MAX COMBO</div></div>
+      <div class="stat"><div class="num" id="ovAcc">0%</div><div class="lbl">AKURASI</div></div>
+      <div class="stat"><div class="num" id="ovWords">0</div><div class="lbl">KANJI PECAH</div></div>
+      <div class="stat"><div class="num" id="ovTime">0s</div><div class="lbl">BERTAHAN</div></div>
+    </div>
+    <div id="beltEarned"></div>
+    <div id="reviewWrap" class="review-wrap">
+      <div class="review-hd">&#9998; REVIEW &mdash; kanji yang lolos/salah</div>
+      <div id="reviewList" class="review-list"></div>
+    </div>
+    <button class="bigbtn" id="btnRetry">&#8635; MAIN LAGI</button>
+  </div>
+
+  <!-- PAUSE -->
+  <div class="overlay hidden" id="pauseOverlay">
+    <div class="title-jp">一時停止</div>
+    <div class="title-sub">Game di-pause</div>
+    <button class="bigbtn" id="btnResume">&#9654;&#xFE0E; LANJUT</button>
+    <button class="mini-toggle" id="btnHome">&#8962; HOME (keluar run)</button>
+  </div>
+
+</div>
+
+<script>
+'use strict';
+
+/* ================= DATA ================= */
+/* VOCAB_START — auto-generated from vocab-n4.json via sync-vocab.js. Do not edit by hand. */
+const VOCAB = [
+  {k:"たった今",r:"たったいま",m:"just (now)"},
+  {k:"今にも",r:"いまにも",m:"at any time, at any moment"},
+  {k:"もう直ぐ",r:"もうすぐ",m:"soon; shortly; before long; nearly; almost"},
+  {k:"さっき",r:"さっき",m:"just now, a while ago"},
+  {k:"この頃",r:"このごろ",m:"recently, these days"},
+  {k:"最近",r:"さいきん",m:"recently"},
+  {k:"この間",r:"このあいだ",m:"just a while ago"},
+  {k:"今度",r:"こんど",m:"recently; lately; the other day. | next time; another time; shortly; soon."},
+  {k:"何時でも",r:"いつでも",m:"any time"},
+  {k:"何時か",r:"いつか",m:"some time, some day"},
+  {k:"将来",r:"しょうらい",m:"future"},
+  {k:"昔",r:"むかし",m:"past, a long time ago"},
+  {k:"ある日",r:"あるひ",m:"one day"},
+  {k:"昼間",r:"ひるま",m:"daytime, day"},
+  {k:"夕方",r:"ゆうがた",m:"evening"},
+  {k:"夜中",r:"よなか",m:"late night"},
+  {k:"明日",r:"あす",m:"tomorrow"},
+  {k:"一昨日",r:"おととい",m:"the day before yesterday"},
+  {k:"夕べ",r:"ゆうべ",m:"evening, last night"},
+  {k:"今夜",r:"こんや",m:"tonight"},
+  {k:"今月",r:"こんげつ",m:"this month"},
+  {k:"再来週",r:"さらいしゅう",m:"the week after next"},
+  {k:"再来月",r:"さらいげつ",m:"the month after next"},
+  {k:"再来年",r:"さらいねん",m:"the year after next"},
+  {k:"一昨年",r:"おととし",m:"the year before last"},
+  {k:"毎週",r:"まいしゅう",m:"every week"},
+  {k:"毎月",r:"まいつき",m:"every month"},
+  {k:"毎年",r:"まいとし",m:"every year"},
+  {k:"平日",r:"へいじつ",m:"weekday"},
+  {k:"最初",r:"さいしょ",m:"first"},
+  {k:"最中",r:"さいちゅう",m:"in the middle (of doing ~)"},
+  {k:"最後",r:"さいご",m:"last"},
+  {k:"先に",r:"さきに",m:"first, before, ahead of"},
+  {k:"夫",r:"おっと",m:"husband"},
+  {k:"妻",r:"つま",m:"wife"},
+  {k:"両親",r:"りょうしん",m:"parents"},
+  {k:"息子",r:"むすこ",m:"son"},
+  {k:"娘",r:"むすめ",m:"daughter"},
+  {k:"お子さん",r:"おこさん",m:"child, children"},
+  {k:"祖父",r:"そふ",m:"grandfather"},
+  {k:"祖母",r:"そぼ",m:"grandmother"},
+  {k:"孫",r:"まご",m:"grandchild"},
+  {k:"叔父",r:"おじ",m:"uncle"},
+  {k:"叔母",r:"おば",m:"aunt"},
+  {k:"親戚",r:"しんせき",m:"relatives"},
+  {k:"ペット",r:"ペット",m:"pet"},
+  {k:"似る",r:"にる",m:"to look similar to, to resemble"},
+  {k:"心配を掛ける",r:"しんぱいをかける",m:"to cause someone to worry."},
+  {k:"叱る",r:"しかる",m:"to scold"},
+  {k:"褒める",r:"ほめる",m:"to praise"},
+  {k:"飼う",r:"かう",m:"to own, to have"},
+  {k:"アパート",r:"アパート",m:"apartment"},
+  {k:"マンション",r:"マンション",m:"condominium"},
+  {k:"家賃",r:"やちん",m:"rent"},
+  {k:"管理人",r:"かんりにん",m:"administrator; manager; concierge; caretaker; custodian"},
+  {k:"住所",r:"じゅうしょ",m:"address"},
+  {k:"建てる",r:"たてる",m:"to build/to raise"},
+  {k:"建つ",r:"たつ",m:"to be built"},
+  {k:"立てる",r:"たてる",m:"to stand (something)"},
+  {k:"立つ",r:"たつ",m:"to stand (up)"},
+  {k:"引っ越し",r:"ひっこし＜する＞",m:"moving"},
+  {k:"移す",r:"うつす",m:"to move/to relocate (something)"},
+  {k:"移る",r:"うつる",m:"to move/to relocate"},
+  {k:"自宅",r:"じたく",m:"one's home"},
+  {k:"お宅",r:"おたく",m:"residence"},
+  {k:"訪問",r:"ほうもん＜する＞",m:"visit"},
+  {k:"招待",r:"しょうたい＜する＞",m:"invitation"},
+  {k:"近所",r:"きんじょ",m:"nearby area, neighborhood"},
+  {k:"周り",r:"まわり",m:"around"},
+  {k:"玄関",r:"げんかん",m:"entranceway"},
+  {k:"入り口",r:"いりぐち",m:"entrance"},
+  {k:"鍵を掛ける",r:"かぎをかける",m:"to lock (a door, etc.)"},
+  {k:"鍵が掛かる",r:"かぎがかかる",m:"to be locked"},
+  {k:"壁",r:"かべ",m:"wall"},
+  {k:"廊下",r:"ろうか",m:"hallway"},
+  {k:"台所",r:"だいどころ",m:"kitchen"},
+  {k:"水道",r:"すいどう",m:"water supply, tap"},
+  {k:"ガス",r:"ガス",m:"gas"},
+  {k:"和室",r:"わしつ",m:"Japanese Room"},
+  {k:"畳",r:"たたみ",m:"tatami mat, Japanese straw floor covering"},
+  {k:"押し入れ",r:"おしいれ",m:"closet"},
+  {k:"布団",r:"ふとん",m:"futon, bed mat"},
+  {k:"硝子",r:"がらす",m:"glass"},
+  {k:"カーテン",r:"カーテン",m:"curtain"},
+  {k:"隅",r:"すみ",m:"corner, nook"},
+  {k:"家具",r:"かぐ",m:"furniture"},
+  {k:"棚",r:"たな",m:"shelf"},
+  {k:"組み立てる",r:"くみたてる",m:"to assemble"},
+  {k:"引き出し",r:"引きひきだし",m:"drawer"},
+  {k:"片付ける",r:"かたづける",m:"to clean up"},
+  {k:"片付く",r:"かたづく",m:"to be cleaned up"},
+  {k:"整理",r:"せいり＜する＞",m:"organization"},
+  {k:"動かす",r:"うごかす",m:"to move, to make move"},
+  {k:"動く",r:"うごく",m:"to move"},
+  {k:"花瓶",r:"かびん",m:"flower vase"},
+  {k:"カレンダー",r:"カレンダー",m:"calendar"},
+  {k:"ポスター",r:"ポスター",m:"poster"},
+  {k:"飾る",r:"かざる",m:"to decorate"},
+  {k:"貼る",r:"はる",m:"to post"},
+  {k:"絵を掛ける",r:"えをかける",m:"to put/hang up (a picture)"},
+  {k:"（カレンダーが）掛かる",r:"かかる",m:"to hang/to be hung (a calendar)"},
+  {k:"椅子に掛ける",r:"（いすに）かける",m:"to sit (in a chair)"},
+  {k:"暖房",r:"だんぼう",m:"heater"},
+  {k:"上げる",r:"あげる",m:"to raise/to increase | to give"},
+  {k:"電源",r:"でんげん",m:"(electrical) power outlet"},
+  {k:"電気を付ける",r:"（でんきを）つける",m:"to turn on (a light)"},
+  {k:"テレビがつく",r:"（テレビが）つく",m:"to be on (the TV)"},
+  {k:"消す",r:"けす",m:"to turn off"},
+  {k:"消える",r:"きえる",m:"to be turned off"},
+  {k:"起きる",r:"おきる",m:"to get up/to wake up"},
+  {k:"起こす",r:"おこす",m:"to make get up/to wake (someone) up"},
+  {k:"早起き",r:"はやおき＜する＞",m:"waking up early"},
+  {k:"寝坊",r:"ねぼう＜する＞",m:"sleeping in"},
+  {k:"磨く",r:"みがく",m:"to brush/to polish"},
+  {k:"携帯",r:"けいたい",m:"cell phone"},
+  {k:"鳴る",r:"なる",m:"to ring/to beep"},
+  {k:"塵",r:"ごみ",m:"trash"},
+  {k:"瓶",r:"びん",m:"bottle"},
+  {k:"缶",r:"かん",m:"can"},
+  {k:"ペットボトル",r:"ペットボトル",m:"plastic bottle"},
+  {k:"リサイクル",r:"リサイクル",m:"recycle"},
+  {k:"出す",r:"だす",m:"to put out, to take out"},
+  {k:"出る",r:"でる",m:"to go out, to come out, to be out"},
+  {k:"燃える",r:"もえる",m:"to burn, to combust"},
+  {k:"石鹸",r:"せっけん",m:"soap"},
+  {k:"シャンプー",r:"シャンプー＜する＞",m:"shampoo"},
+  {k:"洗濯機",r:"せんたくき",m:"laundry machine"},
+  {k:"洗濯物",r:"せんたくもの",m:"laundry"},
+  {k:"クリーニング",r:"クリーニング",m:"dry cleaner's, dry cleaning"},
+  {k:"タオル",r:"タオル",m:"towel"},
+  {k:"乾かす",r:"かわかす",m:"to dry, to make dry"},
+  {k:"乾く",r:"（タオルが）かわく",m:"to become dry (towel, etc.)"},
+  {k:"餌",r:"えさ",m:"feed, (pet) food"},
+  {k:"世話",r:"せわ＜する＞",m:"looking after, taking care of"},
+  {k:"留守",r:"るす",m:"being away from home"},
+  {k:"宅配便",r:"たくはいびん",m:"express home delivery service"},
+  {k:"届く",r:"とどく",m:"to arrive, to be delivered"},
+  {k:"届ける",r:"とどける",m:"to send, to deliver"},
+  {k:"日記",r:"にっき",m:"diary"},
+  {k:"眠る",r:"ねむる",m:"to sleep"},
+  {k:"生活",r:"せいかつ＜する＞",m:"life, lifestyle"},
+  {k:"暮らす",r:"くらす",m:"to live"},
+  {k:"習慣",r:"しゅうかん",m:"habit"},
+  {k:"小学校",r:"しょうがっこう",m:"elementary school"},
+  {k:"中学校",r:"ちゅうがっこう",m:"junior high school, middle school"},
+  {k:"高校",r:"こうこう",m:"high school"},
+  {k:"幼稚園",r:"ようちえん",m:"kindergarten"},
+  {k:"専門学校",r:"せんもんがっこう",m:"specialized training college, post-secondary course"},
+  {k:"入学",r:"にゅうがく＜する＞",m:"enrollment"},
+  {k:"卒業",r:"そつぎょう＜する＞",m:"graduation"},
+  {k:"教育",r:"きょういく＜する＞",m:"education, training"},
+  {k:"生徒",r:"せいと",m:"student"},
+  {k:"授業",r:"じゅぎょう",m:"class, lesson"},
+  {k:"始まる",r:"はじまる",m:"to begin, to start"},
+  {k:"始める",r:"はじめる",m:"to begin, to start (something)"},
+  {k:"質問",r:"しつもん＜する＞",m:"question/to ask a question"},
+  {k:"答える",r:"こたえる",m:"to answer"},
+  {k:"数学",r:"すうがく",m:"mathematics, math"},
+  {k:"地理",r:"ちり",m:"geography"},
+  {k:"テキスト",r:"テキスト",m:"textbook"},
+  {k:"開く",r:"ひらく",m:"to open | to open"},
+  {k:"プリント",r:"プリント",m:"handout, printout"},
+  {k:"表",r:"おもて",m:"front, front-side"},
+  {k:"テスト",r:"テスト",m:"test"},
+  {k:"通う",r:"かよう",m:"to commute, to attend"},
+  {k:"成績",r:"せいせき",m:"grades"},
+  {k:"点",r:"てん",m:"point, mark"},
+  {k:"丸",r:"まる",m:"circle, correct mark"},
+  {k:"作文",r:"さくぶん",m:"essay"},
+  {k:"出来る",r:"（べんきょうが）できる",m:"to be good at (studying) | (a building) to be opened"},
+  {k:"易しい",r:"やさしい",m:"easy"},
+  {k:"簡単な",r:"かんたんな",m:"simple, easy"},
+  {k:"間違える",r:"まちがえる",m:"to make a mistake"},
+  {k:"チェック",r:"チェック＜する＞",m:"check"},
+  {k:"熱心な",r:"ねっしんな",m:"passionate; enthusiastic; ardent; fervent"},
+  {k:"優しい",r:"やさしい",m:"gentle"},
+  {k:"厳しい",r:"きびしい",m:"strict"},
+  {k:"真面目な",r:"まじめな",m:"serious; earnest"},
+  {k:"偉い",r:"えらい",m:"admirable, distinguished"},
+  {k:"設備",r:"せつび",m:"equipment"},
+  {k:"ベル",r:"ベル",m:"bell"},
+  {k:"大学生",r:"だいがくせい",m:"college student, university student"},
+  {k:"受ける",r:"うける",m:"to apply for"},
+  {k:"受かる",r:"うかる",m:"to be accepted to"},
+  {k:"留学",r:"りゅうがく＜する＞",m:"foreign exchange"},
+  {k:"目的",r:"もくてき",m:"goal, objective"},
+  {k:"夢",r:"ゆめ",m:"dream | dream"},
+  {k:"学部",r:"がくぶ",m:"school department"},
+  {k:"専門",r:"せんもん",m:"subject of study"},
+  {k:"科学",r:"かがく",m:"science"},
+  {k:"医学",r:"いがく",m:"(the field of) medicine"},
+  {k:"文学",r:"ぶんがく",m:"(the field of) literature"},
+  {k:"法律",r:"ほうりつ",m:"law"},
+  {k:"講義",r:"こうぎ＜する＞",m:"lecture"},
+  {k:"出席",r:"しゅっせき＜する＞",m:"presence"},
+  {k:"欠席",r:"けっせき＜する＞",m:"absence"},
+  {k:"レポート",r:"レポート",m:"report"},
+  {k:"論文",r:"ろんぶん",m:"thesis"},
+  {k:"締め切り",r:"しめきり",m:"deadline"},
+  {k:"研究",r:"けんきゅう＜する＞",m:"research"},
+  {k:"実験",r:"じっけん＜する＞",m:"experiment"},
+  {k:"纏める",r:"まとめる",m:"summary/to summarize"},
+  {k:"ボランティア",r:"ボランティア",m:"volunteer"},
+  {k:"複雑な",r:"ふくざつな",m:"complicated"},
+  {k:"必要",r:"ひつよう＜な＞",m:"necessity/necessary | necessity/necessary"},
+  {k:"考える",r:"かんがえる",m:"to think"},
+  {k:"辞典",r:"じてん",m:"encyclopedia, dictionary"},
+  {k:"調べる",r:"しらべる",m:"to look up"},
+  {k:"確かめる",r:"たしかめる",m:"to check, to make sure of"},
+  {k:"予習",r:"よしゅう＜する＞",m:"preparations"},
+  {k:"復習",r:"ふくしゅう＜する＞",m:"review"},
+  {k:"思い出す",r:"おもいだす",m:"to recall, to remember"},
+  {k:"塾",r:"じゅく",m:"cram school"},
+  {k:"やる",r:"やる",m:"to do"},
+  {k:"頑張る",r:"がんばる",m:"to do one's best"},
+  {k:"字",r:"じ",m:"character, writing"},
+  {k:"振り仮名",r:"ふりがな",m:"furigana, kana over or beside kanji to indicate pronunciation"},
+  {k:"メモ",r:"メモ＜する＞",m:"memo; note"},
+  {k:"文法",r:"ぶんぽう",m:"grammar"},
+  {k:"説明",r:"せつめい＜する＞",m:"explanation"},
+  {k:"発音",r:"はつおん＜する＞",m:"pronunciation"},
+  {k:"会話",r:"かいわ＜する＞",m:"conversation"},
+  {k:"足す",r:"たす",m:"to add"},
+  {k:"役に立つ",r:"やくにたつ",m:"to be useful"},
+  {k:"勉強中",r:"べんきょうちゅう",m:"in the middle of studying"},
+  {k:"務める",r:"つとめる",m:"to be employed"},
+  {k:"給料",r:"きゅうりょう",m:"salary"},
+  {k:"ボーナス",r:"ボーナス",m:"bonus"},
+  {k:"貯金",r:"ちょきん＜する＞",m:"savings"},
+  {k:"受付",r:"うけつけ",m:"reception"},
+  {k:"名刺",r:"めいし",m:"business card"},
+  {k:"営業",r:"えいぎょう＜する＞",m:"sales"},
+  {k:"挨拶",r:"あいさつ＜する＞",m:"greeting"},
+  {k:"会議",r:"かいぎ＜する＞",m:"meeting"},
+  {k:"ミーティング",r:"ミーティング",m:"meeting"},
+  {k:"意見",r:"いけん",m:"opinion"},
+  {k:"アイディア",r:"アイディア",m:"idea"},
+  {k:"スケジュール",r:"スケジュール",m:"schedule"},
+  {k:"出張",r:"しゅっちょう＜する＞",m:"business trip"},
+  {k:"戻る",r:"もどる",m:"to return, to come back"},
+  {k:"戻す",r:"もどす",m:"to return, to give back"},
+  {k:"本社",r:"ほんしゃ",m:"main office"},
+  {k:"社長",r:"しゃちょう",m:"president"},
+  {k:"ルール",r:"ルール",m:"rule"},
+  {k:"規則",r:"きそく",m:"rule, regulation"},
+  {k:"決まる",r:"きまる",m:"to be decided"},
+  {k:"決める",r:"きめる",m:"to decide"},
+  {k:"許可",r:"きょか＜する＞",m:"permission"},
+  {k:"判子を押す",r:"（はんこを）おす",m:"to stamp (a seal)"},
+  {k:"遅刻",r:"ちこく＜する＞",m:"to be late, being late"},
+  {k:"技術",r:"ぎじゅつ",m:"technology"},
+  {k:"パソコン",r:"パソコン",m:"computer"},
+  {k:"ソフト",r:"ソフト",m:"software"},
+  {k:"書類",r:"しょるい",m:"document"},
+  {k:"ファイル",r:"ファイル",m:"file"},
+  {k:"入力",r:"にゅうりょく＜する＞",m:"input"},
+  {k:"翻訳",r:"ほんやく＜する＞",m:"translation"},
+  {k:"通訳",r:"つうやく＜する＞",m:"interpreting"},
+  {k:"方法",r:"ほうほう",m:"method"},
+  {k:"仕方",r:"しかた",m:"way of doing something"},
+  {k:"慣れる",r:"なれる",m:"to get used to"},
+  {k:"上手く行く",r:"うまくいく",m:"to go well"},
+  {k:"成功",r:"せいこう＜する＞",m:"success"},
+  {k:"頼む",r:"たのむ",m:"to ask, to request"},
+  {k:"手伝う",r:"てつだう",m:"to help"},
+  {k:"残業",r:"ざんぎょう＜する＞",m:"working overtime"},
+  {k:"無理",r:"むり＜な＞",m:"unreasonable; unnatural; unjustifiable; impossible | impossible; too hard"},
+  {k:"急ぐ",r:"いそぐ",m:"to hurry"},
+  {k:"昼休み",r:"ひるやすみ",m:"lunch break"},
+  {k:"休憩",r:"きゅうけい＜する＞",m:"break"},
+  {k:"忘年会",r:"ぼうねんかい",m:"year-end party"},
+  {k:"公務員",r:"こうむいん",m:"civil servant"},
+  {k:"弁護士",r:"べんごし",m:"lawyer"},
+  {k:"工場",r:"こうじょう",m:"factory"},
+  {k:"事務所",r:"じむしょ",m:"office"},
+  {k:"ガイドブック",r:"ガイドブック",m:"guidebook"},
+  {k:"時刻表",r:"じこくひょう",m:"timetable"},
+  {k:"計画",r:"けいかく＜する＞",m:"plan"},
+  {k:"遠く",r:"とおく",m:"far (away)"},
+  {k:"海外",r:"かいがい",m:"overseas"},
+  {k:"国内",r:"こくない",m:"domestic, in the country"},
+  {k:"景色",r:"けしき",m:"scenery"},
+  {k:"祭り",r:"（お）まつり",m:"festival"},
+  {k:"花火",r:"はなび",m:"fireworks"},
+  {k:"連休",r:"れんきゅう",m:"extended weekend, ~-day weekend"},
+  {k:"正月",r:"（お）しょうがつ",m:"New Year's"},
+  {k:"旅行社",r:"りょこうしゃ",m:"travel agency"},
+  {k:"申し込む",r:"もうしこむ",m:"to apply"},
+  {k:"シングル",r:"シングル（ベッド）",m:"room with a single bed"},
+  {k:"予約",r:"よやく＜する＞",m:"reservation"},
+  {k:"支度",r:"したく＜する＞",m:"preparations"},
+  {k:"空港",r:"くうこう",m:"airport"},
+  {k:"両替",r:"りょうがえ＜する＞",m:"exchange"},
+  {k:"出発",r:"しゅっぱつ＜する＞",m:"departing"},
+  {k:"到着",r:"とうちゃく＜する＞",m:"arrival"},
+  {k:"帰国",r:"きこく＜する＞",m:"returning to one's country"},
+  {k:"旅館",r:"りょかん",m:"Japanese-style inn"},
+  {k:"フロント",r:"フロント",m:"front desk"},
+  {k:"泊まる",r:"とまる",m:"to stay"},
+  {k:"過ごす",r:"すごす",m:"to spend"},
+  {k:"経験",r:"けいけん＜する＞",m:"experience"},
+  {k:"見物",r:"けんぶつ＜する＞",m:"sightseeing"},
+  {k:"葉書",r:"はがき",m:"postcard"},
+  {k:"和食",r:"わしょく",m:"Japanese food"},
+  {k:"洋食",r:"ようしょく",m:"Western food"},
+  {k:"ステーキ",r:"ステーキ",m:"steak"},
+  {k:"ハンバーグ",r:"ハンバーグ",m:"hamburger steak"},
+  {k:"サラダ",r:"サラダ",m:"salad"},
+  {k:"ケーキ",r:"ケーキ",m:"cake"},
+  {k:"メニュー",r:"メニュー",m:"menu"},
+  {k:"食べ放題",r:"たべほうだい",m:"all-you-can-eat"},
+  {k:"注文",r:"ちゅうもん＜する＞",m:"order"},
+  {k:"ご馳走",r:"ごちそう＜する＞",m:"treating to a meal"},
+  {k:"アルコール",r:"アルコール",m:"alcohol"},
+  {k:"乾杯",r:"かんぱい＜する＞",m:"toast"},
+  {k:"酔う",r:"よう",m:"to get drunk"},
+  {k:"醤油",r:"しょうゆ",m:"soy sauce"},
+  {k:"ソース",r:"ソース",m:"sauce"},
+  {k:"醤油を漬ける",r:"(しょうゆを)つける",m:"to put in (soy sauce)"},
+  {k:"味",r:"あじ",m:"taste, flavor"},
+  {k:"薄い",r:"うすい",m:"weak (taste, etc.); thin (flavor)"},
+  {k:"濃い",r:"こい",m:"strong (flavour, smell, etc.); rich, thick"},
+  {k:"苦い",r:"にがい",m:"bitter"},
+  {k:"匂い",r:"におい",m:"smell"},
+  {k:"噛む",r:"かむ",m:"to chew, to bite"},
+  {k:"量",r:"りょう",m:"amount, portion"},
+  {k:"残す",r:"のこす",m:"to leave"},
+  {k:"残る",r:"のこる",m:"to remain, to be left over"},
+  {k:"チャレンジ",r:"チャレンジ＜する＞",m:"taking on (a challenge); attempt; try"},
+  {k:"材料",r:"ざいりょう",m:"ingredient"},
+  {k:"半分",r:"はんぶん",m:"half"},
+  {k:"計る",r:"はかる",m:"to measure"},
+  {k:"混ぜる",r:"まぜる",m:"to mix"},
+  {k:"道具",r:"どうぐ",m:"tool"},
+  {k:"鍋",r:"なべ",m:"pot"},
+  {k:"蓋",r:"ふた",m:"lid"},
+  {k:"皿",r:"さら",m:"plate"},
+  {k:"茶碗",r:"ちゃわん",m:"bowl"},
+  {k:"用意",r:"ようい＜する＞",m:"preparations"},
+  {k:"並ぶ",r:"ならぶ",m:"to line up"},
+  {k:"並べる",r:"ならべる",m:"to put in a line, to line up"},
+  {k:"火",r:"ひ",m:"heat, fire"},
+  {k:"焼く",r:"やく",m:"to cook, to bake"},
+  {k:"焼ける",r:"やける",m:"to be cooked, to be baked"},
+  {k:"薬缶",r:"やかん",m:"kettle"},
+  {k:"沸かす",r:"わかす",m:"to boil"},
+  {k:"温める",r:"あたためる",m:"to heat up"},
+  {k:"冷やす",r:"ひやす",m:"to chill, to cool"},
+  {k:"腐る",r:"くさる",m:"to go bad"},
+  {k:"捨てる",r:"すてる",m:"to throw away"},
+  {k:"米",r:"（お）こめ",m:"rice"},
+  {k:"弁当",r:"（お）べんとう",m:"boxed lunch"},
+  {k:"御数",r:"おかず",m:"side dish"},
+  {k:"インスタント食品",r:"インスタントしょくひん",m:"instant food"},
+  {k:"缶詰",r:"かんづめ",m:"canned food"},
+  {k:"家事",r:"かじ",m:"house chore"},
+  {k:"値段",r:"ねだん",m:"Price"},
+  {k:"上がる",r:"あがる",m:"to increase"},
+  {k:"バーゲン",r:"バーゲン",m:"bargain"},
+  {k:"割引",r:"わりびき",m:"discount"},
+  {k:"無料",r:"むりょう",m:"free"},
+  {k:"有料",r:"ゆうりょう",m:"having a fee/charge"},
+  {k:"財布",r:"さいふ",m:"wallet"},
+  {k:"レジ",r:"レジ",m:"(cash) register"},
+  {k:"計算",r:"けいさん＜する＞",m:"calculation"},
+  {k:"店員",r:"てんいん",m:"store employee"},
+  {k:"数える",r:"かぞえる",m:"to count"},
+  {k:"払う",r:"はらう",m:"to pay"},
+  {k:"サイン",r:"サイン＜する＞",m:"signature"},
+  {k:"足りる",r:"たりる",m:"to be enough, to be sufficient"},
+  {k:"お釣り",r:"おつり",m:"change"},
+  {k:"レシート",r:"レシート",m:"receipt"},
+  {k:"領収書",r:"りょうしゅうしょ",m:"formal receipt"},
+  {k:"袋",r:"ふくろ",m:"bag"},
+  {k:"取り替える",r:"取りとりかえる",m:"to exchange, to replace"},
+  {k:"探す",r:"さがす",m:"to look for"},
+  {k:"選ぶ",r:"えらぶ",m:"to choose, to pick"},
+  {k:"包む",r:"つつむ",m:"to wrap"},
+  {k:"お金を下ろす",r:"（おかねを）おろす",m:"to withdraw (money)"},
+  {k:"売れる",r:"うれる",m:"to sell well, to be selling"},
+  {k:"食料品",r:"しょくりょうひん",m:"food product"},
+  {k:"玩具",r:"おもちゃ",m:"toy"},
+  {k:"パンフレット",r:"パンフレット",m:"pamphlet"},
+  {k:"日本製",r:"にほんせい",m:"Japanese-made"},
+  {k:"本物",r:"ほんもの",m:"real, authentic"},
+  {k:"場所",r:"ばしょ",m:"place, location"},
+  {k:"駅前",r:"えきまえ",m:"in front of the station"},
+  {k:"交番",r:"こうばん",m:"police box"},
+  {k:"市役所",r:"しやくしょ",m:"city hall, public office"},
+  {k:"バス停",r:"バスてい",m:"bus stop"},
+  {k:"広場",r:"ひろば",m:"wide open area, field"},
+  {k:"城",r:"しろ",m:"castle"},
+  {k:"神社",r:"じんじゃ",m:"shrine"},
+  {k:"教会",r:"きょうかい",m:"church"},
+  {k:"港",r:"みなと",m:"harbor"},
+  {k:"動物園",r:"どうぶつえん",m:"zoo"},
+  {k:"美術館",r:"びじゅつかん",m:"art museum"},
+  {k:"遊園地",r:"ゆうえんち",m:"amusement park"},
+  {k:"スキー場",r:"スキーじょう",m:"ski resort, snow resort"},
+  {k:"温泉",r:"おんせん",m:"hot springs"},
+  {k:"駐車場",r:"ちゅうしゃじょう",m:"parking lot"},
+  {k:"屋上",r:"おくじょう",m:"roof"},
+  {k:"地下",r:"ちか",m:"basement"},
+  {k:"田舎",r:"いなか",m:"countryside"},
+  {k:"郊外",r:"こうがい",m:"suburbs"},
+  {k:"方言",r:"ほうげん",m:"dialect"},
+  {k:"禁煙",r:"きんえん＜する＞",m:"no smoking"},
+  {k:"立入禁止",r:"たちいりきんし",m:"no entrance, entrance prohibited"},
+  {k:"通り",r:"とおり",m:"street"},
+  {k:"右側",r:"みぎがわ",m:"right-side"},
+  {k:"間",r:"あいだ",m:"in between, between"},
+  {k:"真ん中",r:"まんなか",m:"in the middle"},
+  {k:"向こう",r:"むこう",m:"on the other side"},
+  {k:"尋ねる",r:"たずねる",m:"to ask"},
+  {k:"寄る",r:"よる",m:"to stop by, to drop by"},
+  {k:"天気予報",r:"てんきよほう",m:"weather forecast"},
+  {k:"青空",r:"あおぞら",m:"blue sky"},
+  {k:"晴れる",r:"はれる",m:"to be clear"},
+  {k:"曇り",r:"くもり",m:"cloudy weather"},
+  {k:"風",r:"かぜ",m:"wind"},
+  {k:"吹く",r:"ふく",m:"to blow"},
+  {k:"止む",r:"やむ",m:"to stop"},
+  {k:"台風",r:"たいふう",m:"typhoon"},
+  {k:"雷",r:"かみなり",m:"thunder"},
+  {k:"レインコート",r:"レインコート",m:"raincoat"},
+  {k:"差す",r:"（かさを）さす",m:"to hold (an umbrella)"},
+  {k:"濡れる",r:"ぬれる",m:"to get wet"},
+  {k:"波",r:"なみ",m:"wave"},
+  {k:"気温",r:"きおん",m:"(atmospheric) temperature"},
+  {k:"冷える",r:"ひえる",m:"to be chilled, to be cold"},
+  {k:"比べる",r:"くらべる",m:"to compare"},
+  {k:"地震",r:"じしん",m:"earthquake"},
+  {k:"津波",r:"つなみ",m:"tsunami"},
+  {k:"太陽",r:"たいよう",m:"sun"},
+  {k:"空",r:"そら",m:"sky"},
+  {k:"月",r:"つき",m:"moon"},
+  {k:"星",r:"ほし",m:"star"},
+  {k:"光る",r:"ひかる",m:"to light up, to shine"},
+  {k:"宇宙",r:"うちゅう",m:"space, universe"},
+  {k:"空気",r:"くうき",m:"atmosphere"},
+  {k:"島",r:"しま",m:"island"},
+  {k:"海岸",r:"かいがん",m:"beach, coast"},
+  {k:"林",r:"はやし",m:"woods"},
+  {k:"湖",r:"みずうみ",m:"lake"},
+  {k:"池",r:"いけ",m:"pond"},
+  {k:"虫",r:"むし",m:"insect"},
+  {k:"鳥",r:"とり",m:"bird"},
+  {k:"季節",r:"きせつ",m:"season"},
+  {k:"紅葉",r:"こうよう",m:"autumn foliage, leaves turning color in the fall"},
+  {k:"花見",r:"（お）はなみ",m:"flower viewing"},
+  {k:"咲く",r:"さく",m:"to bloom"},
+  {k:"葉",r:"は",m:"leaf"},
+  {k:"枝",r:"えだ",m:"branch"},
+  {k:"折れる",r:"おれる",m:"to be broken, to be cracked"},
+  {k:"折る",r:"おる",m:"to break, to crack"},
+  {k:"植える",r:"うえる",m:"to grow, to plant"},
+  {k:"新幹線",r:"しんかんせん",m:"Shinkansen, bullet train"},
+  {k:"急行",r:"きゅうこう",m:"express (train)"},
+  {k:"夜行バス",r:"やこうバス",m:"night bus, overnight bus"},
+  {k:"自動車",r:"じどうしゃ",m:"car, automobile"},
+  {k:"オートバイ",r:"オートバイ",m:"motorcycle"},
+  {k:"船",r:"ふね",m:"boat, ship"},
+  {k:"交通",r:"こうつう",m:"traffic, transportation"},
+  {k:"利用",r:"りよう＜する＞",m:"use, usage"},
+  {k:"降りる",r:"おりる",m:"to get off (of ~)"},
+  {k:"乗り換える",r:"のりかえる",m:"to transfer"},
+  {k:"ラッシュ",r:"ラッシュ",m:"rush hour"},
+  {k:"混む",r:"こむ",m:"to be crowded"},
+  {k:"空く",r:"すく",m:"to become empty | to be vacant"},
+  {k:"通る",r:"とおる",m:"to pass through"},
+  {k:"過ぎる",r:"すぎる",m:"to pass"},
+  {k:"開ける",r:"あける",m:"to open, to make open"},
+  {k:"閉まる",r:"しまる",m:"to close"},
+  {k:"閉める",r:"しめる",m:"to close, to make close, to shut"},
+  {k:"運転手",r:"うんてんしゅ",m:"driver"},
+  {k:"お客さん",r:"おきゃくさん",m:"passenger, customer"},
+  {k:"席",r:"せき",m:"seat"},
+  {k:"大人",r:"おとな",m:"adult"},
+  {k:"お年寄り",r:"おとしより",m:"senior citizen, elderly person"},
+  {k:"進む",r:"すすむ",m:"to proceed, to move forward"},
+  {k:"向かう",r:"むかう",m:"to head to"},
+  {k:"止める",r:"とめる",m:"to stop, to make stop | to stop, to quit"},
+  {k:"止まる",r:"とまる",m:"to stop, to come to a stop"},
+  {k:"運ぶ",r:"はこぶ",m:"to carry"},
+  {k:"操作",r:"そうさ＜する＞",m:"operation"},
+  {k:"回す",r:"まわす",m:"to turn"},
+  {k:"事故",r:"じこ",m:"accident"},
+  {k:"事故に遭う",r:"（じこに）あう",m:"to get into an accident"},
+  {k:"打つかる",r:"ぶつかる",m:"to bump into something, to hit"},
+  {k:"滑る",r:"すべる",m:"to slip"},
+  {k:"安全",r:"あんぜん＜な＞",m:"safety/safe | safety/safe"},
+  {k:"危険",r:"きけん＜な＞",m:"danger/dangerous | danger/dangerous"},
+  {k:"注意",r:"ちゅうい＜する＞",m:"caution | caution; warning; advice."},
+  {k:"赤ちゃん",r:"あかちゃん",m:"baby"},
+  {k:"故障",r:"こしょう＜する＞",m:"break down, disrepair"},
+  {k:"途中",r:"とちゅう",m:"in the middle of, on the way"},
+  {k:"行き",r:"いき",m:"~bound, bound for ~, on the way to"},
+  {k:"帰り",r:"かえり",m:"on the way back"},
+  {k:"ガソリン",r:"ガソリン",m:"gasoline"},
+  {k:"エンジン",r:"エンジン",m:"engine"},
+  {k:"信号",r:"しんごう",m:"traffic light"},
+  {k:"矢印",r:"やじるし",m:"arrow"},
+  {k:"キロ",r:"キロ",m:"kilometer"},
+  {k:"人口",r:"じんこう",m:"population"},
+  {k:"億",r:"おく",m:"hundred million, 100,000,000"},
+  {k:"経済",r:"けいざい",m:"economy"},
+  {k:"貿易",r:"ぼうえき＜する＞",m:"trade"},
+  {k:"輸出",r:"ゆしゅつ＜する＞",m:"exporting"},
+  {k:"輸入",r:"ゆにゅう＜する＞",m:"importing"},
+  {k:"原料",r:"げんりょう",m:"raw materials"},
+  {k:"石油",r:"せきゆ",m:"oil, petroleum"},
+  {k:"物価",r:"ぶっか",m:"price of commodities, cost of living"},
+  {k:"政治",r:"せいじ",m:"politics"},
+  {k:"首相",r:"しゅしょう",m:"prime minister"},
+  {k:"大統領",r:"だいとうりょう",m:"president"},
+  {k:"平和",r:"へいわ＜な＞",m:"peace/peaceful | peace/peaceful"},
+  {k:"戦争",r:"せんそう",m:"war"},
+  {k:"文化",r:"ぶんか",m:"culture"},
+  {k:"世界遺産",r:"せかいいさん",m:"World Heritage Site"},
+  {k:"世紀",r:"せいき",m:"century"},
+  {k:"時代",r:"じだい",m:"period, age"},
+  {k:"国際",r:"こくさい",m:"international"},
+  {k:"世界中",r:"せかいじゅう",m:"around the world"},
+  {k:"メールアドレス",r:"メールアドレス",m:"mail address"},
+  {k:"返事",r:"へんじ＜する＞",m:"reply"},
+  {k:"知り合う",r:"しりあう",m:"to get to know"},
+  {k:"紹介",r:"しょうかい＜する＞",m:"introduction"},
+  {k:"合う",r:"あう",m:"to go well with"},
+  {k:"相談",r:"そうだん＜する＞",m:"consultation"},
+  {k:"賛成",r:"さんせい＜する＞",m:"agreement"},
+  {k:"反対",r:"はんたい＜する＞",m:"opposition"},
+  {k:"訪ねる",r:"たずねる",m:"to visit"},
+  {k:"案内",r:"あんない＜する＞",m:"guidance"},
+  {k:"呉れる",r:"くれる",m:"to give, to be given"},
+  {k:"貰う",r:"もらう",m:"to receive"},
+  {k:"贈る",r:"おくる",m:"to present, to give (as a gift)"},
+  {k:"贈り物",r:"贈りおくりもの",m:"gift, present"},
+  {k:"祝い",r:"（お）いわい",m:"celebration/congratulatory gift"},
+  {k:"渡す",r:"わたす",m:"to give, to pass, to hand"},
+  {k:"喜ぶ",r:"よろこぶ",m:"to be happy, to be glad"},
+  {k:"お陰",r:"おかげ",m:"thanks to ~"},
+  {k:"感謝",r:"かんしゃ＜する＞",m:"appreciation, thanks"},
+  {k:"お礼",r:"おれい＜する＞",m:"gratitude"},
+  {k:"謝る",r:"あやまる",m:"to apologize"},
+  {k:"遠慮",r:"えんりょ＜する＞",m:"restraint, declining"},
+  {k:"気付く",r:"きづく",m:"to realize, to notice"},
+  {k:"親友",r:"しんゆう",m:"good friend, close friend"},
+  {k:"先輩",r:"せんぱい",m:"senior"},
+  {k:"彼ら",r:"かれら",m:"they"},
+  {k:"皆",r:"みんな",m:"everyone"},
+  {k:"人気",r:"にんき",m:"popular"},
+  {k:"デート",r:"デート＜する＞",m:"date"},
+  {k:"付き合う",r:"つきあう",m:"to date, to be in a relationship with | to spend time with, to do something with someone"},
+  {k:"連れて行く",r:"つれていく",m:"to take (a person) with"},
+  {k:"連れて来る",r:"つれてくる",m:"to bring (a person) along"},
+  {k:"見合い",r:"（お）みあい＜する＞",m:"arranged meeting to find a marriage partner"},
+  {k:"婚約",r:"こんやく＜する＞",m:"engagement"},
+  {k:"結婚",r:"けっこん＜する＞",m:"marriage"},
+  {k:"知らせる",r:"しらせる",m:"to inform, to let (someone) know"},
+  {k:"合図",r:"あいず＜する＞",m:"sign, signal"},
+  {k:"喧嘩",r:"けんか＜する＞",m:"fight"},
+  {k:"嘘",r:"うそ",m:"lie"},
+  {k:"別れる",r:"わかれる",m:"to separate, to break up"},
+  {k:"邪魔",r:"じゃま＜な／する＞",m:"obstacle, hindrance | obstacle, hindrance"},
+  {k:"彼",r:"かれ",m:"he, him; boyfriend | he, him; boyfriend"},
+  {k:"彼女",r:"かのじょ",m:"her, she; girlfriend | her, she; girlfriend"},
+  {k:"君",r:"きみ",m:"you"},
+  {k:"僕",r:"ぼく",m:"me"},
+  {k:"独身",r:"どくしん",m:"single"},
+  {k:"関係",r:"かんけい",m:"relationship"},
+  {k:"大事な",r:"だいじな",m:"important"},
+  {k:"特別な",r:"とくべつな",m:"special"},
+  {k:"困る",r:"こまる",m:"to be in trouble, to have trouble with"},
+  {k:"忘れ物",r:"忘れわすれもの",m:"forgotten item"},
+  {k:"無くなる",r:"なくなる",m:"to go missing, to be gone"},
+  {k:"無くす",r:"なくす",m:"to lose"},
+  {k:"落とす",r:"おとす",m:"to drop"},
+  {k:"落ちる",r:"おちる",m:"to fall"},
+  {k:"壊れる",r:"こわれる",m:"to break, to fall apart"},
+  {k:"直す",r:"なおす",m:"to fix"},
+  {k:"破れる",r:"やぶれる",m:"to be torn"},
+  {k:"破る",r:"やぶる",m:"to tear"},
+  {k:"汚す",r:"よごす",m:"to get dirty, to make dirty"},
+  {k:"汚れる",r:"よごれる",m:"to be dirty"},
+  {k:"割る",r:"わる",m:"to crack, to break, to smash"},
+  {k:"割れる",r:"われる",m:"to be cracked, to be broken, to be smashed, to be shattered"},
+  {k:"音",r:"おと",m:"sound"},
+  {k:"騒ぐ",r:"さわぐ",m:"to make noise, to be noisy"},
+  {k:"煩い",r:"うるさい",m:"loud, noisy"},
+  {k:"泥棒",r:"どろぼう",m:"thief, burglar"},
+  {k:"盗む",r:"ぬすむ",m:"to steal, to take"},
+  {k:"捕まえる",r:"つかまえる",m:"to catch, to grab"},
+  {k:"虐める",r:"いじめる",m:"to bully, to abuse"},
+  {k:"触る",r:"さわる",m:"to touch"},
+  {k:"踏む",r:"ふむ",m:"to step on, to stomp"},
+  {k:"理由",r:"りゆう",m:"reason"},
+  {k:"原因",r:"げんいん",m:"cause, origin"},
+  {k:"１１０番",r:"１１０ひゃくとおばん",m:"110 (the number to call the police in Japan)"},
+  {k:"非常口",r:"ひじょうぐち",m:"emergency exit"},
+  {k:"逃げる",r:"にげる",m:"to run away, to escape"},
+  {k:"嫌な",r:"いやな",m:"dislikable"},
+  {k:"駄目",r:"だめな",m:"no good, useless"},
+  {k:"いけない",r:"いけない",m:"no good, wrong, of no use"},
+  {k:"釣り",r:"つり",m:"fishing"},
+  {k:"山登り",r:"やまのぼり",m:"mountain hiking, mountain climbing"},
+  {k:"キャンプ",r:"キャンプ＜する＞",m:"camping"},
+  {k:"漫画",r:"まんが",m:"manga, Japanese comic"},
+  {k:"アニメ",r:"アニメ",m:"anime, Japanese animation"},
+  {k:"イラスト",r:"イラスト",m:"illustration"},
+  {k:"ゲーム",r:"ゲーム",m:"game"},
+  {k:"茶道",r:"さどう",m:"tea ceremony"},
+  {k:"歌舞伎",r:"かぶき",m:"kabuki, a form of Japanese theater"},
+  {k:"踊り",r:"おどり",m:"dance"},
+  {k:"ドラマ",r:"ドラマ",m:"drama, TV show"},
+  {k:"俳優",r:"はいゆう",m:"actor"},
+  {k:"曲",r:"きょく",m:"song"},
+  {k:"クラシック",r:"クラシック",m:"classical music"},
+  {k:"コンサート",r:"コンサート",m:"concert"},
+  {k:"小説",r:"しょうせつ",m:"novel"},
+  {k:"料理教室",r:"りょうりきょうしつ",m:"cooking class"},
+  {k:"コンテスト",r:"コンテスト",m:"contest"},
+  {k:"楽しむ",r:"たのしむ",m:"to enjoy, to have fun"},
+  {k:"楽しみ",r:"たのしみ＜な＞",m:"something looked forward to/to look forward to | something looked forward to/to look forward to"},
+  {k:"興味",r:"きょうみ",m:"interest"},
+  {k:"録画",r:"ろくが＜する＞",m:"recording"},
+  {k:"集める",r:"あつめる",m:"to gather, to collect"},
+  {k:"運動",r:"うんどう＜する＞",m:"exercise"},
+  {k:"走る",r:"はしる",m:"to run"},
+  {k:"歩く",r:"あるく",m:"to walk"},
+  {k:"ジョギング",r:"ジョギング＜する＞",m:"jogging"},
+  {k:"伸ばす",r:"のばす",m:"to stretch, to reach"},
+  {k:"試合",r:"しあい",m:"match, game"},
+  {k:"大会",r:"たいかい",m:"tournament"},
+  {k:"ワールドカップ",r:"ワールドカップ",m:"World Cup"},
+  {k:"行う",r:"おこなう",m:"to hold, to execute"},
+  {k:"中止",r:"ちゅうし＜する＞",m:"suspension, temporary stoppage"},
+  {k:"選手",r:"せんしゅ",m:"athlete, player"},
+  {k:"チーム",r:"チーム",m:"team"},
+  {k:"勝つ",r:"かつ",m:"to win"},
+  {k:"優勝",r:"ゆうしょう＜する＞",m:"winning a championship"},
+  {k:"負ける",r:"まける",m:"to lose"},
+  {k:"応援",r:"おうえん＜する＞",m:"cheering"},
+  {k:"コース",r:"コース",m:"course"},
+  {k:"会場",r:"かいじょう",m:"venue, meeting place"},
+  {k:"スタート",r:"スタート＜する＞",m:"start"},
+  {k:"失敗",r:"しっぱい＜する＞",m:"failure, mistake"},
+  {k:"柔道",r:"じゅうどう",m:"judo"},
+  {k:"水泳",r:"すいえい",m:"swimming"},
+  {k:"野球",r:"やきゅう",m:"baseball"},
+  {k:"投げる",r:"なげる",m:"to throw"},
+  {k:"スポーツクラブ",r:"スポーツクラブ",m:"sports club"},
+  {k:"髪",r:"かみ",m:"hair (on one's head)"},
+  {k:"お凸",r:"おでこ",m:"forehead"},
+  {k:"顎",r:"あご",m:"chin, jaw"},
+  {k:"髭",r:"ひげ",m:"facial hair"},
+  {k:"唇",r:"くちびる",m:"lip"},
+  {k:"首",r:"くび",m:"neck"},
+  {k:"喉",r:"のど",m:"throat"},
+  {k:"肩",r:"かた",m:"shoulder"},
+  {k:"腕",r:"うで",m:"arm"},
+  {k:"肘",r:"ひじ",m:"elbow"},
+  {k:"背中",r:"せなか",m:"back"},
+  {k:"胃",r:"い",m:"stomach (lambung - organ dalam perut)"},
+  {k:"腰",r:"こし",m:"waist, hip, lower back"},
+  {k:"膝",r:"ひざ",m:"knee"},
+  {k:"尻",r:"（お）しり",m:"butt"},
+  {k:"指",r:"ゆび",m:"finger"},
+  {k:"爪",r:"つめ",m:"nail"},
+  {k:"骨",r:"ほね",m:"bone"},
+  {k:"血",r:"ち",m:"blood"},
+  {k:"力",r:"ちから",m:"strength, power"},
+  {k:"身長",r:"しんちょう",m:"height"},
+  {k:"体重",r:"たいじゅう",m:"weight"},
+  {k:"女性",r:"じょせい",m:"woman"},
+  {k:"男性",r:"だんせい",m:"man"},
+  {k:"健康",r:"けんこう＜な＞",m:"health; healthy | health; healthy"},
+  {k:"丈夫",r:"じょうぶ（な）",m:"healthy"},
+  {k:"ビタミン",r:"ビタミン",m:"vitamin"},
+  {k:"太る",r:"ふとる",m:"to gain weight"},
+  {k:"痩せる",r:"やせる",m:"to lose weight"},
+  {k:"ダイエット",r:"ダイエット＜する＞",m:"diet"},
+  {k:"気を付ける",r:"きをつける",m:"to be careful"},
+  {k:"喉が渇く",r:"（のどが）かわく",m:"to get thirsty"},
+  {k:"お腹が空く",r:"（おなかが）すく",m:"to get empty (stomach), to get hungry"},
+  {k:"インフルエンザ",r:"インフルエンザ",m:"influenza, the flu"},
+  {k:"風邪を引く",r:"かぜをひく",m:"to catch a cold"},
+  {k:"熱",r:"ねつ",m:"fever"},
+  {k:"体温計",r:"たいおんけい",m:"thermometer"},
+  {k:"火傷",r:"やけど＜する＞",m:"burn"},
+  {k:"怪我",r:"けが＜する＞",m:"injury"},
+  {k:"傷",r:"きず",m:"wound, cut"},
+  {k:"調子",r:"ちょうし",m:"condition"},
+  {k:"可笑しい",r:"おかしい",m:"strange, funny"},
+  {k:"具合",r:"ぐあい",m:"condition, status"},
+  {k:"気持ちが悪い",r:"きもちがわるい",m:"feeling sick, feeling ill"},
+  {k:"倒れる",r:"たおれる",m:"to collapse; to fall down | to collapse; to fall down"},
+  {k:"診る",r:"みる",m:"to examine"},
+  {k:"横になる",r:"（よこに）なる",m:"to lie down"},
+  {k:"塗る",r:"ぬる",m:"to apply, to put"},
+  {k:"治す",r:"なおす",m:"to fix, to heal"},
+  {k:"治る",r:"なおる",m:"to heal, to recover"},
+  {k:"入院",r:"にゅういん＜する＞",m:"hospitalization"},
+  {k:"退院",r:"たいいん＜する＞",m:"leaving a hospital"},
+  {k:"見舞い",r:"（お）みまい",m:"sick visit, visiting someone in the hospital"},
+  {k:"生きる",r:"いきる",m:"to live"},
+  {k:"亡くなる",r:"なくなる",m:"to die, to pass away"},
+  {k:"救急車",r:"きゅうきゅうしゃ",m:"ambulance"},
+  {k:"歯医者",r:"はいしゃ",m:"dentist"},
+  {k:"看護師",r:"かんごし",m:"nurse"},
+  {k:"スーツ",r:"スーツ",m:"suit"},
+  {k:"着物",r:"きもの",m:"kimono"},
+  {k:"靴下",r:"くつした",m:"sock"},
+  {k:"下着",r:"したぎ",m:"underwear"},
+  {k:"手袋",r:"てぶくろ",m:"glove"},
+  {k:"指輪",r:"ゆびわ",m:"ring"},
+  {k:"サンダル",r:"サンダル",m:"sandals"},
+  {k:"リュック",r:"リュック",m:"backpack"},
+  {k:"アクセサリー",r:"アクセサリー",m:"accessory"},
+  {k:"ポケット",r:"ポケット",m:"pocket"},
+  {k:"紐",r:"ひも",m:"string, lace"},
+  {k:"髪型",r:"かみがた",m:"hairstyle"},
+  {k:"美容院",r:"びよういん",m:"hair salon"},
+  {k:"カット",r:"カット＜する＞",m:"cut"},
+  {k:"鏡",r:"かがみ",m:"mirror"},
+  {k:"かっこいい",r:"かっこいい",m:"cool"},
+  {k:"可愛い",r:"かわいい",m:"cute"},
+  {k:"丁度いい",r:"ちょうどいい",m:"just right, just ~ enough"},
+  {k:"様子",r:"ようす",m:"appearance, situation, condition"},
+  {k:"形",r:"かたち",m:"shape"},
+  {k:"倍",r:"ばい",m:"~ times, double, twice as ~"},
+  {k:"以上",r:"いじょう",m:"~ or more"},
+  {k:"以下",r:"いか",m:"~ or less"},
+  {k:"以内",r:"いない",m:"within, under"},
+  {k:"以外",r:"いがい",m:"outside of, except for"},
+  {k:"両方",r:"りょうほう",m:"both"},
+  {k:"暇",r:"ひま＜な＞",m:"leisure, free time/free, available | leisure, free time/free, available"},
+  {k:"普通",r:"ふつう＜な＞",m:"normality, regular/normal, regular, average | normality, regular/normal, regular, average"},
+  {k:"自由",r:"じゆう＜な＞",m:"freedom/free | freedom/free"},
+  {k:"丁寧な",r:"ていねいな",m:"polite, courteous"},
+  {k:"大きな",r:"おおきな",m:"big, large"},
+  {k:"小さな",r:"ちいさな",m:"small, little"},
+  {k:"変な",r:"へんな",m:"strange"},
+  {k:"十分な",r:"じゅうぶんな",m:"sufficient, satisfactory"},
+  {k:"美しい",r:"うつくしい",m:"beautiful"},
+  {k:"汚い",r:"きたない",m:"dirty, messy"},
+  {k:"上手い",r:"うまい",m:"skillful"},
+  {k:"柔らかい",r:"やわらかい",m:"soft, flexible"},
+  {k:"硬い",r:"かたい",m:"hard, stiff"},
+  {k:"詳しい",r:"くわしい",m:"detailed, well-informed"},
+  {k:"細かい",r:"こまかい",m:"fine, minute"},
+  {k:"怖い",r:"こわい",m:"scary, fearful"},
+  {k:"凄い",r:"すごい",m:"amazing, dreadful"},
+  {k:"素晴らしい",r:"すばらしい",m:"magnificent"},
+  {k:"正しい",r:"ただしい",m:"correct"},
+  {k:"酷い",r:"ひどい",m:"terrible"},
+  {k:"太い",r:"ふとい",m:"fat, thick"},
+  {k:"細い",r:"ほそい",m:"thin, slender"},
+  {k:"厚い",r:"あつい",m:"thick"},
+  {k:"浅い",r:"あさい",m:"shallow"},
+  {k:"深い",r:"ふかい",m:"deep"},
+  {k:"眠い",r:"ねむい",m:"sleepy"},
+  {k:"珍しい",r:"めずらしい",m:"rare, uncommon"},
+  {k:"増える",r:"ふえる",m:"to increase"},
+  {k:"増やす",r:"ふやす",m:"to increase (something)"},
+  {k:"減る",r:"へる",m:"to decrease"},
+  {k:"減らす",r:"へらす",m:"to decrease (something)"},
+  {k:"違う",r:"ちがう",m:"to be different, to be wrong"},
+  {k:"変える",r:"かえる",m:"to change"},
+  {k:"変わる",r:"かわる",m:"to be changed"},
+  {k:"見える",r:"みえる",m:"to be visible"},
+  {k:"聞こえる",r:"きこえる",m:"to be audible, to be heard"},
+  {k:"外れる",r:"はずれる",m:"to come undone"},
+  {k:"切れる",r:"きれる",m:"to tear, to rip"},
+  {k:"新聞社",r:"しんぶんしゃ",m:"newspaper company"},
+  {k:"テレビ局",r:"テレビきょく",m:"TV station"},
+  {k:"番組",r:"ばんぐみ",m:"(TV, radio) program, show"},
+  {k:"ネットニュース",r:"ネットニュース",m:"online news"},
+  {k:"情報",r:"じょうほう",m:"information"},
+  {k:"データ",r:"データ",m:"data"},
+  {k:"キーワード",r:"キーワード",m:"keyword"},
+  {k:"放送",r:"ほうそう＜する＞",m:"broadcast"},
+  {k:"伝える",r:"つたえる",m:"to convey, to report"},
+  {k:"火事",r:"かじ",m:"fire"},
+  {k:"起こる",r:"（じこが）おこる",m:"to occur (an accident)"},
+  {k:"発見",r:"はっけん＜する＞",m:"discovery"},
+  {k:"見付かる",r:"みつかる",m:"to be found"},
+  {k:"見付ける",r:"みつける",m:"to find"},
+  {k:"発表",r:"はっぴょう＜する＞",m:"announcement"},
+  {k:"スピーチ",r:"スピーチ＜する＞",m:"speech"},
+  {k:"続く",r:"つづく",m:"to be continued"},
+  {k:"続ける",r:"つづける",m:"to continue"},
+  {k:"約束",r:"やくそく＜する＞",m:"promise"},
+  {k:"約束を守る",r:"（やくそくを）まもる",m:"to keep (a promise)"},
+  {k:"約束を破る",r:"（やくそくを）やぶる",m:"to break (a promise)"},
+  {k:"間に合う",r:"間にまにあう",m:"to make it in time"},
+  {k:"遅れる",r:"おくれる",m:"to be late"},
+  {k:"キャンセル",r:"キャンセル＜する＞",m:"cancellation"},
+  {k:"訳",r:"わけ",m:"reason, explanation"},
+  {k:"誘う",r:"さそう",m:"to invite"},
+  {k:"連絡",r:"れんらく＜する＞",m:"notice, communication"},
+  {k:"電話がある",r:"（でんわが）ある",m:"to have a call"},
+  {k:"食事",r:"しょくじ＜する＞",m:"meal, dining"},
+  {k:"参加",r:"さんか＜する＞",m:"participation"},
+  {k:"都合",r:"つごう",m:"convenience, schedule"},
+  {k:"予定",r:"よてい",m:"plan"},
+  {k:"相手",r:"あいて",m:"partner, opponent, person"},
+  {k:"機会",r:"きかい",m:"chance, opportunity"},
+  {k:"嬉しい",r:"うれしい",m:"happy, glad"},
+  {k:"笑う",r:"わらう",m:"to laugh, to smile"},
+  {k:"幸せ",r:"しあわせ＜な＞",m:"happiness, fortune/fortunate, happy | happiness, fortune/fortunate, happy"},
+  {k:"楽な",r:"らくな",m:"easy, comfortable"},
+  {k:"安心",r:"あんしん＜な／する＞",m:"relief/secure, stable | relief/secure, stable"},
+  {k:"信じる",r:"しんじる",m:"to believe, to trust"},
+  {k:"祈る",r:"いのる",m:"to pray"},
+  {k:"悲しい",r:"かなしい",m:"sad"},
+  {k:"寂しい",r:"さびしい",m:"lonely"},
+  {k:"泣く",r:"なく",m:"to cry, to weep"},
+  {k:"涙",r:"なみだ",m:"tear"},
+  {k:"心配",r:"しんぱい＜な／する＞",m:"worry, unease/worrisome, uneasy | worry, unease/worrisome, uneasy"},
+  {k:"詰まらない",r:"つまらない",m:"boring, not interesting"},
+  {k:"がっかり",r:"がっかり＜する＞",m:"disappointment"},
+  {k:"諦める",r:"あきらめる",m:"to give up"},
+  {k:"緊張",r:"きんちょう＜する＞",m:"nervousness"},
+  {k:"恥ずかしい",r:"はずかしい",m:"embarassing, shameful"},
+  {k:"吃驚",r:"きっきょう、びっくり",m:"surprise"},
+  {k:"驚く",r:"おどろく",m:"to be surprised, to be astonished"},
+  {k:"怒る",r:"おこる",m:"to get angry"},
+  {k:"気分",r:"きぶん",m:"mood, feeling"},
+  {k:"気分が悪い",r:"きぶんがわるい",m:"bad mood"},
+  {k:"心",r:"こころ",m:"heart, mind, spirit"},
+  {k:"ストレス",r:"ストレス",m:"stress"},
+  {k:"ホームシック",r:"ホームシック",m:"homesick"},
+  {k:"必ず",r:"かならず",m:"absolutely, be sure to ~"},
+  {k:"屹度",r:"きっと",m:"Probably (Most Likely), surely, certainly"},
+  {k:"しっかり",r:"しっかり（と）＜する＞",m:"tightly, firmly, strongly"},
+  {k:"きちんと",r:"きちんと",m:"neatly, accurately"},
+  {k:"ちゃんと",r:"ちゃんと＜する＞",m:"properly"},
+  {k:"絶対",r:"ぜったい（に）",m:"absolutely"},
+  {k:"是非",r:"ぜひ",m:"certainly, without fail"},
+  {k:"出来るだけ",r:"できるだけ",m:"as much as possible"},
+  {k:"はっきり",r:"はっきり（と）＜する＞",m:"clearly"},
+  {k:"随分",r:"ずいぶん（と）",m:"fairly, quite"},
+  {k:"かなり",r:"かなり",m:"pretty, quite"},
+  {k:"大分",r:"だいぶ",m:"largely"},
+  {k:"もっと",r:"もっと",m:"more, ~er"},
+  {k:"大体",r:"だいたい",m:"mostly"},
+  {k:"大抵",r:"たいてい",m:"usually"},
+  {k:"偶に",r:"たまに",m:"occasionally"},
+  {k:"全然",r:"ぜんぜん",m:"(not) at all, completely"},
+  {k:"決して",r:"けっして",m:"never, absolutely (not)"},
+  {k:"ちっとも",r:"ちっとも",m:"not even a little"},
+  {k:"まだ",r:"まだ",m:"still, (not) yet | still, (not) yet"},
+  {k:"殆ど",r:"ほとんど",m:"mostly"},
+  {k:"中々",r:"なか々",m:"considerably, rather, (not) really"},
+  {k:"急に",r:"きゅうに",m:"suddenly"},
+  {k:"暫く",r:"しばらく",m:"for a while, for a bit"},
+  {k:"ずっと",r:"ずっと",m:"continuously, for a long time | much (better, etc.); by far; far and away."},
+  {k:"そのまま",r:"そのまま",m:"as is, just like that"},
+  {k:"そろそろ",r:"そろそろ",m:"soon"},
+  {k:"到頭",r:"とうとう",m:"finally, ultimately"},
+  {k:"やっと",r:"やっと",m:"at last, finally"},
+  {k:"確か",r:"たしか",m:"certainly, surely"},
+  {k:"どうも",r:"どうも",m:"somehow, seemingly"},
+  {k:"例えば",r:"たとえば",m:"for example"},
+  {k:"直接",r:"ちょくせつ",m:"direct"},
+  {k:"特に",r:"とくに",m:"especially"},
+  {k:"どんどん",r:"どんどん",m:"steadily, rapidly"},
+  {k:"なるほど",r:"なるほど",m:"I see"},
+  {k:"初めて",r:"はじめて",m:"first, for the first time"},
+  {k:"はじめに",r:"はじめに",m:"at first, first"},
+  {k:"もし",r:"もし",m:"if, in the event of ~"},
+  {k:"勿論",r:"もちろん",m:"of course"},
+  {k:"やはり",r:"やはり",m:"as expected"},
+  {k:"実は",r:"じつは",m:"actually, the truth is ~"},
+  {k:"如何",r:"いかが",m:"how"},
+  {k:"一生懸命",r:"いっしょうけんめい＜な＞",m:"to one's best ability/with all one's might"},
+  {k:"大勢",r:"おおぜい",m:"a great number of (something)"},
+  {k:"だから",r:"だから",m:"therefore"},
+  {k:"それで",r:"それで",m:"then, so"},
+  {k:"または",r:"または",m:"also, or"},
+  {k:"それに",r:"それに",m:"besides"},
+  {k:"その上",r:"そのうえ",m:"furthermore, in addition"},
+  {k:"すると",r:"すると",m:"in such case, then"},
+  {k:"けれども",r:"けれども",m:"however, but"},
+  {k:"それなら",r:"それなら",m:"the, if so, then ~"},
+  {k:"ところで",r:"ところで",m:"by the way"}
+];
+/* VOCAB_END */
+
+/* Arti yang dipajang di tombol = potongan pertama sebelum koma/titik-koma.
+   Handle Indonesian ("gaji, salary") DAN English ("recently; lately; ..."). */
+function disp(m){
+  const match = m.match(/[,;]/);
+  return (match ? m.slice(0, match.index) : m).trim();
+}
+
+/* ================= MODES ================= */
+/* prompt = teks yang jatuh, answer = teks tombol yang bener */
+const MODES = {
+  meaning: {
+    id:'meaning', label:'MEANING', jp:'意味',
+    sub:'Meaning Rain — tap arti sebelum jatuh',
+    howto:'Kanji turun dari atas. Tap <b>arti (Indonesia)</b> dari kanji yang ditandai <span class="hl">▼ oranye</span>.<br>Salah atau kelewatan = <b>-1 nyawa</b>.<br>Jawab cepet = poin gede. Jaga <b>combo</b>-mu!',
+    prompt:w => w.k,
+    answer:w => disp(w.m),
+    promptCls:'',
+    optCls:'',
+    bossSimilar:(a, b) => sharesKanjiChar(a.k, b.k)
+  },
+  reading: {
+    id:'reading', label:'READING', jp:'読み',
+    sub:'Reading Rain — tap bacaan hiragana',
+    howto:'Kanji turun dari atas. Tap <b>bacaan hiragana</b> dari kanji yang ditandai <span class="hl">▼ oranye</span>.<br>Salah atau kelewatan = <b>-1 nyawa</b>.<br>Latihan buat Reading & Listening N4.',
+    prompt:w => w.k,
+    answer:w => w.r,
+    promptCls:'',
+    optCls:'jp',
+    bossSimilar:(a, b) => a.r.charAt(0) === b.r.charAt(0) || Math.abs(a.r.length - b.r.length) <= 1
+  },
+  reverse: {
+    id:'reverse', label:'REVERSE', jp:'逆',
+    sub:'Reverse Rain — tap kanji dari arti',
+    howto:'<b>Arti Indonesia</b> turun dari atas. Tap <b>kanji</b>-nya yang ditandai <span class="hl">▼ oranye</span>.<br>Salah atau kelewatan = <b>-1 nyawa</b>.<br>Bagus buat active recall &mdash; paling susah!',
+    prompt:w => disp(w.m),
+    answer:w => w.k,
+    promptCls:'mode-reverse',
+    optCls:'jp',
+    bossSimilar:(a, b) => sharesKanjiChar(a.k, b.k) || a.k.length === b.k.length
+  },
+  chaos: {
+    id:'chaos', label:'CHAOS', jp:'混沌',
+    sub:'Chaos Mode — mode acak per kanji',
+    howto:'Tiap kanji dapet mode <b>random</b>: 意味 (arti), 読み (bacaan), atau 逆 (kanji dari arti).<br>Perhatiin bentuk prompt yang jatuh sebelum tap.<br>Simulasi tekanan JLPT — <b>paling brutal</b>.',
+    chaos:true,
+    /* Fallback prompt/answer buat pool distraktor kalau target null. */
+    prompt:w => w.k,
+    answer:w => disp(w.m),
+    promptCls:'',
+    optCls:'',
+    bossSimilar:(a, b) => sharesKanjiChar(a.k, b.k)
+  }
+};
+/* Sub-mode buat CHAOS: satu dari tiga ini di-roll per kanji yang spawn */
+const CHAOS_SUBS = ['meaning', 'reading', 'reverse'];
+let currentMode = 'meaning';
+
+/* ================= STORAGE ================= */
+const store = {
+  get(k, d){
+    try{
+      const v = localStorage.getItem(k);
+      return v === null ? d : JSON.parse(v);
+    }catch(e){ return d; }
+  },
+  set(k, v){
+    try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
+  }
+};
+
+const _savedMode = store.get('kr_mode', 'meaning');
+if(MODES[_savedMode]) currentMode = _savedMode;
+
+/* ================= LEVELS ================= */
+/* n3:1 di data = kata N3, sisanya N4. Config ini scalable buat N3/N2 dst
+   kalau dataset digedein lewat import. Pool kecil otomatis fallback ke ALL. */
+const wordLevel = w => w.n3 ? 'N3' : 'N4';
+const LEVELS = {
+  all: { id:'all', label:'ALL', jp:'全部', sub:'semua kata (N4 + N3)', test:() => true },
+  n4:  { id:'n4',  label:'N4',  jp:'N4',  sub:'khusus kata N4',        test:w => wordLevel(w) === 'N4' },
+  n3:  { id:'n3',  label:'N3',  jp:'N3',  sub:'khusus kata N3',        test:w => wordLevel(w) === 'N3' },
+};
+const MIN_POOL = 8; /* butuh cukup kata biar 4 tombol nggak kehabisan distraktor pas chaos */
+let currentLevel = store.get('kr_level', 'all');
+if(!LEVELS[currentLevel]) currentLevel = 'all';
+
+/* Pool aktif dibaca DUA tempat: kata yang jatuh (spawnKanji) & distraktor tombol
+   (genOptions). Keduanya harus difilter, kalau nggak level yang di-exclude bocor
+   ke tombol jawaban. */
+let activePool = VOCAB;
+function rebuildPool(){
+  const filtered = VOCAB.filter(LEVELS[currentLevel].test);
+  activePool = filtered.length >= MIN_POOL ? filtered : VOCAB;
+  return filtered.length;
+}
+rebuildPool();
+
+/* ================= BELTS ================= */
+/* Belt progression per-run: makin gede score, makin tinggi rank. Peak belt
+   ever disimpan di localStorage buat pajangan di start screen. */
+const BELTS = [
+  {i:0, jp:'白帯', label:'WHITE',  threshold:0,     color:'#e8ecf5'},
+  {i:1, jp:'黄帯', label:'YELLOW', threshold:500,   color:'#ffd93d'},
+  {i:2, jp:'緑帯', label:'GREEN',  threshold:1500,  color:'#51cf66'},
+  {i:3, jp:'青帯', label:'BLUE',   threshold:3500,  color:'#4ecdc4'},
+  {i:4, jp:'茶帯', label:'BROWN',  threshold:7000,  color:'#c48e5c'},
+  {i:5, jp:'黒帯', label:'BLACK',  threshold:12000, color:'#8b93b0'},
+  {i:6, jp:'師範', label:'MASTER', threshold:20000, color:'#ff6b47'}
+];
+function beltForScore(s){
+  let b = BELTS[0];
+  for(const x of BELTS){ if(s >= x.threshold) b = x; }
+  return b;
+}
+
+/* ================= WEAK-WORD TRACKING (SRS-lite) ================= */
+/* Per-kanji weight. Naik pas salah/miss, turun pas bener. Weight ini dipake
+   buat bias spawn: kata yang lo lemah bakal lebih sering muncul. */
+const WORD_STATS = store.get('jp_wordStats', {});
+function statFor(w){
+  if(!WORD_STATS[w.k]) WORD_STATS[w.k] = {c:0, w:0, m:0, weight:1};
+  return WORD_STATS[w.k];
+}
+function markCorrect(w, fast){
+  const s = statFor(w);
+  s.c++;
+  s.weight = Math.max(0.5, s.weight - (fast ? 1.2 : 0.6));
+  saveStatsSoon();
+}
+function markWrong(w){
+  const s = statFor(w);
+  s.w++;
+  s.weight = Math.min(9, s.weight + 2.2);
+  saveStatsSoon();
+}
+function markMiss(w){
+  const s = statFor(w);
+  s.m++;
+  s.weight = Math.min(9, s.weight + 1.6);
+  saveStatsSoon();
+}
+let _statsSaveT = null;
+function saveStatsSoon(){
+  if(_statsSaveT) return;
+  _statsSaveT = setTimeout(function(){
+    _statsSaveT = null;
+    store.set('jp_wordStats', WORD_STATS);
+  }, 500);
+}
+function weightedPickWord(pool){
+  if(!pool.length) return null;
+  let total = 0;
+  const wts = new Array(pool.length);
+  for(let i = 0; i < pool.length; i++){
+    const st = WORD_STATS[pool[i].k];
+    const wt = st ? Math.max(0.5, st.weight) : 1;
+    wts[i] = wt; total += wt;
+  }
+  let roll = Math.random() * total;
+  for(let i = 0; i < pool.length; i++){
+    roll -= wts[i];
+    if(roll <= 0) return pool[i];
+  }
+  return pool[pool.length - 1];
+}
+
+/* ================= TTS (native SpeechSynthesis, ja-JP) ================= */
+/* Voice detection lazy + async: getVoices() sering return [] di call pertama,
+   jadi kita listen voiceschanged juga. Kalo device nggak punya voice Jepang,
+   ttsAvailable=false dan tombol speaker di-hide dari review card. */
+let jaVoice = null;
+let ttsAvailable = false;
+function pickJaVoice(){
+  if(!('speechSynthesis' in window)) return;
+  const voices = speechSynthesis.getVoices();
+  jaVoice = voices.find(v => v.lang === 'ja-JP')
+         || voices.find(v => v.lang && v.lang.toLowerCase().indexOf('ja') === 0)
+         || null;
+  ttsAvailable = !!jaVoice;
+  /* Refresh review row affordance kalau overlay lagi kebuka pas voice-nya baru siap */
+  if(ttsAvailable){
+    document.querySelectorAll('.rev').forEach(r => r.classList.add('tts'));
+  }
+}
+function initTTS(){
+  if(!('speechSynthesis' in window)) return;
+  pickJaVoice();
+  if(!jaVoice){
+    speechSynthesis.addEventListener('voiceschanged', pickJaVoice);
+  }
+}
+function speakJa(text){
+  if(!ttsAvailable || muted || !text) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = jaVoice;
+    u.lang = 'ja-JP';
+    u.rate = 0.85;
+    u.pitch = 1.0;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ================= AUDIO (WebAudio synth, no external files) ================= */
+let AC = null;
+let muted = store.get('kr_muted', false);
+
+function audio(){
+  if(!AC){
+    try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(e){ AC = null; }
+  }
+  if(AC && AC.state === 'suspended'){ AC.resume(); }
+  return AC;
+}
+function beep(freq, dur, type, vol, delay, slideTo){
+  const ctx = audio();
+  if(!ctx || muted) return;
+  const t0 = ctx.currentTime + (delay || 0);
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(freq, t0);
+  if(slideTo){ o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); }
+  g.gain.setValueAtTime(vol || 0.14, t0);
+  g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t0); o.stop(t0 + dur + 0.03);
+}
+function noiseBurst(dur, vol, cutoff){
+  const ctx = audio();
+  if(!ctx || muted) return;
+  const n = Math.floor(ctx.sampleRate * dur);
+  const buf = ctx.createBuffer(1, n, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i = 0; i < n; i++){ d[i] = (Math.random() * 2 - 1) * (1 - i / n); }
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const f = ctx.createBiquadFilter();
+  f.type = 'lowpass';
+  f.frequency.value = cutoff || 900;
+  const g = ctx.createGain();
+  g.gain.value = vol || 0.2;
+  src.connect(f); f.connect(g); g.connect(ctx.destination);
+  src.start();
+}
+function sCorrect(streak){
+  const up = 1 + Math.min(streak, 12) * 0.028;
+  beep(620 * up, 0.07, 'sine', 0.11, 0);
+  beep(930 * up, 0.09, 'sine', 0.11, 0.055);
+}
+function sExplode(big){
+  noiseBurst(big ? 0.4 : 0.22, big ? 0.3 : 0.17, big ? 700 : 1000);
+}
+function sWrong(){
+  beep(170, 0.24, 'sawtooth', 0.16, 0, 110);
+  noiseBurst(0.15, 0.1, 500);
+}
+function sPower(){
+  beep(523, 0.09, 'triangle', 0.13, 0);
+  beep(784, 0.09, 'triangle', 0.13, 0.07);
+  beep(1047, 0.14, 'triangle', 0.13, 0.14);
+}
+function sLife(){
+  beep(880, 0.1, 'triangle', 0.14, 0);
+  beep(1175, 0.14, 'triangle', 0.14, 0.09);
+}
+function sBoss(){
+  beep(85, 0.5, 'square', 0.16, 0, 55);
+  beep(170, 0.4, 'sine', 0.1, 0.05, 110);
+}
+function sOver(){
+  beep(392, 0.22, 'sine', 0.14, 0);
+  beep(330, 0.22, 'sine', 0.14, 0.2);
+  beep(262, 0.5, 'sine', 0.14, 0.4, 196);
+}
+
+/* ================= DOM ================= */
+const $ = (id) => document.getElementById(id);
+const app = $('app'), field = $('field'), fx = $('fx'), pad = $('pad');
+const ansBtns = Array.from(pad.querySelectorAll('.ans'));
+const elLives = Array.from($('lives').children);
+const elCombo = $('combo'), elComboMult = $('comboMult'), elComboStreak = $('comboStreak');
+const elScore = $('score');
+const chipSlow = $('chipSlow'), chipShield = $('chipShield'), elSlowT = $('slowT');
+const elAnnounce = $('announce');
+const ctx2d = fx.getContext('2d');
+
+/* ================= STATE ================= */
+const POWER_TYPES = [
+  {id:'slow',  icon:'\u23F3', w:30},
+  {id:'clear', icon:'\uD83D\uDCA5', w:25},
+  {id:'shield',icon:'\uD83D\uDEE1\uFE0F', w:25},
+  {id:'life',  icon:'\u2764\uFE0F', w:20}
+];
+let S = null;
+let fieldH = 0, fieldW = 0;
+let lastTs = null;
+let particles = [];
+let rain = [];
+let rafId = null;
+
+function rnd(a, b){ return a + Math.random() * (b - a); }
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr){
+  for(let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function mult(streak){
+  return streak >= 20 ? 5 : streak >= 10 ? 3 : streak >= 6 ? 2 : streak >= 3 ? 1.5 : 1;
+}
+function newState(){
+  return {
+    t: 0, score: 0, streak: 0, maxStreak: 0, lives: 3,
+    shield: false, slowUntil: -1,
+    nextBoss: 45, nextPower: rnd(18, 30), lastSpawn: -99,
+    kanji: [], power: null,
+    lockUntil: -1,
+    nCorrect: 0, nWrong: 0, cleared: 0,
+    running: false, over: false, paused: false,
+    target: null, correctIdx: -1,
+    mode: currentMode,
+    belt: 0,               /* index belt saat ini di run ini */
+    mistakes: [],          /* kata yang wrong/miss run ini, buat review card */
+    milestoneShown: {}     /* set biar tiap milestone cuma flash sekali per run */
+  };
+}
+
+/* ================= LAYOUT ================= */
+function resize(){
+  fieldH = field.clientHeight;
+  fieldW = field.clientWidth;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  fx.width = Math.floor(fieldW * dpr);
+  fx.height = Math.floor(fieldH * dpr);
+  ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+
+/* ================= SPAWNING ================= */
+function maxConcurrent(t){ return t < 30 ? 1 : t < 60 ? 2 : 3; }
+function spawnInterval(t){ return Math.max(2.1, 4.2 - t * 0.015); }
+function fallRate(t){ return Math.min(0.115, 0.055 + t * 0.00033); }
+
+function pickLaneX(){
+  const lanes = [20, 50, 80];
+  const used = S.kanji.filter(o => o.y < fieldH * 0.35).map(o => o.laneIdx);
+  const free = [0, 1, 2].filter(i => used.indexOf(i) === -1);
+  const idx = free.length ? pick(free) : Math.floor(Math.random() * 3);
+  return { idx: idx, x: Math.min(86, Math.max(14, lanes[idx] + rnd(-7, 7))) };
+}
+function spawnKanji(isBoss){
+  const falling = S.kanji.map(o => o.word);
+  let pool = activePool.filter(w => falling.indexOf(w) === -1);
+  if(!pool.length) pool = activePool;
+  const word = weightedPickWord(pool);
+  const lane = pickLaneX();
+  /* Per-kanji modeId: normal mode selalu = S.mode, chaos pick random. */
+  const modeId = MODES[S.mode].chaos ? pick(CHAOS_SUBS) : S.mode;
+  const cfg = MODES[modeId];
+  const el = document.createElement('div');
+  el.className = 'kanji' + (cfg.promptCls ? ' ' + cfg.promptCls : '') + (isBoss ? ' boss' : '');
+  el.textContent = cfg.prompt(word);
+  field.appendChild(el);
+  const obj = {
+    word: word, el: el, boss: !!isBoss,
+    laneIdx: lane.idx, x: lane.x,
+    y: isBoss ? -80 : -50,
+    rate: isBoss ? 0.028 : fallRate(S.t),
+    born: S.t,
+    modeId: modeId
+  };
+  el.style.left = obj.x + '%';
+  el.style.transform = 'translate(-50%,' + obj.y + 'px)';
+  S.kanji.push(obj);
+  if(isBoss){
+    announce('\u26A1 BOSS WAVE');
+    sBoss();
+  }
+}
+function weightedPower(){
+  let types = POWER_TYPES;
+  if(S.lives >= 3){ types = types.filter(p => p.id !== 'life'); }
+  const total = types.reduce((a, p) => a + p.w, 0);
+  let roll = Math.random() * total;
+  for(const p of types){
+    roll -= p.w;
+    if(roll <= 0) return p;
+  }
+  return types[0];
+}
+function spawnPower(){
+  const p = weightedPower();
+  const el = document.createElement('div');
+  el.className = 'power';
+  el.textContent = p.icon;
+  field.appendChild(el);
+  const obj = { type: p.id, el: el, x: rnd(15, 85), y: -60, rate: 0.05 };
+  el.style.left = obj.x + '%';
+  el.style.transform = 'translateY(' + obj.y + 'px)';
+  el.addEventListener('pointerdown', function(ev){
+    ev.preventDefault();
+    ev.stopPropagation();
+    collectPower(obj);
+  });
+  S.power = obj;
+}
+
+/* ================= TARGET & OPTIONS ================= */
+function lowestKanji(){
+  let best = null;
+  for(const o of S.kanji){
+    if(!best || o.y > best.y) best = o;
+  }
+  return best;
+}
+function sharesKanjiChar(a, b){
+  for(const ch of a){
+    if(ch.charCodeAt(0) >= 0x4E00 && b.indexOf(ch) !== -1) return true;
+  }
+  return false;
+}
+function genOptions(){
+  const tgt = S.target;
+  /* Chaos mode: pake modeId per-target biar tombol match sama prompt yang jatuh. */
+  const cfg = MODES[tgt ? tgt.modeId : S.mode];
+  const extraCls = cfg.optCls ? ' ' + cfg.optCls : '';
+  if(!tgt){
+    pad.classList.add('empty');
+    ansBtns.forEach(b => { b.textContent = '\u2026'; b.className = 'ans' + extraCls; });
+    return;
+  }
+  pad.classList.remove('empty');
+  const correct = cfg.answer(tgt.word);
+  /* Distraktor pool berhubungan sama mode target. Kalau lagi chaos, ambil
+     jawaban dari kanji lain di layar pake mode masing-masing. */
+  const fallingAns = S.kanji.map(o => MODES[o.modeId].answer(o.word));
+  const taken = [correct];
+  const distract = [];
+
+  if(tgt.boss){
+    const sim = shuffle(activePool.filter(w =>
+      w !== tgt.word && cfg.bossSimilar(tgt.word, w)
+    ));
+    for(const w of sim){
+      const d = cfg.answer(w);
+      if(taken.indexOf(d) === -1 && fallingAns.indexOf(d) === -1){
+        distract.push(d); taken.push(d);
+        if(distract.length === 3) break;
+      }
+    }
+  }
+  let guard = 0;
+  while(distract.length < 3 && guard++ < 400){
+    const d = cfg.answer(pick(activePool));
+    if(taken.indexOf(d) === -1 && fallingAns.indexOf(d) === -1){
+      distract.push(d); taken.push(d);
+    }
+  }
+  const opts = shuffle([correct].concat(distract));
+  S.correctIdx = opts.indexOf(correct);
+  ansBtns.forEach((b, i) => {
+    b.textContent = opts[i];
+    b.className = 'ans' + extraCls;
+  });
+}
+function retarget(){
+  const low = lowestKanji();
+  if(low !== S.target){
+    if(S.target && S.target.el){ S.target.el.classList.remove('target'); }
+    S.target = low;
+    if(low){ low.el.classList.add('target'); }
+    genOptions();
+    S.lockUntil = S.t + 0.22;
+  }
+}
+
+/* ================= SCORING / EFFECTS ================= */
+function floatText(xPct, yPx, text, cls){
+  const el = document.createElement('div');
+  el.className = 'float-pts' + (cls ? ' ' + cls : '');
+  el.textContent = text;
+  el.style.left = xPct + '%';
+  el.style.top = Math.max(10, yPx - 10) + 'px';
+  field.appendChild(el);
+  setTimeout(function(){ el.remove(); }, 900);
+}
+function explodeAt(xPct, yPx, big, gold){
+  const xPx = fieldW * xPct / 100;
+  const n = big ? 30 : 16;
+  const palette = gold
+    ? ['#ffd93d', '#ff6b47', '#fff3c4', '#ffb347']
+    : ['#ff6b47', '#ffd93d', '#4ecdc4', '#ffffff'];
+  for(let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2;
+    const sp = rnd(60, big ? 320 : 220);
+    particles.push({
+      x: xPx, y: yPx,
+      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40,
+      life: rnd(0.4, big ? 0.9 : 0.7), age: 0,
+      size: rnd(2, big ? 6 : 4.5),
+      color: pick(palette)
+    });
+  }
+}
+function shake(){
+  app.classList.remove('shake');
+  void app.offsetWidth;
+  app.classList.add('shake');
+}
+function announce(text){
+  elAnnounce.textContent = text;
+  elAnnounce.classList.remove('show');
+  void elAnnounce.offsetWidth;
+  elAnnounce.classList.add('show');
+}
+function removeKanji(obj){
+  obj.el.remove();
+  const i = S.kanji.indexOf(obj);
+  if(i !== -1) S.kanji.splice(i, 1);
+  if(S.target === obj) S.target = null;
+}
+
+/* ================= GAMEPLAY EVENTS ================= */
+function answer(i, btn){
+  if(!S.running || S.paused || S.over) return;
+  if(S.t < S.lockUntil) return;
+  const tgt = S.target;
+  if(!tgt) return;
+
+  if(i === S.correctIdx){
+    const base = tgt.boss ? 50 : 10;
+    const remFrac = Math.max(0, 1 - tgt.y / fieldH);
+    const bonus = Math.round(remFrac * 10);
+    const m = mult(S.streak + 1);
+    const pts = Math.round((base + bonus) * m);
+    S.streak++;
+    if(S.streak > S.maxStreak) S.maxStreak = S.streak;
+    S.score += pts;
+    S.nCorrect++; S.cleared++;
+    /* SRS-lite: fast = tap sebelum turun setengah layar */
+    markCorrect(tgt.word, remFrac > 0.5);
+    btn.classList.add('good');
+    explodeAt(tgt.x, tgt.y, tgt.boss, tgt.boss);
+    floatText(tgt.x, tgt.y, '+' + pts, '');
+    sCorrect(S.streak);
+    sExplode(tgt.boss);
+    removeKanji(tgt);
+    S.lockUntil = S.t + 0.22;
+    checkMilestone();
+    checkPromotion();
+    retarget();
+  }else{
+    S.nWrong++;
+    if(tgt && tgt.word){
+      markWrong(tgt.word);
+      S.mistakes.push(tgt.word);
+    }
+    btn.classList.add('bad');
+    setTimeout(function(){ btn.classList.remove('bad'); }, 450);
+    S.lockUntil = S.t + 0.35;
+    loseLife('\u2717 salah');
+  }
+  updateHUD();
+}
+
+/* ---------- COMBO MILESTONE FLASH ---------- */
+const MILESTONES = [
+  {streak:10, jp:'\u7d20\u6674\u3089\u3057\u3044', sub:'\u00d710 COMBO'},
+  {streak:20, jp:'\u5b8c\u74a7',       sub:'\u00d720 COMBO \u2014 BLAZE!'},
+  {streak:35, jp:'\u795e\u696d',       sub:'\u00d735 COMBO \u2014 DIVINE'},
+  {streak:50, jp:'\u4f1d\u8aac',       sub:'\u00d750 COMBO \u2014 LEGEND'}
+];
+function checkMilestone(){
+  for(const ms of MILESTONES){
+    if(S.streak >= ms.streak && !S.milestoneShown[ms.streak]){
+      S.milestoneShown[ms.streak] = true;
+      showMilestone(ms.jp, ms.sub);
+      break;
+    }
+  }
+}
+function showMilestone(jp, sub){
+  const el = $('milestone');
+  el.innerHTML = '<div class="ms-jp">' + jp + '</div><div class="ms-sub">' + sub + '</div>';
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  beep(880, 0.08, 'triangle', 0.14, 0);
+  beep(1175, 0.09, 'triangle', 0.14, 0.06);
+  beep(1568, 0.14, 'triangle', 0.14, 0.13);
+}
+
+/* ---------- BELT PROMOTION ---------- */
+function checkPromotion(){
+  const nb = beltForScore(S.score);
+  if(nb.i > S.belt){
+    S.belt = nb.i;
+    showPromotion(nb);
+    const best = store.get('kr_bestBelt', 0);
+    if(nb.i > best) store.set('kr_bestBelt', nb.i);
+  }
+}
+function showPromotion(belt){
+  const el = $('promotion');
+  el.innerHTML = '<div class="p-eyebrow">\u6607\u7d1a \u00b7 PROMOTION</div>'
+    + '<div class="p-jp" style="color:' + belt.color + ';text-shadow:0 0 24px ' + belt.color + '88, 0 0 60px ' + belt.color + '44">'
+    + belt.jp + '</div>'
+    + '<div class="p-label">' + belt.label + ' BELT</div>';
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  beep(523, 0.1, 'triangle', 0.14, 0);
+  beep(659, 0.1, 'triangle', 0.14, 0.08);
+  beep(784, 0.1, 'triangle', 0.14, 0.16);
+  beep(1047, 0.2, 'triangle', 0.14, 0.24);
+}
+function loseLife(label){
+  if(S.shield){
+    S.shield = false;
+    floatText(50, fieldH * 0.4, '\uD83D\uDEE1\uFE0F combo aman!', 'pw');
+  }else{
+    S.streak = 0;
+  }
+  S.lives--;
+  shake();
+  sWrong();
+  if(label) floatText(50, fieldH * 0.55, label, 'bad');
+  if(S.lives <= 0){
+    S.lives = 0;
+    updateHUD();
+    gameOver();
+  }
+}
+function collectPower(pw){
+  if(!S.running || S.paused || S.over || S.power !== pw) return;
+  pw.el.remove();
+  S.power = null;
+  S.nextPower = S.t + rnd(20, 34);
+  sPower();
+  if(pw.type === 'slow'){
+    S.slowUntil = S.t + 5;
+    floatText(pw.x, pw.y, '\u23F3 SLOW TIME', 'pw');
+  }else if(pw.type === 'clear'){
+    const m = mult(S.streak);
+    let gained = 0;
+    const list = S.kanji.slice();
+    for(const o of list){
+      const base = o.boss ? 50 : 10;
+      const pts = Math.round(base * m);
+      gained += pts;
+      S.cleared++;
+      explodeAt(o.x, o.y, o.boss, o.boss);
+      removeKanji(o);
+    }
+    sExplode(true);
+    if(gained > 0) floatText(50, fieldH * 0.4, '\uD83D\uDCA5 +' + gained, 'pw');
+    S.score += gained;
+    retarget();
+  }else if(pw.type === 'shield'){
+    S.shield = true;
+    floatText(pw.x, pw.y, '\uD83D\uDEE1\uFE0F SHIELD', 'pw');
+  }else if(pw.type === 'life'){
+    if(S.lives < 3){ S.lives++; sLife(); }
+    floatText(pw.x, pw.y, '\u2764\uFE0F +1', 'pw');
+  }
+  updateHUD();
+}
+
+/* ================= HUD ================= */
+function updateHUD(){
+  elScore.childNodes[0].nodeValue = S.score;
+  elLives.forEach((h, i) => h.classList.toggle('lost', i >= S.lives));
+  const m = mult(S.streak);
+  if(S.streak > 0){
+    elCombo.classList.add('on');
+    elComboMult.textContent = '\u00D7' + m;
+    elComboStreak.textContent = S.streak + ' combo';
+  }else{
+    elCombo.classList.remove('on');
+    elComboMult.textContent = '\u00D71';
+    elComboStreak.textContent = 'combo';
+  }
+  document.body.classList.toggle('blaze', S.streak >= 20);
+  chipShield.classList.toggle('show', S.shield);
+}
+function updateMuteBtns(){
+  const label = muted ? '\uD83D\uDD07' : '\uD83D\uDD0A';
+  $('btnMute').textContent = label;
+  $('btnMute2').textContent = label + (muted ? ' Suara: OFF' : ' Suara: ON');
+}
+function updateStartStats(){
+  $('stHigh').textContent = store.get('kr_high', 0);
+  $('stCombo').textContent = store.get('kr_bestCombo', 0);
+  $('stGames').textContent = store.get('kr_games', 0);
+  const bestBeltIdx = store.get('kr_bestBelt', 0);
+  const bb = BELTS[Math.max(0, Math.min(BELTS.length - 1, bestBeltIdx))];
+  const bel = $('stBelt');
+  bel.textContent = bb.jp;
+  bel.style.color = bb.color;
+  bel.style.textShadow = '0 0 12px ' + bb.color + '66';
+}
+function renderReview(){
+  const wrap = $('reviewWrap');
+  const list = $('reviewList');
+  list.innerHTML = '';
+  const seen = {};
+  const uniq = [];
+  for(const w of S.mistakes){
+    if(!seen[w.k]){ seen[w.k] = true; uniq.push(w); }
+    if(uniq.length >= 5) break;
+  }
+  if(!uniq.length){
+    wrap.classList.remove('show');
+    return;
+  }
+  for(const w of uniq){
+    const row = document.createElement('div');
+    row.className = 'rev' + (ttsAvailable ? ' tts' : '');
+    /* Kolom kanji + kolom (reading/meaning). Pake textContent buat safety. */
+    const k = document.createElement('div'); k.className = 'rk'; k.textContent = w.k;
+    const t = document.createElement('div'); t.className = 'rtxt';
+    const r = document.createElement('div'); r.className = 'rr'; r.textContent = w.r;
+    const m = document.createElement('div'); m.className = 'rm'; m.textContent = disp(w.m);
+    t.appendChild(r); t.appendChild(m);
+    row.appendChild(k); row.appendChild(t);
+    /* Speaker icon: hanya render kalau voice ja-JP tersedia. Tap = pronounce reading. */
+    if(ttsAvailable){
+      const spk = document.createElement('button');
+      spk.className = 'rev-spk';
+      spk.setAttribute('aria-label', 'putar bacaan');
+      spk.innerHTML = '&#128266;';
+      row.appendChild(spk);
+      row.addEventListener('click', function(){
+        spk.classList.remove('play'); void spk.offsetWidth; spk.classList.add('play');
+        speakJa(w.r);
+      });
+    }
+    list.appendChild(row);
+  }
+  wrap.classList.add('show');
+}
+function renderBeltEarned(){
+  const el = $('beltEarned');
+  if(S.belt > 0){
+    const b = BELTS[S.belt];
+    el.innerHTML = '<span class="be-jp" style="color:' + b.color
+      + ';text-shadow:0 0 10px ' + b.color + '77">' + b.jp
+      + '</span>' + b.label + ' BELT';
+    el.classList.add('show');
+  }else{
+    el.classList.remove('show');
+  }
+}
+
+/* ================= MAIN LOOP ================= */
+function loop(ts){
+  rafId = requestAnimationFrame(loop);
+  if(!S || !S.running) return;
+  if(lastTs === null){ lastTs = ts; return; }
+  let dt = (ts - lastTs) / 1000;
+  lastTs = ts;
+  if(S.paused || S.over){ drawFx(dt, true); return; }
+  dt = Math.min(dt, 0.05);
+  S.t += dt;
+
+  const slowActive = S.t < S.slowUntil;
+  const speedFactor = slowActive ? 0.5 : 1;
+  document.body.classList.toggle('slowmo', slowActive);
+  chipSlow.classList.toggle('show', slowActive);
+  if(slowActive){ elSlowT.textContent = Math.ceil(S.slowUntil - S.t); }
+
+  /* gerakkan kanji */
+  for(const o of S.kanji.slice()){
+    o.y += o.rate * fieldH * speedFactor * dt;
+    o.el.style.transform = 'translate(-50%,' + o.y + 'px)';
+    o.el.classList.toggle('urgent', o.y > fieldH * 0.72);
+    if(o.y >= fieldH - 8){
+      explodeAt(o.x, fieldH - 14, false, false);
+      markMiss(o.word);
+      S.mistakes.push(o.word);
+      removeKanji(o);
+      loseLife('MISS');
+      if(S.over) return;
+    }
+  }
+
+  /* gerakkan power-up */
+  if(S.power){
+    S.power.y += S.power.rate * fieldH * speedFactor * dt;
+    S.power.el.style.transform = 'translateY(' + S.power.y + 'px)';
+    if(S.power.y >= fieldH - 20){
+      S.power.el.remove();
+      S.power = null;
+      S.nextPower = S.t + rnd(20, 34);
+    }
+  }
+
+  /* spawn boss */
+  if(S.t >= S.nextBoss && !S.kanji.some(o => o.boss)){
+    spawnKanji(true);
+    S.nextBoss += 45;
+    S.lastSpawn = S.t;
+  }
+  /* spawn normal */
+  const normals = S.kanji.filter(o => !o.boss).length;
+  if(normals < maxConcurrent(S.t) && (S.t - S.lastSpawn) > spawnInterval(S.t)){
+    spawnKanji(false);
+    S.lastSpawn = S.t;
+  }
+  /* spawn power-up */
+  if(!S.power && S.t >= S.nextPower){
+    spawnPower();
+  }
+
+  retarget();
+  updateHUD();
+  drawFx(dt, false);
+}
+
+/* ================= CANVAS FX (particles + hujan ambience) ================= */
+function drawFx(dt, frozen){
+  ctx2d.clearRect(0, 0, fieldW, fieldH);
+
+  /* hujan latar: makin rame seiring fase */
+  const wantRain = S && S.running && !S.over ? (S.t < 30 ? 12 : S.t < 60 ? 20 : 30) : 8;
+  while(rain.length < wantRain){
+    rain.push({ x: Math.random() * fieldW, y: Math.random() * fieldH, len: rnd(10, 26), sp: rnd(140, 300) });
+  }
+  if(rain.length > wantRain) rain.length = wantRain;
+  ctx2d.lineWidth = 1;
+  for(const r of rain){
+    if(!frozen){
+      r.y += r.sp * dt;
+      if(r.y > fieldH + 30){ r.y = -30; r.x = Math.random() * fieldW; }
+    }
+    ctx2d.strokeStyle = 'rgba(78,205,196,0.10)';
+    ctx2d.beginPath();
+    ctx2d.moveTo(r.x, r.y);
+    ctx2d.lineTo(r.x, r.y + r.len);
+    ctx2d.stroke();
+  }
+
+  /* partikel ledakan */
+  for(let i = particles.length - 1; i >= 0; i--){
+    const p = particles[i];
+    if(!frozen){
+      p.age += dt;
+      if(p.age >= p.life){ particles.splice(i, 1); continue; }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 260 * dt;
+    }
+    const alpha = 1 - p.age / p.life;
+    ctx2d.globalAlpha = alpha;
+    ctx2d.fillStyle = p.color;
+    ctx2d.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+  }
+  ctx2d.globalAlpha = 1;
+}
+
+/* ================= GAME FLOW ================= */
+function clearField(){
+  if(S){
+    for(const o of S.kanji){ o.el.remove(); }
+    if(S.power){ S.power.el.remove(); }
+  }
+  particles = [];
+  field.querySelectorAll('.float-pts').forEach(e => e.remove());
+}
+function startGame(){
+  rebuildPool();
+  clearField();
+  S = newState();
+  S.running = true;
+  lastTs = null;
+  resize();
+  document.body.classList.remove('blaze', 'slowmo');
+  $('startOverlay').classList.add('hidden');
+  $('overOverlay').classList.add('hidden');
+  $('pauseOverlay').classList.add('hidden');
+  $('milestone').classList.remove('show');
+  $('promotion').classList.remove('show');
+  $('reviewWrap').classList.remove('show');
+  $('beltEarned').classList.remove('show');
+  pad.classList.add('empty');
+  pad.classList.remove('locked');
+  updateHUD();
+  audio();
+  announce(MODES[S.mode].jp + ' MODE');
+  if(rafId === null){ rafId = requestAnimationFrame(loop); }
+}
+function gameOver(){
+  S.over = true;
+  document.body.classList.remove('blaze', 'slowmo');
+  chipSlow.classList.remove('show');
+  sOver();
+
+  const prevHigh = store.get('kr_high', 0);
+  const isRecord = S.score > prevHigh;
+  if(isRecord) store.set('kr_high', S.score);
+  const prevCombo = store.get('kr_bestCombo', 0);
+  if(S.maxStreak > prevCombo) store.set('kr_bestCombo', S.maxStreak);
+  store.set('kr_games', store.get('kr_games', 0) + 1);
+
+  const total = S.nCorrect + S.nWrong;
+  const acc = total ? Math.round(100 * S.nCorrect / total) : 0;
+  $('finalScore').textContent = S.score;
+  $('ovCombo').textContent = S.maxStreak;
+  $('ovAcc').textContent = acc + '%';
+  $('ovWords').textContent = S.cleared;
+  $('ovTime').textContent = Math.floor(S.t) + 's';
+  $('newRecord').classList.toggle('show', isRecord && S.score > 0);
+
+  renderBeltEarned();
+  renderReview();
+
+  setTimeout(function(){
+    $('overOverlay').classList.remove('hidden');
+    updateStartStats();
+  }, 650);
+}
+function pauseGame(){
+  if(!S || !S.running || S.over || S.paused) return;
+  S.paused = true;
+  $('pauseOverlay').classList.remove('hidden');
+}
+function resumeGame(){
+  if(!S || !S.paused) return;
+  S.paused = false;
+  lastTs = null;
+  $('pauseOverlay').classList.add('hidden');
+}
+function goHome(){
+  if(S){
+    S.running = false;
+    S.paused = false;
+    S.over = true;
+  }
+  clearField();
+  document.body.classList.remove('blaze', 'slowmo');
+  chipSlow.classList.remove('show');
+  chipShield.classList.remove('show');
+  pad.classList.add('empty');
+  $('pauseOverlay').classList.add('hidden');
+  $('overOverlay').classList.add('hidden');
+  $('milestone').classList.remove('show');
+  $('promotion').classList.remove('show');
+  $('startOverlay').classList.remove('hidden');
+  updateStartStats();
+}
+
+/* ================= WIRING ================= */
+ansBtns.forEach(btn => {
+  btn.addEventListener('pointerdown', function(ev){
+    ev.preventDefault();
+    answer(parseInt(btn.dataset.i, 10), btn);
+  });
+});
+$('btnStart').addEventListener('click', startGame);
+$('btnRetry').addEventListener('click', startGame);
+$('btnPause').addEventListener('click', pauseGame);
+$('btnResume').addEventListener('click', resumeGame);
+$('btnHome').addEventListener('click', goHome);
+
+function updateModeUI(){
+  document.querySelectorAll('#modeSelect .mode-pill').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === currentMode);
+  });
+  const cfg = MODES[currentMode];
+  const sub = $('startSub'); if(sub) sub.textContent = cfg.sub;
+  const how = $('startHow'); if(how) how.innerHTML = cfg.howto;
+}
+document.querySelectorAll('#modeSelect .mode-pill').forEach(btn => {
+  btn.addEventListener('click', function(){
+    currentMode = btn.dataset.mode;
+    store.set('kr_mode', currentMode);
+    updateModeUI();
+  });
+});
+updateModeUI();
+
+function updateLevelUI(){
+  document.querySelectorAll('#levelSelect .mode-pill').forEach(b => {
+    b.classList.toggle('active', b.dataset.level === currentLevel);
+  });
+}
+document.querySelectorAll('#levelSelect .mode-pill').forEach(btn => {
+  btn.addEventListener('click', function(){
+    currentLevel = btn.dataset.level;
+    store.set('kr_level', currentLevel);
+    rebuildPool();
+    updateLevelUI();
+  });
+});
+updateLevelUI();
+function toggleMute(){
+  muted = !muted;
+  store.set('kr_muted', muted);
+  updateMuteBtns();
+  if(!muted){ beep(660, 0.08, 'sine', 0.1, 0); }
+}
+$('btnMute').addEventListener('click', toggleMute);
+$('btnMute2').addEventListener('click', toggleMute);
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden) pauseGame();
+});
+document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
+
+/* ================= INIT ================= */
+resize();
+updateMuteBtns();
+updateStartStats();
+initTTS();
+rafId = requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f0e13">
+<title>準備 — Junbi · JLPT N4 Prep</title>
+<style>
+  :root{
+    --bg:#0f0e13; --surface:#1a1822; --surface2:#242030;
+    --orange:#ff6b47; --teal:#4ecdc4; --gold:#ffd93d;
+    --text:#e8e6f0; --dim:#8a8398;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    min-height:100dvh}
+  body{
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255,107,71,0.10), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(78,205,196,0.08), transparent 50%),
+      var(--bg);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:32px 20px 40px;
+  }
+  .wrap{width:100%;max-width:520px}
+  .eyebrow{
+    font-size:11px;letter-spacing:3px;color:var(--teal);
+    text-transform:uppercase;font-weight:700;text-align:center;margin-bottom:8px
+  }
+  h1{
+    font-family:'Noto Serif JP','Yu Mincho',serif;
+    font-size:64px;font-weight:900;text-align:center;margin:0 0 4px;
+    background:linear-gradient(180deg,#fff 0%, #c9c3d9 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    line-height:1;letter-spacing:-1px;
+  }
+  .subtitle{
+    text-align:center;color:var(--dim);font-size:13px;
+    margin:0 0 32px;line-height:1.5
+  }
+  .subtitle b{color:var(--text);font-weight:600}
+  .games{display:flex;flex-direction:column;gap:14px}
+  a.card{
+    display:block;text-decoration:none;color:inherit;
+    background:var(--surface);border:1px solid rgba(255,255,255,0.06);
+    border-radius:16px;padding:22px 20px;
+    transition:transform .12s, border-color .12s, background .12s;
+    position:relative;overflow:hidden;
+  }
+  a.card:hover{border-color:rgba(255,107,71,0.35);background:var(--surface2)}
+  a.card:active{transform:scale(0.98)}
+  .card .jp{
+    font-family:'Noto Serif JP',serif;font-weight:700;
+    font-size:20px;color:var(--orange);margin-bottom:2px
+  }
+  .card h2{font-size:16px;font-weight:700;margin:0 0 4px}
+  .card p{font-size:12px;color:var(--dim);margin:0;line-height:1.5}
+  .card .arrow{
+    position:absolute;right:20px;top:50%;transform:translateY(-50%);
+    color:var(--dim);font-size:20px;transition:transform .12s, color .12s
+  }
+  a.card:hover .arrow{color:var(--orange);transform:translateY(-50%) translateX(4px)}
+  .foot{
+    margin-top:28px;text-align:center;color:var(--dim);font-size:11px;
+    line-height:1.6
+  }
+  .foot a{color:var(--teal);text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">JLPT N4 · Prep</div>
+    <h1>準備</h1>
+    <p class="subtitle">
+      <b>Junbi</b> &middot; koleksi game buat drill N4.<br>
+      Vocab, kanji, grammar. Mobile-first, offline-ready.
+    </p>
+    <nav class="games">
+      <a class="card" href="kanji-rain.html">
+        <div class="jp">漢字レイン</div>
+        <h2>Kanji Rain</h2>
+        <p>Arcade tap-based. Kanji jatuh, pilih arti sebelum kena garis. Vocab + reading drill.</p>
+        <span class="arrow">&rsaquo;</span>
+      </a>
+      <a class="card" href="sentence-puzzle.html">
+        <div class="jp">文パズル</div>
+        <h2>Sentence Puzzle</h2>
+        <p>Susun kalimat dari chunks. Fokus grammar N4 — particle, kondisional, passive, causative.</p>
+        <span class="arrow">&rsaquo;</span>
+      </a>
+    </nav>
+    <p class="foot">
+      Source: <a href="https://github.com/mahdihrs/junbi">github.com/mahdihrs/junbi</a>
+    </p>
+  </div>
+</body>
+</html>
