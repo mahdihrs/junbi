@@ -81,6 +81,31 @@ body {
   letter-spacing: 2px;
 }
 
+.jlpt-toggle {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.jlpt-btn {
+  min-width: 64px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #8a8398;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: color .12s, border-color .12s, background .12s;
+}
+.jlpt-btn:active { transform: scale(0.96); }
+.jlpt-btn.selected {
+  color: #ff6b47;
+  border-color: rgba(255, 107, 71, 0.6);
+  background: rgba(255, 107, 71, 0.08);
+}
+
 .mode-picker {
   width: 100%;
   max-width: 400px;
@@ -540,7 +565,12 @@ body {
   <div class="title-block">
     <div class="title-jp">文パズル</div>
     <div class="title-sub">Sentence Puzzle</div>
-    <div class="title-tag">JLPT N4 · GRAMMAR DRILL</div>
+    <div class="title-tag" id="titleTag">JLPT N4 · GRAMMAR DRILL</div>
+  </div>
+
+  <div class="jlpt-toggle" id="jlptToggle">
+    <button class="jlpt-btn selected" data-jlpt="N4" onclick="selectJlpt('N4')">N4</button>
+    <button class="jlpt-btn" data-jlpt="N5" onclick="selectJlpt('N5')">N5</button>
   </div>
 
   <div class="mode-picker">
@@ -712,7 +742,44 @@ const SENTENCES = [
 
   // ---- noni ----
   {jp:"たくさん勉強したのに試験に落ちた。", meaning:"Padahal udah belajar banyak, tetep aja gagal ujian.", chunks:["たくさん","勉強したのに","試験に","落ちた。"], distractors:["少し","勉強したから","試験を","受かった。"], grammar:"noni", level:4},
-  {jp:"高いのに美味しくない。", meaning:"Padahal mahal, tapi nggak enak.", chunks:["高いのに","美味しくない。"], distractors:["高いから","美味しいです。"], grammar:"noni", level:3}
+  {jp:"高いのに美味しくない。", meaning:"Padahal mahal, tapi nggak enak.", chunks:["高いのに","美味しくない。"], distractors:["高いから","美味しいです。"], grammar:"noni", level:3},
+
+  // ============================================================
+  // ============== N5 (JLPT N5 · from Bunpou deck) =============
+  // ============================================================
+
+  // ---- n5-copula ----
+  {jp:"学生だ。", meaning:"Dia siswa.", chunks:["学生","だ"], distractors:["です","を"], grammar:"n5-copula", level:1, jlpt:"N5"},
+  {jp:"綺麗だった。", meaning:"Tadinya cantik.", chunks:["綺麗","だった"], distractors:["です","じゃない"], grammar:"n5-copula", level:1, jlpt:"N5"},
+  {jp:"犬じゃない。", meaning:"Bukan anjing.", chunks:["犬","じゃない"], distractors:["だ","を"], grammar:"n5-copula", level:1, jlpt:"N5"},
+  {jp:"りんごじゃなかった。", meaning:"Ternyata bukan apel.", chunks:["りんご","じゃなかった"], distractors:["だった","が"], grammar:"n5-copula", level:2, jlpt:"N5"},
+  {jp:"これはあなたの本でしょう。", meaning:"Ini bukumu, kan?", chunks:["これは","あなたの","本","でしょう"], distractors:["これが","本を"], grammar:"n5-copula", level:2, jlpt:"N5"},
+
+  // ---- n5-particles ----
+  {jp:"私はトムです。", meaning:"Gue Tom.", chunks:["私は","トム","です"], distractors:["私が","トムを"], grammar:"n5-particles", level:1, jlpt:"N5"},
+  {jp:"あなたもトムです。", meaning:"Lo juga Tom.", chunks:["あなたも","トム","です"], distractors:["あなたは","トムを"], grammar:"n5-particles", level:1, jlpt:"N5"},
+  {jp:"これは私のペンです。", meaning:"Ini pulpen gue.", chunks:["これは","私の","ペン","です"], distractors:["私が","ペンを"], grammar:"n5-particles", level:2, jlpt:"N5"},
+  {jp:"漢字を覚える。", meaning:"Ngapalin kanji.", chunks:["漢字を","覚える"], distractors:["漢字が","覚えた"], grammar:"n5-particles", level:1, jlpt:"N5"},
+  {jp:"学校へ行く。", meaning:"Pergi ke sekolah.", chunks:["学校へ","行く"], distractors:["学校を","来る"], grammar:"n5-particles", level:1, jlpt:"N5"},
+  {jp:"彼はあそこにいます。", meaning:"Dia ada di sana.", chunks:["彼は","あそこに","います"], distractors:["あそこで","あります"], grammar:"n5-particles", level:2, jlpt:"N5"},
+  {jp:"バスで行く。", meaning:"Pergi naik bus.", chunks:["バスで","行く"], distractors:["バスに","行った"], grammar:"n5-particles", level:1, jlpt:"N5"},
+  {jp:"コンビニでお水やおかしを買った。", meaning:"Beli air sama snack di konbini.", chunks:["コンビニで","お水や","おかしを","買った"], distractors:["コンビニに","お水を","おかしが"], grammar:"n5-particles", level:2, jlpt:"N5"},
+  {jp:"一人だけです。", meaning:"Cuma sendirian.", chunks:["一人","だけ","です"], distractors:["だけが","しか"], grammar:"n5-particles", level:2, jlpt:"N5"},
+
+  // ---- n5-kosoado ----
+  {jp:"あれは何？", meaning:"Itu apa?", chunks:["あれは","何"], distractors:["あれを","誰"], grammar:"n5-kosoado", level:1, jlpt:"N5"},
+  {jp:"あの人はトムです。", meaning:"Orang itu Tom.", chunks:["あの人は","トム","です"], distractors:["あの人を","トムが"], grammar:"n5-kosoado", level:1, jlpt:"N5"},
+  {jp:"どの寿司屋がいいですか。", meaning:"Restoran sushi yang mana yang bagus?", chunks:["どの","寿司屋が","いいですか"], distractors:["どれ","寿司屋を"], grammar:"n5-kosoado", level:2, jlpt:"N5"},
+  {jp:"どこに行きますか。", meaning:"Mau ke mana?", chunks:["どこに","行きますか"], distractors:["どこで","行くか"], grammar:"n5-kosoado", level:1, jlpt:"N5"},
+
+  // ---- n5-existence ----
+  {jp:"本がある。", meaning:"Ada buku.", chunks:["本が","ある"], distractors:["本を","いる"], grammar:"n5-existence", level:1, jlpt:"N5"},
+  {jp:"冷蔵庫にケーキがまだあります。", meaning:"Masih ada kue di kulkas.", chunks:["冷蔵庫に","ケーキが","まだ","あります"], distractors:["冷蔵庫で","ケーキを","もう"], grammar:"n5-existence", level:2, jlpt:"N5"},
+  {jp:"ベッドがある部屋。", meaning:"Kamar yang ada kasurnya.", chunks:["ベッドが","ある","部屋"], distractors:["ベッドを","いる"], grammar:"n5-existence", level:2, jlpt:"N5"},
+
+  // ---- n5-question ----
+  {jp:"これは本ですか。", meaning:"Ini buku?", chunks:["これは","本","ですか"], distractors:["本を","でした"], grammar:"n5-question", level:1, jlpt:"N5"},
+  {jp:"誰ですか。", meaning:"Siapa?", chunks:["誰","ですか"], distractors:["何","です"], grammar:"n5-question", level:1, jlpt:"N5"}
 ];
 
 const GRAMMAR_LABELS = {
@@ -729,11 +796,24 @@ const GRAMMAR_LABELS = {
   "passive":         {jp:"受身", id:"Passive (rareru)"},
   "causative":       {jp:"使役", id:"Causative (saseru)"},
   "you-ni":          {jp:"〜ように・ために", id:"Purpose (you-ni / tame-ni)"},
-  "noni":            {jp:"〜のに", id:"Contrast (noni)"}
+  "noni":            {jp:"〜のに", id:"Contrast (noni)"},
+  // ---- N5 ----
+  "n5-copula":       {jp:"だ・です", id:"Kopula (da/desu, negatif, lampau)"},
+  "n5-particles":    {jp:"助詞", id:"Partikel N5 (は・が・を・に・で・へ・の)"},
+  "n5-kosoado":      {jp:"こそあど", id:"Penunjuk (kore/are/dono/doko)"},
+  "n5-existence":    {jp:"ある・いる", id:"Keberadaan (aru/iru)"},
+  "n5-question":     {jp:"疑問", id:"Pertanyaan (ka/dare/nani)"}
+};
+
+// Buckets grouped by JLPT level — drives the level toggle + picker filtering.
+const JLPT_BUCKETS = {
+  N4: ["particle-basic","kara-node","te-iru","te-aru","te-oku","te-shimau","conditional-tara","conditional-ba","conditional-to","conditional-nara","passive","causative","you-ni","noni"],
+  N5: ["n5-copula","n5-particles","n5-kosoado","n5-existence","n5-question"]
 };
 
 // ========== STATE ==========
 const state = {
+  jlpt: 'N4',                // 'N4' or 'N5' — which level's grammar to drill
   mode: 'grammar',           // 'grammar' or 'timeattack'
   selectedGrammar: new Set(),
   pool: [],
@@ -765,23 +845,37 @@ function showScreen(id) {
 }
 
 // ========== START SCREEN ==========
+// Treat sentences with no jlpt field as N4 (the original dataset).
+function sentenceJlpt(s) { return s.jlpt || 'N4'; }
+
 function renderGrammarPicker() {
   const grid = document.getElementById('grammarGrid');
   const counts = {};
-  SENTENCES.forEach(s => counts[s.grammar] = (counts[s.grammar] || 0) + 1);
-  const keys = Object.keys(GRAMMAR_LABELS).filter(k => counts[k]);
+  SENTENCES.filter(s => sentenceJlpt(s) === state.jlpt)
+           .forEach(s => counts[s.grammar] = (counts[s.grammar] || 0) + 1);
+  // Only buckets that belong to this level AND actually have sentences.
+  const keys = (JLPT_BUCKETS[state.jlpt] || []).filter(k => counts[k]);
   grid.innerHTML = '';
+  state.selectedGrammar.clear();
   keys.forEach(k => {
     const b = document.createElement('button');
-    b.className = 'grammar-chip';
+    b.className = 'grammar-chip selected';
     b.dataset.grammar = k;
     b.innerHTML = '<span class="jp">' + GRAMMAR_LABELS[k].jp + '</span><span class="cnt">(' + counts[k] + ')</span>';
     b.onclick = () => toggleGrammar(k, b);
     grid.appendChild(b);
+    state.selectedGrammar.add(k); // preselect all
   });
-  // preselect all
-  keys.forEach(k => state.selectedGrammar.add(k));
-  grid.querySelectorAll('.grammar-chip').forEach(c => c.classList.add('selected'));
+}
+
+function selectJlpt(level) {
+  state.jlpt = level;
+  document.querySelectorAll('.jlpt-btn').forEach(b => {
+    b.classList.toggle('selected', b.dataset.jlpt === level);
+  });
+  document.getElementById('titleTag').textContent = 'JLPT ' + level + ' · GRAMMAR DRILL';
+  renderGrammarPicker();
+  document.getElementById('startBtn').disabled = state.mode === 'grammar' && state.selectedGrammar.size === 0;
 }
 
 function toggleGrammar(k, btn) {
@@ -807,10 +901,11 @@ function selectMode(mode) {
 // ========== GAME START ==========
 function startGame() {
   // build pool
+  const atLevel = SENTENCES.filter(s => sentenceJlpt(s) === state.jlpt);
   if (state.mode === 'grammar') {
-    state.pool = SENTENCES.filter(s => state.selectedGrammar.has(s.grammar));
+    state.pool = atLevel.filter(s => state.selectedGrammar.has(s.grammar));
   } else {
-    state.pool = SENTENCES.slice();
+    state.pool = atLevel.slice();
   }
   state.pool = shuffle(state.pool.slice());
   state.currentIdx = -1;
