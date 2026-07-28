@@ -227,12 +227,12 @@ body {
   gap: 6px;
 }
 .grammar-chip {
-  background: rgba(38,69,110, 0.08);
-  border: 1px solid rgba(38,69,110, 0.25);
+  background: transparent;
+  border: 1px solid var(--rule);
   border-radius: 2px;
   padding: 8px 6px;
   font-size: 11px;
-  color: var(--sumi-2);
+  color: var(--sumi-3);
   cursor: pointer;
   transition: all 0.15s;
   font-family: inherit;
@@ -240,9 +240,9 @@ body {
 }
 .grammar-chip:active { transform: scale(0.96); }
 .grammar-chip.selected {
-  background: rgba(38,69,110, 0.25);
-  border-color: var(--ai);
-  color: var(--sumi);
+  background: var(--shu-wash);
+  border-color: var(--shu);
+  color: var(--shu);
   font-weight: 600;
 }
 .grammar-chip .cnt { color: var(--sumi-3); font-size: 9px; margin-left: 2px; }
