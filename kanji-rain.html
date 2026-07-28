@@ -330,6 +330,20 @@ body.slowmo #field{background:var(--paper-2)}
   transition:transform .1s;
 }
 .bigbtn:active{transform:scale(.96)}
+/* Secondary: leaves the game for the Junbi hub. Kept quiet so it never
+   competes with MAIN LAGI, which is the action you want after a run. */
+.homelink{
+  display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+  font-family:var(--data);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sumi-3);text-decoration:none;
+  border:1px solid var(--rule);border-radius:2px;padding:9px 16px;
+  transition:color .12s,border-color .12s;
+}
+.homelink .jp{
+  font-family:var(--mincho);font-size:14px;letter-spacing:.06em;text-transform:none;
+}
+.homelink:hover,.homelink:focus-visible{color:var(--sumi);border-color:var(--sumi)}
+.homelink:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
 .stats-row{
   display:flex;gap:22px;justify-content:center;margin-top:26px;flex-wrap:wrap;
 }
@@ -588,6 +602,7 @@ body.slowmo #field{background:var(--paper-2)}
       <div id="reviewList" class="review-list"></div>
     </div>
     <button class="bigbtn" id="btnRetry">&#8635; MAIN LAGI</button>
+    <a class="homelink" href="index.html">&larr; <span class="jp">準備</span> Junbi</a>
   </div>
 
   <!-- PAUSE -->
