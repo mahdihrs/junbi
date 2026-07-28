@@ -3,108 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0f0e13">
-<title>準備 — Junbi · JLPT N4 Prep</title>
+<meta name="theme-color" content="#FAF9F5">
+<title>準備 — Junbi · JLPT</title>
+<script>
+/* Apply saved theme before paint to avoid a flash. */
+(function(){try{var t=localStorage.getItem('junbi_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <style>
+/* ================= TOKENS ================= */
+:root{
+  --paper:#FAF9F5; --paper-2:#F1EFE6; --paper-3:#E7E4D8;
+  --sumi:#16150F; --sumi-2:#4A473C; --sumi-3:#807B6C;
+  --shu:#C8302A; --shu-wash:rgba(200,48,42,.09);
+  --grid:#7A9A7E; --grid-line:rgba(122,154,126,.42);
+  --ai:#26456E;
+  --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
+}
+@media (prefers-color-scheme:dark){
   :root{
-    --bg:#0f0e13; --surface:#1a1822; --surface2:#242030;
-    --orange:#ff6b47; --teal:#4ecdc4; --gold:#ffd93d;
-    --text:#e8e6f0; --dim:#8a8398;
+    --paper:#14130F; --paper-2:#1C1A15; --paper-3:#26231C;
+    --sumi:#EDE9DA; --sumi-2:#B3AD9B; --sumi-3:#807A6B;
+    --shu:#E8574A; --shu-wash:rgba(232,87,74,.14);
+    --grid:#7FA285; --grid-line:rgba(127,162,133,.32);
+    --ai:#8FB0D6;
+    --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
-    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-    min-height:100dvh}
-  body{
-    background:
-      radial-gradient(ellipse at 20% 10%, rgba(255,107,71,0.10), transparent 50%),
-      radial-gradient(ellipse at 80% 90%, rgba(78,205,196,0.08), transparent 50%),
-      var(--bg);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:32px 20px 40px;
-  }
-  .wrap{width:100%;max-width:520px}
-  .eyebrow{
-    font-size:11px;letter-spacing:3px;color:var(--teal);
-    text-transform:uppercase;font-weight:700;text-align:center;margin-bottom:8px
-  }
-  h1{
-    font-family:'Noto Serif JP','Yu Mincho',serif;
-    font-size:64px;font-weight:900;text-align:center;margin:0 0 4px;
-    background:linear-gradient(180deg,#fff 0%, #c9c3d9 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    line-height:1;letter-spacing:-1px;
-  }
-  .subtitle{
-    text-align:center;color:var(--dim);font-size:13px;
-    margin:0 0 32px;line-height:1.5
-  }
-  .subtitle b{color:var(--text);font-weight:600}
-  .games{display:flex;flex-direction:column;gap:14px}
-  a.card{
-    display:block;text-decoration:none;color:inherit;
-    background:var(--surface);border:1px solid rgba(255,255,255,0.06);
-    border-radius:16px;padding:22px 20px;
-    transition:transform .12s, border-color .12s, background .12s;
-    position:relative;overflow:hidden;
-  }
-  a.card:hover{border-color:rgba(255,107,71,0.35);background:var(--surface2)}
-  a.card:active{transform:scale(0.98)}
-  .card .jp{
-    font-family:'Noto Serif JP',serif;font-weight:700;
-    font-size:20px;color:var(--orange);margin-bottom:2px
-  }
-  .card h2{font-size:16px;font-weight:700;margin:0 0 4px}
-  .card h2 .tag{
-    font-size:9px;font-weight:800;letter-spacing:1px;color:var(--teal);
-    border:1px solid rgba(78,205,196,0.4);border-radius:5px;
-    padding:1px 5px;margin-left:6px;vertical-align:middle
-  }
-  .card p{font-size:12px;color:var(--dim);margin:0;line-height:1.5}
-  .card .arrow{
-    position:absolute;right:20px;top:50%;transform:translateY(-50%);
-    color:var(--dim);font-size:20px;transition:transform .12s, color .12s
-  }
-  a.card:hover .arrow{color:var(--orange);transform:translateY(-50%) translateX(4px)}
-  .foot{
-    margin-top:28px;text-align:center;color:var(--dim);font-size:11px;
-    line-height:1.6
-  }
-  .foot a{color:var(--teal);text-decoration:none}
-  .foot a:hover{text-decoration:underline}
+}
+:root[data-theme="dark"]{
+  --paper:#14130F; --paper-2:#1C1A15; --paper-3:#26231C;
+  --sumi:#EDE9DA; --sumi-2:#B3AD9B; --sumi-3:#807A6B;
+  --shu:#E8574A; --shu-wash:rgba(232,87,74,.14);
+  --grid:#7FA285; --grid-line:rgba(127,162,133,.32);
+  --ai:#8FB0D6;
+  --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
+}
+:root[data-theme="light"]{
+  --paper:#FAF9F5; --paper-2:#F1EFE6; --paper-3:#E7E4D8;
+  --sumi:#16150F; --sumi-2:#4A473C; --sumi-3:#807B6C;
+  --shu:#C8302A; --shu-wash:rgba(200,48,42,.09);
+  --grid:#7A9A7E; --grid-line:rgba(122,154,126,.42);
+  --ai:#26456E;
+  --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
+}
+:root{
+  --mincho:'Hiragino Mincho ProN','Yu Mincho',YuMincho,'Noto Serif JP',serif;
+  --gothic:'Hiragino Sans','Yu Gothic','Noto Sans JP',system-ui,sans-serif;
+  --latin:system-ui,-apple-system,'Segoe UI',sans-serif;
+  --data:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--sumi);
+  font-family:var(--latin);min-height:100dvh}
+body{padding:0 clamp(1.1rem,5vw,2rem) 3rem;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:34rem;margin:0 auto}
+
+/* ================= MASTHEAD ================= */
+.mast{display:flex;align-items:flex-start;gap:1rem;
+  padding:clamp(1.75rem,7vw,3rem) 0 1rem;border-bottom:2px solid var(--sumi)}
+.hanko{width:52px;height:52px;flex:none;background:var(--shu);color:#fff;
+  display:grid;place-items:center;border-radius:2px;
+  font-family:var(--mincho);font-size:1.7rem;font-weight:700;line-height:1;padding-bottom:.08em}
+.mast-t{flex:1;min-width:0}
+.mast-t h1{font-family:var(--mincho);font-size:2rem;font-weight:700;margin:0;
+  letter-spacing:.08em;line-height:1.1}
+.mast-t .rom{font-family:var(--data);font-size:.6875rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--sumi-3);margin-top:.35rem}
+.theme-t{align-self:center;flex:none;width:40px;height:40px;border-radius:2px;
+  border:1px solid var(--rule);background:transparent;color:var(--sumi-2);
+  font-family:var(--mincho);font-size:1.05rem;cursor:pointer;line-height:1}
+.theme-t:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+
+.intro{color:var(--sumi-2);font-size:.9375rem;line-height:1.6;margin:1.1rem 0 0;max-width:44ch}
+
+/* ================= CARDS ================= */
+.stack{display:grid;gap:1px;background:var(--rule);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:1.75rem}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--paper);
+  padding:1.25rem .25rem;position:relative;transition:background .12s}
+a.card:hover,a.card:focus-visible{background:var(--paper-2);outline:none}
+a.card:focus-visible{box-shadow:inset 3px 0 0 var(--shu)}
+.card .jp{font-family:var(--mincho);font-weight:700;color:var(--sumi);line-height:1.2}
+.card h2{font-family:var(--latin);font-size:.9375rem;font-weight:700;margin:.3rem 0 .25rem;
+  display:flex;align-items:center;gap:.5rem}
+.card p{font-size:.8125rem;color:var(--sumi-2);margin:0;line-height:1.55;max-width:46ch}
+.card .lv{font-family:var(--data);font-size:.625rem;letter-spacing:.14em;
+  color:var(--shu);border:1px solid var(--shu);border-radius:2px;padding:.05rem .3rem}
+
+/* Hero: the daily driver gets the weight. */
+a.hero .jp{font-size:2.1rem;letter-spacing:.04em}
+a.hero{padding:1.6rem .25rem 1.5rem}
+a.hero p{font-size:.875rem}
+/* Study tools: quieter, paired. */
+a.tool .jp{font-size:1.35rem}
+
+.foot{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);
+  font-family:var(--data);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sumi-3);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.foot a{color:var(--grid);text-decoration:none}
+.foot a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="eyebrow">JLPT N4 · Prep</div>
-    <h1>準備</h1>
-    <p class="subtitle">
-      <b>Junbi</b> &middot; koleksi game &amp; tool buat belajar JLPT.<br>
-      Vocab, kanji, grammar. Mobile-first, offline-ready.
+    <header class="mast">
+      <div class="hanko" aria-hidden="true">準</div>
+      <div class="mast-t">
+        <h1>準備</h1>
+        <div class="rom">Junbi · JLPT N5 &middot; N4</div>
+      </div>
+      <button class="theme-t" id="themeT" aria-label="Ganti tema">暗</button>
+    </header>
+
+    <p class="intro">
+      Kumpulan alat belajar JLPT. Kosakata, kanji, dan tata bahasa —
+      dipakai dari HP, jalan tanpa internet.
     </p>
-    <nav class="games">
-      <a class="card" href="kanji-rain.html">
+
+    <nav class="stack">
+      <a class="card hero" href="kanji-rain.html">
         <div class="jp">漢字レイン</div>
         <h2>Kanji Rain</h2>
-        <p>Arcade tap-based. Kanji jatuh, pilih arti sebelum kena garis. Vocab + reading drill.</p>
-        <span class="arrow">&rsaquo;</span>
+        <p>Kanji berjatuhan, pilih artinya sebelum menyentuh garis.
+           Latihan kecepatan baca kosakata N4.</p>
       </a>
-      <a class="card" href="sentence-puzzle.html">
+      <a class="card tool" href="sentence-puzzle.html">
         <div class="jp">文パズル</div>
-        <h2>Sentence Puzzle</h2>
-        <p>Susun kalimat dari chunks. Fokus grammar N4 &amp; N5 — particle, kondisional, passive, causative.</p>
-        <span class="arrow">&rsaquo;</span>
+        <h2>Sentence Puzzle <span class="lv">N5 · N4</span></h2>
+        <p>Susun potongan kalimat sampai urutannya benar. Fokus partikel,
+           bentuk kondisional, pasif, dan kausatif.</p>
       </a>
-      <a class="card" href="grammar-spotlight.html">
+      <a class="card tool" href="grammar-spotlight.html">
         <div class="jp">文法スポットライト</div>
-        <h2>Grammar Spotlight <span class="tag">N5</span></h2>
-        <p>Pola grammar dari kalimat asli video Shun, diurut dari yang paling sering. Ada furigana &amp; arti.</p>
-        <span class="arrow">&rsaquo;</span>
+        <h2>Grammar Spotlight <span class="lv">N5</span></h2>
+        <p>Pola tata bahasa dari kalimat asli penutur asli, diurutkan dari
+           yang paling sering muncul. Lengkap dengan furigana dan arti.</p>
       </a>
     </nav>
-    <p class="foot">
-      Source: <a href="https://github.com/mahdihrs/junbi">github.com/mahdihrs/junbi</a>
-    </p>
+
+    <div class="foot">
+      <span>準備 Junbi</span>
+      <a href="https://github.com/mahdihrs/junbi">github.com/mahdihrs/junbi</a>
+    </div>
   </div>
+
+<script>
+(function(){
+  var r=document.documentElement,K='junbi_theme',b=document.getElementById('themeT');
+  function cur(){return r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');}
+  function upd(){b.textContent=cur()==='dark'?'明':'暗';}
+  b.addEventListener('click',function(){
+    var n=cur()==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);
+    try{localStorage.setItem(K,n);}catch(e){}
+    upd();
+  });
+  upd();
+})();
+</script>
 </body>
 </html>

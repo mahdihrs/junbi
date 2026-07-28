@@ -3,103 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0f0e13">
+<meta name="theme-color" content="#FAF9F5">
 <title>文法スポットライト — Grammar Spotlight N5</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<script>
+(function(){try{var t=localStorage.getItem('junbi_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <style>
+  /* ================= TOKENS ================= */
   :root{
-    --bg:#0f0e13; --surface:#1a1822; --surface2:#242030;
-    --orange:#ff6b47; --teal:#4ecdc4; --gold:#ffd93d; --green:#51cf66;
-    --text:#e8e6f0; --dim:#8a8398; --line:rgba(255,255,255,0.07);
+    --paper:#FAF9F5; --paper-2:#F1EFE6; --paper-3:#E7E4D8;
+    --sumi:#16150F; --sumi-2:#4A473C; --sumi-3:#807B6C;
+    --shu:#C8302A; --shu-wash:rgba(200,48,42,.09);
+    --grid:#7A9A7E; --ai:#26456E;
+    --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
   }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14130F; --paper-2:#1C1A15; --paper-3:#26231C;
+      --sumi:#EDE9DA; --sumi-2:#B3AD9B; --sumi-3:#807A6B;
+      --shu:#E8574A; --shu-wash:rgba(232,87,74,.14);
+      --grid:#7FA285; --ai:#8FB0D6;
+      --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#14130F; --paper-2:#1C1A15; --paper-3:#26231C;
+    --sumi:#EDE9DA; --sumi-2:#B3AD9B; --sumi-3:#807A6B;
+    --shu:#E8574A; --shu-wash:rgba(232,87,74,.14);
+    --grid:#7FA285; --ai:#8FB0D6;
+    --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
+  }
+  :root[data-theme="light"]{
+    --paper:#FAF9F5; --paper-2:#F1EFE6; --paper-3:#E7E4D8;
+    --sumi:#16150F; --sumi-2:#4A473C; --sumi-3:#807B6C;
+    --shu:#C8302A; --shu-wash:rgba(200,48,42,.09);
+    --grid:#7A9A7E; --ai:#26456E;
+    --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
+  }
+  :root{
+    --mincho:'Hiragino Mincho ProN','Yu Mincho',YuMincho,'Noto Serif JP',serif;
+    --gothic:'Hiragino Sans','Yu Gothic','Noto Sans JP',system-ui,sans-serif;
+    --latin:system-ui,-apple-system,'Segoe UI',sans-serif;
+    --data:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  }
+
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-  html,body{background:var(--bg);color:var(--text);
-    font-family:'Inter',system-ui,-apple-system,sans-serif;min-height:100dvh}
-  body{
-    background:
-      radial-gradient(ellipse at 15% 0%, rgba(255,107,71,0.10), transparent 45%),
-      radial-gradient(ellipse at 90% 100%, rgba(78,205,196,0.07), transparent 45%),
-      var(--bg);
-    padding:0 0 60px;
-  }
-  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  html,body{background:var(--paper);color:var(--sumi);
+    font-family:var(--latin);min-height:100dvh}
+  body{padding:0 0 60px}
+  .wrap{max-width:40rem;margin:0 auto;padding:0 clamp(1rem,4vw,1.25rem)}
 
-  header{padding:28px 16px 18px;text-align:center;position:sticky;top:0;z-index:5;
-    background:linear-gradient(180deg, var(--bg) 70%, transparent);
-    backdrop-filter:blur(2px)}
-  .eyebrow{font-size:10px;letter-spacing:3px;color:var(--teal);font-weight:800;text-transform:uppercase}
-  h1{font-family:'Noto Serif JP',serif;font-size:34px;font-weight:900;margin:4px 0 2px;
-    letter-spacing:-.5px}
-  h1 .en{display:block;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:var(--dim);letter-spacing:2px;margin-top:2px}
-  .sub{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5}
-  .sub b{color:var(--text)}
+  /* ================= MASTHEAD ================= */
+  header{position:sticky;top:0;z-index:5;background:var(--paper);
+    border-bottom:2px solid var(--sumi);
+    max-width:40rem;margin:0 auto;padding:1.5rem clamp(1rem,4vw,1.25rem) 0}
+  .mast{display:flex;align-items:flex-start;gap:.85rem}
+  .hanko{width:44px;height:44px;flex:none;background:var(--shu);color:#fff;
+    display:grid;place-items:center;border-radius:2px;
+    font-family:var(--mincho);font-size:1.45rem;font-weight:700;line-height:1;padding-bottom:.08em}
+  .mast-t{flex:1;min-width:0}
+  h1{font-family:var(--mincho);font-size:1.5rem;font-weight:700;letter-spacing:.05em;line-height:1.15}
+  h1 .en{display:block;font-family:var(--data);font-size:.625rem;font-weight:400;
+    color:var(--sumi-3);letter-spacing:.2em;margin-top:.3rem}
+  .theme-t{align-self:center;flex:none;width:36px;height:36px;border-radius:2px;
+    border:1px solid var(--rule);background:transparent;color:var(--sumi-2);
+    font-family:var(--mincho);font-size:.95rem;cursor:pointer;line-height:1}
+  .theme-t:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+  .sub{font-family:var(--data);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--sumi-3);margin-top:.75rem}
+  .sub b{color:var(--sumi);font-weight:400}
 
-  .controls{display:flex;gap:8px;justify-content:center;margin:16px 0 8px;flex-wrap:wrap}
-  .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
-  .seg button{border:0;background:transparent;color:var(--dim);font-weight:700;font-size:12px;
-    padding:6px 14px;border-radius:999px;cursor:pointer;transition:.12s}
-  .seg button.on{background:var(--surface2);color:var(--orange)}
+  .controls{display:flex;gap:.4rem;margin:.85rem 0 .75rem;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+  .seg button{border:0;background:transparent;color:var(--sumi-3);
+    font-family:var(--data);font-weight:400;font-size:.625rem;letter-spacing:.1em;
+    text-transform:uppercase;padding:.4rem .7rem;cursor:pointer;transition:.12s}
+  .seg button.on{background:var(--sumi);color:var(--paper)}
+  .seg button:focus-visible{outline:2px solid var(--shu);outline-offset:-2px}
 
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;
-    margin:10px 0;overflow:hidden;transition:border-color .12s}
-  .card.open{border-color:rgba(255,107,71,0.35)}
-  .head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
-  .rank{font-size:11px;font-weight:800;color:var(--dim);min-width:20px}
+  /* ================= PATTERN ROWS ================= */
+  .card{border-bottom:1px solid var(--rule);transition:background .12s}
+  .card.open{background:var(--paper-2)}
+  .head{display:flex;align-items:baseline;gap:.75rem;padding:.9rem .1rem;cursor:pointer;user-select:none}
+  .rank{font-family:var(--data);font-size:.6875rem;color:var(--sumi-3);min-width:1.6rem;
+    font-variant-numeric:tabular-nums}
   .pat{flex:1;min-width:0}
-  .pat .jp{font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:17px;line-height:1.2}
-  .pat .desc{font-size:11px;color:var(--dim);margin-top:2px}
-  .cnt{font-weight:900;font-size:18px;color:var(--gold);min-width:26px;text-align:right}
-  .cnt .x{font-size:10px;color:var(--dim);font-weight:700}
-  .bar{height:4px;background:var(--surface2);border-radius:2px;margin:0 16px 12px;overflow:hidden}
-  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:2px}
-  .lowtag{display:inline-block;font-size:9px;color:var(--dim);border:1px solid var(--line);
-    border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:middle}
+  .pat .jp{font-family:var(--gothic);font-weight:700;font-size:1.0625rem;line-height:1.25}
+  .pat .desc{font-size:.75rem;color:var(--sumi-2);margin-top:.15rem;line-height:1.45}
+  .cnt{font-family:var(--data);font-size:1.05rem;color:var(--sumi);min-width:2.2rem;text-align:right;
+    font-variant-numeric:tabular-nums}
+  .cnt .x{font-size:.625rem;color:var(--sumi-3)}
+  .bar{height:3px;background:var(--paper-3);margin:0 .1rem .8rem;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--shu)}
+  .lowtag{display:inline-block;font-family:var(--data);font-size:.5625rem;color:var(--sumi-3);
+    border:1px solid var(--rule);border-radius:2px;padding:0 .3rem;margin-left:.4rem;
+    vertical-align:middle;letter-spacing:.06em}
 
-  .exs{display:none;padding:2px 16px 14px}
+  /* ================= EXAMPLES ================= */
+  .exs{display:none;padding:0 .1rem .5rem}
   .card.open .exs{display:block}
-  .ex{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+  .ex{padding:.9rem 0;border-top:1px solid var(--rule-soft);display:flex;gap:.75rem;align-items:flex-start}
   .ex .body{flex:1;min-width:0}
-  .ex .jp{font-family:'Noto Sans JP',sans-serif;font-size:16px;line-height:2.1}
-  .ex .jp mark{background:transparent;color:var(--orange);font-weight:700;
-    border-bottom:2px solid rgba(255,107,71,0.5);padding-bottom:1px}
-  .ex .jp ruby rt{font-size:.5em;color:var(--teal);font-weight:400;
-    transition:opacity .15s}
+  .ex .jp{font-family:var(--mincho);font-size:1.0625rem;line-height:2.05}
+  .ex .jp mark{background:var(--shu-wash);color:var(--shu);font-weight:700;
+    border-bottom:2px solid var(--shu);padding-bottom:1px}
+  .ex .jp ruby rt{font-size:.48em;color:var(--grid);font-weight:400;transition:opacity .15s}
   body.nofuri .ex .jp rt{opacity:0}
-  .idbox{margin-top:6px}
-  .idbox summary{display:inline-flex;align-items:center;gap:4px;cursor:pointer;
-    list-style:none;font-size:10px;font-weight:700;letter-spacing:.5px;
-    color:var(--teal);border:1px solid var(--line);border-radius:999px;
-    padding:2px 10px;user-select:none;transition:.12s}
+  .idbox{margin-top:.4rem}
+  .idbox summary{display:inline-flex;align-items:center;cursor:pointer;list-style:none;
+    font-family:var(--data);font-size:.5625rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--sumi-3);border:1px solid var(--rule);border-radius:2px;
+    padding:.15rem .5rem;user-select:none;transition:.12s}
   .idbox summary::-webkit-details-marker{display:none}
   .idbox summary::marker{content:""}
-  .idbox summary::before{content:"🇮🇩 arti"}
-  .idbox[open] summary{color:var(--dim)}
-  .idbox[open] summary::before{content:"arti ▲"}
-  .ex .id{font-size:12px;color:var(--dim);margin-top:6px;line-height:1.45}
-  .src{font-size:9px;color:var(--dim);border:1px solid var(--line);border-radius:999px;
-    padding:2px 7px;white-space:nowrap;flex-shrink:0;margin-top:5px}
+  .idbox summary::before{content:"意味"}
+  .idbox summary:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+  .idbox[open] summary{border-color:var(--shu);color:var(--shu)}
+  .ex .id{font-size:.8125rem;color:var(--sumi-2);margin-top:.5rem;line-height:1.5}
+  .src{font-family:var(--data);font-size:.5625rem;color:var(--sumi-3);
+    white-space:nowrap;flex-shrink:0;margin-top:.5rem;letter-spacing:.06em}
 
-  .foot{text-align:center;color:var(--dim);font-size:10px;margin-top:24px;line-height:1.6}
-  .foot a{color:var(--teal);text-decoration:none}
+  .foot{color:var(--sumi-3);font-family:var(--data);font-size:.5625rem;letter-spacing:.1em;
+    text-transform:uppercase;margin-top:2rem;line-height:1.9;
+    max-width:40rem;margin-left:auto;margin-right:auto;padding:1rem clamp(1rem,4vw,1.25rem) 0;
+    border-top:1px solid var(--rule)}
+  .foot b{color:var(--sumi-2);font-weight:400}
 </style>
 </head>
 <body>
   <header>
-    <div class="eyebrow">JLPT N5 · GRAMMAR</div>
-    <h1>文法スポットライト<span class="en">GRAMMAR SPOTLIGHT</span></h1>
+    <div class="mast">
+      <div class="hanko" aria-hidden="true">文</div>
+      <div class="mast-t">
+        <h1>文法スポットライト<span class="en">GRAMMAR SPOTLIGHT · N5</span></h1>
+      </div>
+      <button class="theme-t" id="themeT" aria-label="Ganti tema">暗</button>
+    </div>
     <div class="sub" id="sub"></div>
     <div class="controls">
       <div class="seg" id="sortSeg">
-        <button data-sort="freq" class="on">Sering dipakai</button>
+        <button data-sort="freq" class="on">Sering</button>
         <button data-sort="jp">A→Z</button>
       </div>
       <div class="seg" id="furiSeg">
         <button id="furiBtn" class="on">ふりがな</button>
       </div>
       <div class="seg" id="artiSeg">
-        <button id="artiBtn">arti</button>
+        <button id="artiBtn">意味</button>
       </div>
     </div>
   </header>
@@ -107,8 +157,8 @@
   <div class="wrap" id="list"></div>
 
   <div class="foot">
-    Dari transkrip video <b>Japanese with Shun</b> · pattern di-tag otomatis.<br>
-    Tap kartu buat lihat contoh kalimat asli.
+    Dari transkrip <b>Japanese with Shun</b> &middot; pola ditandai otomatis.<br>
+    Ketuk baris untuk melihat kalimat aslinya.
   </div>
 
 <script>
@@ -1376,6 +1426,22 @@ artiBtn.onclick = () => {
   artiBtn.classList.toggle('on', artiOpen);
   document.querySelectorAll('.idbox').forEach(d => d.open = artiOpen);
 };
+
+/* Theme: 暗 = switch to dark, 明 = switch back to light. */
+(function(){
+  const r = document.documentElement, K = 'junbi_theme',
+        b = document.getElementById('themeT');
+  const cur = () => r.getAttribute('data-theme') ||
+    (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  const upd = () => { b.textContent = cur() === 'dark' ? '明' : '暗'; };
+  b.addEventListener('click', () => {
+    const n = cur() === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', n);
+    try { localStorage.setItem(K, n); } catch(e){}
+    upd();
+  });
+  upd();
+})();
 
 render();
 </script>
