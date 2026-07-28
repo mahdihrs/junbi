@@ -17,6 +17,8 @@
   --grid:#7A9A7E; --grid-line:rgba(122,154,126,.42); --ai:#26456E;
   --wakatake:#3F7D57; --yamabuki:#9A6B12;
   --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
+  --overlay:rgba(250,249,245,.93);
+  --tint-1:rgba(22,21,15,.03); --tint-2:rgba(22,21,15,.06); --tint-3:rgba(22,21,15,.10);
   --belt-white:#9A958A; --belt-yellow:#B8860B; --belt-green:#3F7D57;
   --belt-blue:#26456E; --belt-brown:#7A5230; --belt-black:#16150F;
   --belt-master:#C8302A;
@@ -29,6 +31,8 @@
     --grid:#7FA285; --grid-line:rgba(127,162,133,.32); --ai:#8FB0D6;
     --wakatake:#79B894; --yamabuki:#DCAE4E;
     --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
+  --overlay:rgba(20,19,15,.93);
+  --tint-1:rgba(237,233,218,.04); --tint-2:rgba(237,233,218,.07); --tint-3:rgba(237,233,218,.12);
   --belt-white:#EDE9DA; --belt-yellow:#DCAE4E; --belt-green:#79B894;
   --belt-blue:#8FB0D6; --belt-brown:#B08050; --belt-black:#6B6558;
   --belt-master:#E8574A;
@@ -41,6 +45,8 @@
   --grid:#7FA285; --grid-line:rgba(127,162,133,.32); --ai:#8FB0D6;
   --wakatake:#79B894; --yamabuki:#DCAE4E;
   --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
+  --overlay:rgba(20,19,15,.93);
+  --tint-1:rgba(237,233,218,.04); --tint-2:rgba(237,233,218,.07); --tint-3:rgba(237,233,218,.12);
   --belt-white:#EDE9DA; --belt-yellow:#DCAE4E; --belt-green:#79B894;
   --belt-blue:#8FB0D6; --belt-brown:#B08050; --belt-black:#6B6558;
   --belt-master:#E8574A;
@@ -52,6 +58,8 @@
   --grid:#7A9A7E; --grid-line:rgba(122,154,126,.42); --ai:#26456E;
   --wakatake:#3F7D57; --yamabuki:#9A6B12;
   --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
+  --overlay:rgba(250,249,245,.93);
+  --tint-1:rgba(22,21,15,.03); --tint-2:rgba(22,21,15,.06); --tint-3:rgba(22,21,15,.10);
   --belt-white:#9A958A; --belt-yellow:#B8860B; --belt-green:#3F7D57;
   --belt-blue:#26456E; --belt-brown:#7A5230; --belt-black:#16150F;
   --belt-master:#C8302A;
@@ -157,16 +165,16 @@ body.blaze #combo{
 /* ---------- FIELD ---------- */
 #field{flex:1;position:relative;overflow:hidden}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-body.slowmo #field{background:var(--paper-2);top:0;left:0;
+body.slowmo #field{background:var(--paper-2)}
+.kanji{
+  position:absolute;top:0;left:0;
   font-family:var(--gothic);font-weight:900;
   font-size:34px;line-height:1;color:var(--text);
-  
   will-change:transform;z-index:3;white-space:nowrap;
   transition:color .2s;
 }
 .kanji.target{
-  color:var(--sumi);
-  
+  color:var(--shu);
 }
 .kanji.target::after{
   content:"";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);
@@ -175,9 +183,11 @@ body.slowmo #field{background:var(--paper-2);top:0;left:0;
   filter:drop-shadow(0 0 5px rgba(200,48,42,0.8));
 }
 .kanji.urgent{animation:urgentPulse .45s ease-in-out infinite alternate}
+/* Urgency without glow. Must not animate `transform` — the game loop writes
+   translate() inline every frame and a CSS animation would override the fall. */
 @keyframes urgentPulse{
-  from{}
-  to{}
+  from{color:var(--sumi);opacity:.8}
+  to{color:var(--shu);opacity:1}
 }
 .kanji.boss{
   font-size:58px;
@@ -292,7 +302,7 @@ body.slowmo #field{background:var(--paper-2);top:0;left:0;
 /* ---------- OVERLAYS ---------- */
 .overlay{
   position:absolute;inset:0;z-index:20;
-  background:rgba(250,249,245,0.92);
+  background:var(--overlay);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   display:flex;flex-direction:column;align-items:center;justify-content:safe center;
   text-align:center;padding:28px;gap:0;
@@ -1856,6 +1866,12 @@ function spawnKanji(isBoss){
   el.className = 'kanji' + (cfg.promptCls ? ' ' + cfg.promptCls : '') + (isBoss ? ' boss' : '');
   el.textContent = cfg.prompt(word);
   field.appendChild(el);
+  /* Elemen dipusatkan pakai translate(-50%), jadi separuh lebarnya menjulur ke
+     kiri/kanan titik lane. Prompt panjang (mode reverse bisa sampai 220px) bikin
+     teks kepotong di tepi. Ukur dulu, baru jepit x-nya biar tetap di dalam field. */
+  const halfPct = fieldW ? (el.offsetWidth / 2) / fieldW * 100 : 0;
+  const minX = halfPct + 2, maxX = 98 - halfPct;
+  lane.x = maxX < minX ? 50 : Math.min(maxX, Math.max(minX, lane.x));
   const obj = {
     word: word, el: el, boss: !!isBoss,
     laneIdx: lane.idx, x: lane.x,
