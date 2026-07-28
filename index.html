@@ -55,6 +55,11 @@
     font-size:20px;color:var(--orange);margin-bottom:2px
   }
   .card h2{font-size:16px;font-weight:700;margin:0 0 4px}
+  .card h2 .tag{
+    font-size:9px;font-weight:800;letter-spacing:1px;color:var(--teal);
+    border:1px solid rgba(78,205,196,0.4);border-radius:5px;
+    padding:1px 5px;margin-left:6px;vertical-align:middle
+  }
   .card p{font-size:12px;color:var(--dim);margin:0;line-height:1.5}
   .card .arrow{
     position:absolute;right:20px;top:50%;transform:translateY(-50%);
@@ -74,7 +79,7 @@
     <div class="eyebrow">JLPT N4 · Prep</div>
     <h1>準備</h1>
     <p class="subtitle">
-      <b>Junbi</b> &middot; koleksi game buat drill N4.<br>
+      <b>Junbi</b> &middot; koleksi game &amp; tool buat belajar JLPT.<br>
       Vocab, kanji, grammar. Mobile-first, offline-ready.
     </p>
     <nav class="games">
@@ -87,7 +92,13 @@
       <a class="card" href="sentence-puzzle.html">
         <div class="jp">文パズル</div>
         <h2>Sentence Puzzle</h2>
-        <p>Susun kalimat dari chunks. Fokus grammar N4 — particle, kondisional, passive, causative.</p>
+        <p>Susun kalimat dari chunks. Fokus grammar N4 &amp; N5 — particle, kondisional, passive, causative.</p>
+        <span class="arrow">&rsaquo;</span>
+      </a>
+      <a class="card" href="grammar-spotlight.html">
+        <div class="jp">文法スポットライト</div>
+        <h2>Grammar Spotlight <span class="tag">N5</span></h2>
+        <p>Pola grammar dari kalimat asli video Shun, diurut dari yang paling sering. Ada furigana &amp; arti.</p>
         <span class="arrow">&rsaquo;</span>
       </a>
     </nav>

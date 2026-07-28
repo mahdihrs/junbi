@@ -1,0 +1,1146 @@
+{
+  "generated": "2026-07-28",
+  "totalSentences": 369,
+  "sources": [
+    "nagoya-beach",
+    "okinawa-travel",
+    "osaka-nagoya-life"
+  ],
+  "patterns": [
+    {
+      "id": "dakara",
+      "jp": "だから",
+      "desc": "Konjungsi \"jadi / makanya\"",
+      "conf": "hi",
+      "reSrc": "だから",
+      "count": 30,
+      "examples": [
+        {
+          "jp": "それで、船で行くとめっちゃ綺麗な小さい島に行くことができて、そこにたくさん綺麗な所があって、だからおすすめですね。",
+          "src": "nagoya-beach",
+          "fs": "それで、船[ふね]で行[い]くとめっちゃ綺麗[きれい]な小[ちい]さい島[しま]に行[い]くことができて、そこにたくさん綺麗[きれい]な所[ところ]があって、だからおすすめですね。",
+          "id": "Terus kalau naik kapal bisa ke pulau kecil yang cantik banget, di sana banyak tempat indah, makanya recommended."
+        },
+        {
+          "jp": "だから名古屋から歩いては来れませんね。",
+          "src": "nagoya-beach",
+          "fs": "だから名古屋[なごや]から歩[ある]いては来[こ]れませんね。",
+          "id": "Makanya nggak bisa dateng jalan kaki dari Nagoya."
+        },
+        {
+          "jp": "だから愛知県にもビーチがあるんですよ。",
+          "src": "nagoya-beach",
+          "fs": "だから愛知県[あいちけん]にもビーチがあるんですよ。",
+          "id": "Makanya di Prefektur Aichi juga ada pantai lho."
+        },
+        {
+          "jp": "だから、ずっと海の中に入れますね。",
+          "src": "nagoya-beach",
+          "fs": "だから、ずっと海[うみ]の中[なか]に入[はい]れますね。",
+          "id": "Makanya bisa terus masuk ke dalam laut."
+        },
+        {
+          "jp": "だから芝生で、なんかボールで遊んでいる人もいます。",
+          "src": "nagoya-beach",
+          "fs": "だから芝生[しばふ]で、なんかボールで遊[あそ]んでいる人[ひと]もいます。",
+          "id": "Makanya di rumput ada juga orang yang main bola."
+        },
+        {
+          "jp": "だから、ここにいる外国人は多分ほとんどここに住んでいる外国人。",
+          "src": "nagoya-beach",
+          "fs": "だから、ここにいる外国人[がいこくじん]は多分[たぶん]ほとんどここに住[す]んでいる外国人[がいこくじん]。",
+          "id": "Makanya orang asing di sini mungkin kebanyakan yang tinggal di sini."
+        },
+        {
+          "jp": "だから本当に私みたいに30代の人、40代の人、20代の人はあまりいませんよ、日本人で。",
+          "src": "nagoya-beach",
+          "fs": "だから本当[ほんとう]に私[わたし]みたいに30代[さんじゅうだい]の人[ひと]、40代[よんじゅうだい]の人[ひと]、20代[にじゅうだい]の人[ひと]はあまりいませんよ、日本人[にほんじん]で。",
+          "id": "Makanya orang kayak aku yang umur 30-an, 40-an, 20-an jarang ada, yang orang Jepang."
+        },
+        {
+          "jp": "だから、まあいいんですけどね。",
+          "src": "nagoya-beach",
+          "fs": "だから、まあいいんですけどね。",
+          "id": "Ya jadi, ya nggak apa-apa sih."
+        },
+        {
+          "jp": "だからもうすぐ帰らないといけないんですけど。",
+          "src": "nagoya-beach",
+          "fs": "だからもうすぐ帰[かえ]らないといけないんですけど。",
+          "id": "Makanya sebentar lagi harus pulang sih."
+        },
+        {
+          "jp": "だから皆さん、頑張ってくださいね。",
+          "src": "okinawa-travel",
+          "fs": "だから皆[みな]さん、頑張[がんば]ってくださいね。",
+          "id": "Jadi semuanya, semangat ya."
+        },
+        {
+          "jp": "だからちょっとうるさいですね。",
+          "src": "okinawa-travel",
+          "fs": "だからちょっとうるさいですね。",
+          "id": "Makanya agak berisik ya."
+        },
+        {
+          "jp": "だから沖縄に行く時、車を借りた方がいいですよ、皆さん。",
+          "src": "okinawa-travel",
+          "fs": "だから沖縄[おきなわ]に行[い]く時[とき]、車[くるま]を借[か]りた方[ほう]がいいですよ、皆[みな]さん。",
+          "id": "Makanya kalau ke Okinawa mendingan sewa mobil ya, semuanya."
+        },
+        {
+          "jp": "だから皆さんは、どこに旅行に行くのが好きですか？",
+          "src": "okinawa-travel",
+          "fs": "だから皆[みな]さんは、どこに旅行[りょこう]に行[い]くのが好[す]きですか？",
+          "id": "Jadi kalian suka pergi liburan ke mana?"
+        },
+        {
+          "jp": "だから旅行の時、私はもっと静かで自然がたくさんある町に行きたいですね。",
+          "src": "okinawa-travel",
+          "fs": "だから旅行[りょこう]の時[とき]、私[わたし]はもっと静[しず]かで自然[しぜん]がたくさんある町[まち]に行[い]きたいですね。",
+          "id": "Makanya kalau liburan aku mau ke kota yang lebih tenang dan banyak alamnya."
+        },
+        {
+          "jp": "でも時々もっとアドベンチャーな旅行が好きだから、ヒッチハイキングをしたり、歩いて旅行をしたりします。",
+          "src": "okinawa-travel",
+          "fs": "でも時々[ときどき]もっとアドベンチャーな旅行[りょこう]が好[す]きだから、ヒッチハイキングをしたり、歩[ある]いて旅行[りょこう]をしたりします。",
+          "id": "Tapi kadang aku suka liburan yang lebih petualang, jadi kadang hitchhiking atau jalan kaki."
+        },
+        {
+          "jp": "だからすごいちょっとうるさいですね。",
+          "src": "okinawa-travel",
+          "fs": "だからすごいちょっとうるさいですね。",
+          "id": "Makanya agak berisik banget ya."
+        },
+        {
+          "jp": "だから大好きです。",
+          "src": "osaka-nagoya-life",
+          "fs": "だから大好[だいす]きです。",
+          "id": "Makanya aku suka banget."
+        },
+        {
+          "jp": "だから全然電車に乗りませんでした。",
+          "src": "osaka-nagoya-life",
+          "fs": "だから全然[ぜんぜん]電車[でんしゃ]に乗[の]りませんでした。",
+          "id": "Makanya sama sekali nggak naik kereta."
+        },
+        {
+          "jp": "だから便利ですね。",
+          "src": "osaka-nagoya-life",
+          "fs": "だから便利[べんり]ですね。",
+          "id": "Makanya praktis ya."
+        },
+        {
+          "jp": "だからよくコンビニに行きました。",
+          "src": "osaka-nagoya-life",
+          "fs": "だからよくコンビニに行[い]きました。",
+          "id": "Makanya sering ke konbini."
+        },
+        {
+          "jp": "だから私のアパートに大きい冷蔵庫がありませんでした。",
+          "src": "osaka-nagoya-life",
+          "fs": "だから私[わたし]のアパートに大[おお]きい冷蔵庫[れいぞうこ]がありませんでした。",
+          "id": "Makanya di apartemenku nggak ada kulkas besar."
+        },
+        {
+          "jp": "だからよくコンビニに行きました。",
+          "src": "osaka-nagoya-life",
+          "fs": "だからよくコンビニに行[い]きました。",
+          "id": "Makanya sering ke konbini."
+        },
+        {
+          "jp": "だから大阪は本当に楽しかったです。",
+          "src": "osaka-nagoya-life",
+          "fs": "だから大阪[おおさか]は本当[ほんとう]に楽[たの]しかったです。",
+          "id": "Makanya Osaka benar-benar menyenangkan."
+        },
+        {
+          "jp": "だからたくさん冷蔵庫の中に食べ物があります。",
+          "src": "osaka-nagoya-life",
+          "fs": "だからたくさん冷蔵庫[れいぞうこ]の中[なか]に食[た]べ物[もの]があります。",
+          "id": "Makanya banyak makanan di dalam kulkas."
+        },
+        {
+          "jp": "だから今毎日料理をします。",
+          "src": "osaka-nagoya-life",
+          "fs": "だから今[いま]毎日[まいにち]料理[りょうり]をします。",
+          "id": "Makanya sekarang tiap hari masak."
+        },
+        {
+          "jp": "だから良かったですね。",
+          "src": "osaka-nagoya-life",
+          "fs": "だから良[よ]かったですね。",
+          "id": "Makanya syukur deh."
+        },
+        {
+          "jp": "だから私の朝ご飯を作ります。",
+          "src": "osaka-nagoya-life",
+          "fs": "だから私[わたし]の朝[あさ]ご飯[はん]を作[つく]ります。",
+          "id": "Makanya aku bikin sarapanku sendiri."
+        },
+        {
+          "jp": "だから毎日ジムに行きたいです。",
+          "src": "osaka-nagoya-life",
+          "fs": "だから毎日[まいにち]ジムに行[い]きたいです。",
+          "id": "Makanya tiap hari pengen ke gym."
+        },
+        {
+          "jp": "だから夜、ベッドでNetflixを見ます。",
+          "src": "osaka-nagoya-life",
+          "fs": "だから夜[よる]、ベッドでNetflixを見[み]ます。",
+          "id": "Makanya malam-malam nonton Netflix di kasur."
+        },
+        {
+          "jp": "だからおすすめのNetflixの番組を教えてください。",
+          "src": "osaka-nagoya-life",
+          "fs": "だからおすすめのNetflixの番組[ばんぐみ]を教[おし]えてください。",
+          "id": "Makanya kasih tau dong acara Netflix yang bagus."
+        }
+      ]
+    },
+    {
+      "id": "to-omou",
+      "jp": "〜と思う",
+      "desc": "Berpendapat (~ menurutku)",
+      "conf": "hi",
+      "reSrc": "と思(い|う|っ)",
+      "count": 16,
+      "examples": [
+        {
+          "jp": "皆さん、どこだと思いますか？",
+          "src": "nagoya-beach",
+          "fs": "皆[みな]さん、どこだと思[おも]いますか？",
+          "id": "Semuanya, menurut kalian di mana?"
+        },
+        {
+          "jp": "日本で、皆さんビーチに行きたいと思いますか？",
+          "src": "nagoya-beach",
+          "fs": "日本[にほん]で、皆[みな]さんビーチに行[い]きたいと思[おも]いますか？",
+          "id": "Di Jepang, apa kalian mau pergi ke pantai?"
+        },
+        {
+          "jp": "沖縄は日本の中で多分ビーチが一番人気な場所だと思います。",
+          "src": "nagoya-beach",
+          "fs": "沖縄[おきなわ]は日本[にほん]の中[なか]で多分[たぶん]ビーチが一番[いちばん]人気[にんき]な場所[ばしょ]だと思[おも]います。",
+          "id": "Menurutku Okinawa mungkin tempat pantai paling populer di Jepang."
+        },
+        {
+          "jp": "沖縄みたいにめっちゃ綺麗じゃないけど、でも普通に綺麗だと思います。",
+          "src": "nagoya-beach",
+          "fs": "沖縄[おきなわ]みたいにめっちゃ綺麗[きれい]じゃないけど、でも普通[ふつう]に綺麗[きれい]だと思[おも]います。",
+          "id": "Nggak cantik banget kayak Okinawa, tapi menurutku lumayan cantik kok."
+        },
+        {
+          "jp": "多分名古屋とかこの近くに住んでいる外国人がほとんどだと思います。",
+          "src": "nagoya-beach",
+          "fs": "多分[たぶん]名古屋[なごや]とかこの近[ちか]くに住[す]んでいる外国人[がいこくじん]がほとんどだと思[おも]います。",
+          "id": "Menurutku mungkin kebanyakan orang asing yang tinggal di Nagoya atau dekat sini."
+        },
+        {
+          "jp": "なんか日本であまりビーチに行く文化がないと思います。",
+          "src": "nagoya-beach",
+          "fs": "なんか日本[にほん]であまりビーチに行[い]く文化[ぶんか]がないと思[おも]います。",
+          "id": "Kayaknya di Jepang nggak ada budaya sering ke pantai."
+        },
+        {
+          "jp": "どうだろう、少なくとも私の友達、地元の友達は多分1年に全然ビーチに行かないと思います。",
+          "src": "nagoya-beach",
+          "fs": "どうだろう、少[すく]なくとも私[わたし]の友達[ともだち]、地元[じもと]の友達[ともだち]は多分[たぶん]1年[いちねん]に全然[ぜんぜん]ビーチに行[い]かないと思[おも]います。",
+          "id": "Gimana ya, setidaknya temen-temenku, temen daerahku mungkin setahun sama sekali nggak ke pantai."
+        },
+        {
+          "jp": "またよかったら、こんな動画も撮りたいと思います。",
+          "src": "nagoya-beach",
+          "fs": "またよかったら、こんな動画[どうが]も撮[と]りたいと思[おも]います。",
+          "id": "Kalau boleh, aku juga mau bikin video kayak gini lagi."
+        },
+        {
+          "jp": "でも多分ここは入っちゃいけないと思います。",
+          "src": "nagoya-beach",
+          "fs": "でも多分[たぶん]ここは入[はい]っちゃいけないと思[おも]います。",
+          "id": "Tapi mungkin di sini nggak boleh masuk."
+        },
+        {
+          "jp": "さあ、私も今から泳ぎたいと思います。",
+          "src": "nagoya-beach",
+          "fs": "さあ、私[わたし]も今[いま]から泳[およ]ぎたいと思[おも]います。",
+          "id": "Nah, aku juga mau berenang sekarang."
+        },
+        {
+          "jp": "でも今日はすごい晴れで天気がいいから、自然、海を楽しみたいと思います。",
+          "src": "okinawa-travel",
+          "fs": "でも今日[きょう]はすごい晴[は]れで天気[てんき]がいいから、自然[しぜん]、海[うみ]を楽[たの]しみたいと思[おも]います。",
+          "id": "Tapi hari ini cerah banget dan cuacanya bagus, jadi aku mau menikmati alam sama laut."
+        },
+        {
+          "jp": "でも大阪の方が名古屋より楽しいと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "でも大阪[おおさか]の方[ほう]が名古屋[なごや]より楽[たの]しいと思[おも]います。",
+          "id": "Tapi menurutku Osaka lebih seru daripada Nagoya."
+        },
+        {
+          "jp": "大阪の方が名古屋より賑やかだと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "大阪[おおさか]の方[ほう]が名古屋[なごや]より賑[にぎ]やかだと思[おも]います。",
+          "id": "Menurutku Osaka lebih ramai daripada Nagoya."
+        },
+        {
+          "jp": "でも私は名古屋の方が大阪より住みやすいと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "でも私[わたし]は名古屋[なごや]の方[ほう]が大阪[おおさか]より住[す]みやすいと思[おも]います。",
+          "id": "Tapi menurutku Nagoya lebih nyaman ditinggali daripada Osaka."
+        },
+        {
+          "jp": "住むのはもっと簡単だと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "住[す]むのはもっと簡単[かんたん]だと思[おも]います。",
+          "id": "Menurutku buat tinggal lebih gampang."
+        },
+        {
+          "jp": "日本のステーキはちょっと高いと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "日本[にほん]のステーキはちょっと高[たか]いと思[おも]います。",
+          "id": "Menurutku steak di Jepang agak mahal."
+        }
+      ]
+    },
+    {
+      "id": "kedo",
+      "jp": "〜けど",
+      "desc": "Kontras \"tapi / meskipun\"",
+      "conf": "hi",
+      "reSrc": "けど|けれど",
+      "count": 14,
+      "examples": [
+        {
+          "jp": "ビーチは青くて綺麗で、めっちゃいいんですけど、めっちゃ良かった。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "有名じゃないけどね。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "有名じゃないけどビーチがあります。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "めっちゃ有名じゃないけど綺麗です。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "今ここは砂浜なんですけど、こっちは芝生ですね。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "沖縄みたいにめっちゃ綺麗じゃないけど、でも普通に綺麗だと思います。",
+          "src": "nagoya-beach",
+          "fs": "沖縄[おきなわ]みたいにめっちゃ綺麗[きれい]じゃないけど、でも普通[ふつう]に綺麗[きれい]だと思[おも]います。",
+          "id": "Nggak cantik banget kayak Okinawa, tapi menurutku lumayan cantik kok."
+        },
+        {
+          "jp": "なんか世界中の色々なビーチに行ったけど、このビーチはまずゴミもないし、",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "だから、まあいいんですけどね。",
+          "src": "nagoya-beach",
+          "fs": "だから、まあいいんですけどね。",
+          "id": "Ya jadi, ya nggak apa-apa sih."
+        },
+        {
+          "jp": "大阪にいる時もビーチに行きたかったんですけど、車がなかったので全然行きませんでしたね。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "でも、分かりませんけど、これは文化の違いかもしれませんけど、私はビーチでのんびりするのがあまり好きじゃない。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "天気によりますけどね。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "いいね。今日はちょっと本当にビーチに来て今撮ってみましたけど、どうですか？",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "だからもうすぐ帰らないといけないんですけど。",
+          "src": "nagoya-beach",
+          "fs": "だからもうすぐ帰[かえ]らないといけないんですけど。",
+          "id": "Makanya sebentar lagi harus pulang sih."
+        },
+        {
+          "jp": "前の動画でも言ったかもしれないんですけど、やっぱ自然はすごい。",
+          "src": "nagoya-beach"
+        }
+      ]
+    },
+    {
+      "id": "kara-because",
+      "jp": "〜から (sebab)",
+      "desc": "Alasan \"karena ~\"",
+      "conf": "lo",
+      "reSrc": "から(、|。|ね|よ|です)",
+      "count": 12,
+      "examples": [
+        {
+          "jp": "だから、ずっと海の中に入れますね。",
+          "src": "nagoya-beach",
+          "fs": "だから、ずっと海[うみ]の中[なか]に入[はい]れますね。",
+          "id": "Makanya bisa terus masuk ke dalam laut."
+        },
+        {
+          "jp": "だから、ここにいる外国人は多分ほとんどここに住んでいる外国人。",
+          "src": "nagoya-beach",
+          "fs": "だから、ここにいる外国人[がいこくじん]は多分[たぶん]ほとんどここに住[す]んでいる外国人[がいこくじん]。",
+          "id": "Makanya orang asing di sini mungkin kebanyakan yang tinggal di sini."
+        },
+        {
+          "jp": "だから、まあいいんですけどね。",
+          "src": "nagoya-beach",
+          "fs": "だから、まあいいんですけどね。",
+          "id": "Ya jadi, ya nggak apa-apa sih."
+        },
+        {
+          "jp": "でも時々もっとアドベンチャーな旅行が好きだから、ヒッチハイキングをしたり、歩いて旅行をしたりします。",
+          "src": "okinawa-travel",
+          "fs": "でも時々[ときどき]もっとアドベンチャーな旅行[りょこう]が好[す]きだから、ヒッチハイキングをしたり、歩[ある]いて旅行[りょこう]をしたりします。",
+          "id": "Tapi kadang aku suka liburan yang lebih petualang, jadi kadang hitchhiking atau jalan kaki."
+        },
+        {
+          "jp": "でも今日はすごい晴れで天気がいいから、自然、海を楽しみたいと思います。",
+          "src": "okinawa-travel",
+          "fs": "でも今日[きょう]はすごい晴[は]れで天気[てんき]がいいから、自然[しぜん]、海[うみ]を楽[たの]しみたいと思[おも]います。",
+          "id": "Tapi hari ini cerah banget dan cuacanya bagus, jadi aku mau menikmati alam sama laut."
+        },
+        {
+          "jp": "町の近くにありますから。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "だからよくコンビニに行きました。",
+          "src": "osaka-nagoya-life",
+          "fs": "だからよくコンビニに行[い]きました。",
+          "id": "Makanya sering ke konbini."
+        },
+        {
+          "jp": "街の中ですから。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "だからよくコンビニに行きました。",
+          "src": "osaka-nagoya-life",
+          "fs": "だからよくコンビニに行[い]きました。",
+          "id": "Makanya sering ke konbini."
+        },
+        {
+          "jp": "車がありますから、とても便利です。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "でも車がありますから。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "でも時々忙しいですから、ジムに行きません。",
+          "src": "osaka-nagoya-life"
+        }
+      ]
+    },
+    {
+      "id": "te-iru",
+      "jp": "〜ている",
+      "desc": "Sedang / keadaan berlangsung",
+      "conf": "hi",
+      "reSrc": "てい(ます|る|まし|ない)",
+      "count": 11,
+      "examples": [
+        {
+          "jp": "ビーチバレーをしている人もいます。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "バーベキューをしている人もいますね。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "でも、ここに来ている若い人の中でも、水着を着ていない人、なんか服を着て入っている人もたくさんいます。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "その人は、沖縄の人はあまり海で泳がないと言っていました。",
+          "src": "okinawa-travel"
+        },
+        {
+          "jp": "あまり海で泳がないと言っていました。",
+          "src": "okinawa-travel"
+        },
+        {
+          "jp": "自転車でいつもダウンタウンに行っていました。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "大阪でもジムに行っていました。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "名古屋でアパートを借りています。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "そして今私は車を持っています。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "皆さんは車を持っていますか？",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "でも時々妻はまだ寝ています。",
+          "src": "osaka-nagoya-life"
+        }
+      ]
+    },
+    {
+      "id": "n-desu",
+      "jp": "〜んです",
+      "desc": "Penjelasan / penekanan",
+      "conf": "hi",
+      "reSrc": "んです|のです",
+      "count": 11,
+      "examples": [
+        {
+          "jp": "ビーチは青くて綺麗で、めっちゃいいんですけど、めっちゃ良かった。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "あの、沖縄の海に船で行くことができるんですよ。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "だから愛知県にもビーチがあるんですよ。",
+          "src": "nagoya-beach",
+          "fs": "だから愛知県[あいちけん]にもビーチがあるんですよ。",
+          "id": "Makanya di Prefektur Aichi juga ada pantai lho."
+        },
+        {
+          "jp": "今ここは砂浜なんですけど、こっちは芝生ですね。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "でも思ったのは、外国人がたくさんいるんですよ、本当に。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "だから、まあいいんですけどね。",
+          "src": "nagoya-beach",
+          "fs": "だから、まあいいんですけどね。",
+          "id": "Ya jadi, ya nggak apa-apa sih."
+        },
+        {
+          "jp": "温かいんですよ。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "大阪にいる時もビーチに行きたかったんですけど、車がなかったので全然行きませんでしたね。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "なんか夜、海の中に入りたいんですよ。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "だからもうすぐ帰らないといけないんですけど。",
+          "src": "nagoya-beach",
+          "fs": "だからもうすぐ帰[かえ]らないといけないんですけど。",
+          "id": "Makanya sebentar lagi harus pulang sih."
+        },
+        {
+          "jp": "前の動画でも言ったかもしれないんですけど、やっぱ自然はすごい。",
+          "src": "nagoya-beach"
+        }
+      ]
+    },
+    {
+      "id": "janai",
+      "jp": "〜じゃない",
+      "desc": "Negasi (bukan ~)",
+      "conf": "hi",
+      "reSrc": "じゃない|じゃなかっ",
+      "count": 10,
+      "examples": [
+        {
+          "jp": "有名じゃないけどね。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "有名じゃないけどビーチがあります。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "めっちゃ有名じゃないけど綺麗です。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "沖縄みたいにめっちゃ綺麗じゃないけど、でも普通に綺麗だと思います。",
+          "src": "nagoya-beach",
+          "fs": "沖縄[おきなわ]みたいにめっちゃ綺麗[きれい]じゃないけど、でも普通[ふつう]に綺麗[きれい]だと思[おも]います。",
+          "id": "Nggak cantik banget kayak Okinawa, tapi menurutku lumayan cantik kok."
+        },
+        {
+          "jp": "日本人は日焼けするのが好きじゃないからビーチにあまり来ないのかな。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "でもここはもう、海の中に入るのが全然ストレスじゃない。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "でも、分かりませんけど、これは文化の違いかもしれませんけど、私はビーチでのんびりするのがあまり好きじゃない。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "大変じゃないです。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "大変じゃないです。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "でも時々好きじゃないです。",
+          "src": "osaka-nagoya-life"
+        }
+      ]
+    },
+    {
+      "id": "no-ga-adj",
+      "jp": "〜のが好き/上手/下手",
+      "desc": "Nominalisasi + suka/pandai",
+      "conf": "hi",
+      "reSrc": "のが(好き|上手|下手|嫌い)",
+      "count": 9,
+      "examples": [
+        {
+          "jp": "日本人は日焼けするのが好きじゃないからビーチにあまり来ないのかな。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "なんか私も、外国に行く時にビーチに行くのが好きです。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "どこに旅行に行くのが好きですか？",
+          "src": "okinawa-travel"
+        },
+        {
+          "jp": "私はいつも自然が綺麗な場所に行くのが好きです。",
+          "src": "okinawa-travel"
+        },
+        {
+          "jp": "だから皆さんは、どこに旅行に行くのが好きですか？",
+          "src": "okinawa-travel",
+          "fs": "だから皆[みな]さんは、どこに旅行[りょこう]に行[い]くのが好[す]きですか？",
+          "id": "Jadi kalian suka pergi liburan ke mana?"
+        },
+        {
+          "jp": "でも多分沖縄の人はもっと街の中に行くのが好きですね。",
+          "src": "okinawa-travel"
+        },
+        {
+          "jp": "私も大きい町に行くのが好きです。",
+          "src": "okinawa-travel"
+        },
+        {
+          "jp": "料理をするのが好きですか？",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "私は時々料理をするのが好きです。",
+          "src": "osaka-nagoya-life"
+        }
+      ]
+    },
+    {
+      "id": "tai",
+      "jp": "〜たい",
+      "desc": "Ingin melakukan ~",
+      "conf": "hi",
+      "reSrc": "(?<!み)たい(です|と|ん|。|ね|よ|な)",
+      "count": 8,
+      "examples": [
+        {
+          "jp": "日本で、皆さんビーチに行きたいと思いますか？",
+          "src": "nagoya-beach",
+          "fs": "日本[にほん]で、皆[みな]さんビーチに行[い]きたいと思[おも]いますか？",
+          "id": "Di Jepang, apa kalian mau pergi ke pantai?"
+        },
+        {
+          "jp": "またよかったら、こんな動画も撮りたいと思います。",
+          "src": "nagoya-beach",
+          "fs": "またよかったら、こんな動画[どうが]も撮[と]りたいと思[おも]います。",
+          "id": "Kalau boleh, aku juga mau bikin video kayak gini lagi."
+        },
+        {
+          "jp": "なんか夜、海の中に入りたいんですよ。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "さあ、私も今から泳ぎたいと思います。",
+          "src": "nagoya-beach",
+          "fs": "さあ、私[わたし]も今[いま]から泳[およ]ぎたいと思[おも]います。",
+          "id": "Nah, aku juga mau berenang sekarang."
+        },
+        {
+          "jp": "だから旅行の時、私はもっと静かで自然がたくさんある町に行きたいですね。",
+          "src": "okinawa-travel",
+          "fs": "だから旅行[りょこう]の時[とき]、私[わたし]はもっと静[しず]かで自然[しぜん]がたくさんある町[まち]に行[い]きたいですね。",
+          "id": "Makanya kalau liburan aku mau ke kota yang lebih tenang dan banyak alamnya."
+        },
+        {
+          "jp": "日本でどこに旅行に行きたいですか？",
+          "src": "okinawa-travel"
+        },
+        {
+          "jp": "だから毎日ジムに行きたいです。",
+          "src": "osaka-nagoya-life",
+          "fs": "だから毎日[まいにち]ジムに行[い]きたいです。",
+          "id": "Makanya tiap hari pengen ke gym."
+        },
+        {
+          "jp": "行きたいです。",
+          "src": "osaka-nagoya-life"
+        }
+      ]
+    },
+    {
+      "id": "yori",
+      "jp": "〜より",
+      "desc": "Pembanding \"daripada\"",
+      "conf": "hi",
+      "reSrc": "より",
+      "count": 7,
+      "examples": [
+        {
+          "jp": "天気によりますけどね。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "でも大阪の方が名古屋より楽しいと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "でも大阪[おおさか]の方[ほう]が名古屋[なごや]より楽[たの]しいと思[おも]います。",
+          "id": "Tapi menurutku Osaka lebih seru daripada Nagoya."
+        },
+        {
+          "jp": "大阪の方が名古屋より賑やかだと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "大阪[おおさか]の方[ほう]が名古屋[なごや]より賑[にぎ]やかだと思[おも]います。",
+          "id": "Menurutku Osaka lebih ramai daripada Nagoya."
+        },
+        {
+          "jp": "でも私は名古屋の方が大阪より住みやすいと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "でも私[わたし]は名古屋[なごや]の方[ほう]が大阪[おおさか]より住[す]みやすいと思[おも]います。",
+          "id": "Tapi menurutku Nagoya lebih nyaman ditinggali daripada Osaka."
+        },
+        {
+          "jp": "名古屋の方が大阪より安いです。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "家賃、食べ物、レストラン、全部名古屋の方が大阪より安いです。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "名古屋のアパートの方が大阪のアパートより広いです。",
+          "src": "osaka-nagoya-life"
+        }
+      ]
+    },
+    {
+      "id": "houga-yori",
+      "jp": "〜の方が〜より",
+      "desc": "Perbandingan (A lebih ~ dari B)",
+      "conf": "hi",
+      "reSrc": "の方が|のほうが",
+      "count": 6,
+      "examples": [
+        {
+          "jp": "でも大阪の方が名古屋より楽しいと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "でも大阪[おおさか]の方[ほう]が名古屋[なごや]より楽[たの]しいと思[おも]います。",
+          "id": "Tapi menurutku Osaka lebih seru daripada Nagoya."
+        },
+        {
+          "jp": "大阪の方が名古屋より賑やかだと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "大阪[おおさか]の方[ほう]が名古屋[なごや]より賑[にぎ]やかだと思[おも]います。",
+          "id": "Menurutku Osaka lebih ramai daripada Nagoya."
+        },
+        {
+          "jp": "でも私は名古屋の方が大阪より住みやすいと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "でも私[わたし]は名古屋[なごや]の方[ほう]が大阪[おおさか]より住[す]みやすいと思[おも]います。",
+          "id": "Tapi menurutku Nagoya lebih nyaman ditinggali daripada Osaka."
+        },
+        {
+          "jp": "名古屋の方が大阪より安いです。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "家賃、食べ物、レストラン、全部名古屋の方が大阪より安いです。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "名古屋のアパートの方が大阪のアパートより広いです。",
+          "src": "osaka-nagoya-life"
+        }
+      ]
+    },
+    {
+      "id": "mitai",
+      "jp": "〜みたい",
+      "desc": "Seperti ~ / kelihatannya ~",
+      "conf": "hi",
+      "reSrc": "みたい",
+      "count": 6,
+      "examples": [
+        {
+          "jp": "沖縄みたいにめっちゃ綺麗じゃないけど、でも普通に綺麗だと思います。",
+          "src": "nagoya-beach",
+          "fs": "沖縄[おきなわ]みたいにめっちゃ綺麗[きれい]じゃないけど、でも普通[ふつう]に綺麗[きれい]だと思[おも]います。",
+          "id": "Nggak cantik banget kayak Okinawa, tapi menurutku lumayan cantik kok."
+        },
+        {
+          "jp": "だから本当に私みたいに30代の人、40代の人、20代の人はあまりいませんよ、日本人で。",
+          "src": "nagoya-beach",
+          "fs": "だから本当[ほんとう]に私[わたし]みたいに30代[さんじゅうだい]の人[ひと]、40代[よんじゅうだい]の人[ひと]、20代[にじゅうだい]の人[ひと]はあまりいませんよ、日本人[にほんじん]で。",
+          "id": "Makanya orang kayak aku yang umur 30-an, 40-an, 20-an jarang ada, yang orang Jepang."
+        },
+        {
+          "jp": "なんかお風呂とかみたいに、本当に海の中が温かい。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "なんか「3、2、1、行くぞ」みたいな感じで海の中に入ってましたね。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "でも沖縄の人はあまり海で泳がないみたいです。",
+          "src": "okinawa-travel"
+        },
+        {
+          "jp": "でも今日はすごい晴れで天気がいいから、自然、海を楽しみたいと思います。",
+          "src": "okinawa-travel",
+          "fs": "でも今日[きょう]はすごい晴[は]れで天気[てんき]がいいから、自然[しぜん]、海[うみ]を楽[たの]しみたいと思[おも]います。",
+          "id": "Tapi hari ini cerah banget dan cuacanya bagus, jadi aku mau menikmati alam sama laut."
+        }
+      ]
+    },
+    {
+      "id": "mashou",
+      "jp": "〜ましょう",
+      "desc": "Ajakan \"ayo ~\"",
+      "conf": "hi",
+      "reSrc": "ましょう",
+      "count": 5,
+      "examples": [
+        {
+          "jp": "じゃ、皆さん、また次の動画で会いましょう。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "では皆さん、また次の動画で会いましょう。",
+          "src": "okinawa-travel"
+        },
+        {
+          "jp": "頑張りましょう。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "たくさん聞いて日本語を練習しましょうね。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "では皆さん、また次の動画で会いましょう。",
+          "src": "osaka-nagoya-life"
+        }
+      ]
+    },
+    {
+      "id": "te-kudasai",
+      "jp": "〜てください",
+      "desc": "Permintaan sopan \"tolong ~\"",
+      "conf": "hi",
+      "reSrc": "てください|て下さい",
+      "count": 5,
+      "examples": [
+        {
+          "jp": "だから皆さん、頑張ってくださいね。",
+          "src": "okinawa-travel",
+          "fs": "だから皆[みな]さん、頑張[がんば]ってくださいね。",
+          "id": "Jadi semuanya, semangat ya."
+        },
+        {
+          "jp": "よかったらコメントで教えてください。",
+          "src": "okinawa-travel"
+        },
+        {
+          "jp": "皆さん、頑張ってください。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "最近のNetflixのおすすめをコメントで教えてください。",
+          "src": "osaka-nagoya-life"
+        },
+        {
+          "jp": "だからおすすめのNetflixの番組を教えてください。",
+          "src": "osaka-nagoya-life",
+          "fs": "だからおすすめのNetflixの番組[ばんぐみ]を教[おし]えてください。",
+          "id": "Makanya kasih tau dong acara Netflix yang bagus."
+        }
+      ]
+    },
+    {
+      "id": "koto-ga-dekiru",
+      "jp": "〜ことができる",
+      "desc": "Bisa / mampu melakukan ~",
+      "conf": "hi",
+      "reSrc": "ことができ",
+      "count": 4,
+      "examples": [
+        {
+          "jp": "あの、沖縄の海に船で行くことができるんですよ。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "それで、船で行くとめっちゃ綺麗な小さい島に行くことができて、そこにたくさん綺麗な所があって、だからおすすめですね。",
+          "src": "nagoya-beach",
+          "fs": "それで、船[ふね]で行[い]くとめっちゃ綺麗[きれい]な小[ちい]さい島[しま]に行[い]くことができて、そこにたくさん綺麗[きれい]な所[ところ]があって、だからおすすめですね。",
+          "id": "Terus kalau naik kapal bisa ke pulau kecil yang cantik banget, di sana banyak tempat indah, makanya recommended."
+        },
+        {
+          "jp": "1時間ぐらいでここまで来ることができます。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "なんか嫌なことがあっても忘れることができますよね。",
+          "src": "nagoya-beach"
+        }
+      ]
+    },
+    {
+      "id": "tari",
+      "jp": "〜たり〜たり",
+      "desc": "Menyebutkan beberapa aktivitas",
+      "conf": "hi",
+      "reSrc": "たり",
+      "count": 4,
+      "examples": [
+        {
+          "jp": "それとも、なんかビキニを着たり、水着を着るのが恥ずかしいから来たくないのかな。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "沖縄でたくさん買い物をしたり、観光したり、海で泳いだりしました。",
+          "src": "okinawa-travel"
+        },
+        {
+          "jp": "でも時々もっとアドベンチャーな旅行が好きだから、ヒッチハイキングをしたり、歩いて旅行をしたりします。",
+          "src": "okinawa-travel",
+          "fs": "でも時々[ときどき]もっとアドベンチャーな旅行[りょこう]が好[す]きだから、ヒッチハイキングをしたり、歩[ある]いて旅行[りょこう]をしたりします。",
+          "id": "Tapi kadang aku suka liburan yang lebih petualang, jadi kadang hitchhiking atau jalan kaki."
+        },
+        {
+          "jp": "雨の時はよく、ホテルでのんびりしたり、美術館や博物館に行きますね。",
+          "src": "okinawa-travel"
+        }
+      ]
+    },
+    {
+      "id": "te-miru",
+      "jp": "〜てみる",
+      "desc": "Mencoba melakukan ~",
+      "conf": "hi",
+      "reSrc": "てみ(る|ます|まし|よう|た)",
+      "count": 3,
+      "examples": [
+        {
+          "jp": "歩きながらちょっと動画を撮ってみようかなって思いました。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "いいね。今日はちょっと本当にビーチに来て今撮ってみましたけど、どうですか？",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "今日はもっと簡単な日本語で話してみました。",
+          "src": "okinawa-travel"
+        }
+      ]
+    },
+    {
+      "id": "ta-hou-ga",
+      "jp": "〜た方がいい",
+      "desc": "Saran (lebih baik ~)",
+      "conf": "hi",
+      "reSrc": "た方が|たほうが",
+      "count": 2,
+      "examples": [
+        {
+          "jp": "やっぱ車があった方が便利ですよ。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "だから沖縄に行く時、車を借りた方がいいですよ、皆さん。",
+          "src": "okinawa-travel",
+          "fs": "だから沖縄[おきなわ]に行[い]く時[とき]、車[くるま]を借[か]りた方[ほう]がいいですよ、皆[みな]さん。",
+          "id": "Makanya kalau ke Okinawa mendingan sewa mobil ya, semuanya."
+        }
+      ]
+    },
+    {
+      "id": "sugiru",
+      "jp": "〜すぎる",
+      "desc": "Terlalu ~",
+      "conf": "hi",
+      "reSrc": "すぎ(る|ます|た|ない)",
+      "count": 2,
+      "examples": [
+        {
+          "jp": "でも日本の夏は暑すぎないし、風もあるし、海の中じゃなくても気持ちがいいです。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "ちょっと風が強すぎるかな。",
+          "src": "nagoya-beach"
+        }
+      ]
+    },
+    {
+      "id": "kamoshirenai",
+      "jp": "〜かもしれない",
+      "desc": "Kemungkinan (mungkin ~)",
+      "conf": "hi",
+      "reSrc": "かもしれ",
+      "count": 2,
+      "examples": [
+        {
+          "jp": "でも、分かりませんけど、これは文化の違いかもしれませんけど、私はビーチでのんびりするのがあまり好きじゃない。",
+          "src": "nagoya-beach"
+        },
+        {
+          "jp": "前の動画でも言ったかもしれないんですけど、やっぱ自然はすごい。",
+          "src": "nagoya-beach"
+        }
+      ]
+    },
+    {
+      "id": "ta-koto-ga",
+      "jp": "〜たことがある",
+      "desc": "Pengalaman (pernah ~)",
+      "conf": "hi",
+      "reSrc": "たことが(ある|あり|あっ)",
+      "count": 1,
+      "examples": [
+        {
+          "jp": "私も沖縄でたくさんビーチに行ったことがあります。",
+          "src": "nagoya-beach"
+        }
+      ]
+    },
+    {
+      "id": "te-kara",
+      "jp": "〜てから",
+      "desc": "Setelah melakukan ~",
+      "conf": "hi",
+      "reSrc": "てから",
+      "count": 1,
+      "examples": [
+        {
+          "jp": "今日は午後3時ぐらいに来て、昼ご飯を食べてからここに来て、ずっと泳いでました。",
+          "src": "nagoya-beach"
+        }
+      ]
+    },
+    {
+      "id": "nagara",
+      "jp": "〜ながら",
+      "desc": "Sambil melakukan ~",
+      "conf": "hi",
+      "reSrc": "ながら",
+      "count": 1,
+      "examples": [
+        {
+          "jp": "歩きながらちょっと動画を撮ってみようかなって思いました。",
+          "src": "nagoya-beach"
+        }
+      ]
+    },
+    {
+      "id": "yasui",
+      "jp": "〜やすい",
+      "desc": "Mudah untuk ~",
+      "conf": "hi",
+      "reSrc": "やすい",
+      "count": 1,
+      "examples": [
+        {
+          "jp": "でも私は名古屋の方が大阪より住みやすいと思います。",
+          "src": "osaka-nagoya-life",
+          "fs": "でも私[わたし]は名古屋[なごや]の方[ほう]が大阪[おおさか]より住[す]みやすいと思[おも]います。",
+          "id": "Tapi menurutku Nagoya lebih nyaman ditinggali daripada Osaka."
+        }
+      ]
+    },
+    {
+      "id": "must",
+      "jp": "〜ないといけない",
+      "desc": "Keharusan (harus ~)",
+      "conf": "hi",
+      "reSrc": "ないといけない|なきゃ|なくちゃ|なければ",
+      "count": 1,
+      "examples": [
+        {
+          "jp": "だからもうすぐ帰らないといけないんですけど。",
+          "src": "nagoya-beach",
+          "fs": "だからもうすぐ帰[かえ]らないといけないんですけど。",
+          "id": "Makanya sebentar lagi harus pulang sih."
+        }
+      ]
+    },
+    {
+      "id": "te-ha-ikenai",
+      "jp": "〜てはいけない",
+      "desc": "Larangan (tidak boleh ~)",
+      "conf": "hi",
+      "reSrc": "てはいけない|ちゃいけない|ちゃだめ",
+      "count": 1,
+      "examples": [
+        {
+          "jp": "でも多分ここは入っちゃいけないと思います。",
+          "src": "nagoya-beach",
+          "fs": "でも多分[たぶん]ここは入[はい]っちゃいけないと思[おも]います。",
+          "id": "Tapi mungkin di sini nggak boleh masuk."
+        }
+      ]
+    },
+    {
+      "id": "deshou",
+      "jp": "〜でしょう",
+      "desc": "Dugaan sopan (~ kan?)",
+      "conf": "hi",
+      "reSrc": "でしょう|だろう",
+      "count": 1,
+      "examples": [
+        {
+          "jp": "どうだろう、少なくとも私の友達、地元の友達は多分1年に全然ビーチに行かないと思います。",
+          "src": "nagoya-beach",
+          "fs": "どうだろう、少[すく]なくとも私[わたし]の友達[ともだち]、地元[じもと]の友達[ともだち]は多分[たぶん]1年[いちねん]に全然[ぜんぜん]ビーチに行[い]かないと思[おも]います。",
+          "id": "Gimana ya, setidaknya temen-temenku, temen daerahku mungkin setahun sama sekali nggak ke pantai."
+        }
+      ]
+    }
+  ],
+  "untaggedCount": 252
+}
