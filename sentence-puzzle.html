@@ -148,6 +148,32 @@ body {
 }
 .theme-t:focus-visible { outline: 2px solid var(--shu); outline-offset: 2px; }
 
+/* Route back to the Junbi hub. Kept quiet so it never competes with START. */
+.homelink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-family: var(--data);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--sumi-3);
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 8px 14px;
+  transition: color .12s, border-color .12s;
+}
+.homelink .jp {
+  font-family: var(--mincho);
+  font-size: 13px;
+  letter-spacing: .5px;
+  text-transform: none;
+}
+.homelink:hover, .homelink:focus-visible { color: var(--sumi); border-color: var(--sumi); }
+.homelink:focus-visible { outline: 2px solid var(--shu); outline-offset: 2px; }
+
 .jlpt-toggle {
   display: flex;
   gap: 8px;
@@ -657,6 +683,7 @@ body {
   </div>
 
   <button id="startBtn" class="start-btn" onclick="startGame()">開始 · START</button>
+  <a class="homelink" href="index.html">&larr; <span class="jp">準備</span> Junbi</a>
 </div>
 
 <!-- ========== GAME SCREEN ========== -->
@@ -737,6 +764,7 @@ body {
     <button class="secondary" onclick="quitToMenu()">Menu</button>
     <button class="primary" onclick="restartGame()">Retry</button>
   </div>
+  <a class="homelink" href="index.html">&larr; <span class="jp">準備</span> Junbi</a>
 </div>
 
 <script>

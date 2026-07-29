@@ -67,8 +67,17 @@
     max-width:40rem;margin:0 auto;padding:1.5rem clamp(1rem,4vw,1.25rem) 0}
   .mast{display:flex;align-items:flex-start;gap:.85rem}
   .hanko{width:44px;height:44px;flex:none;background:var(--shu);color:#fff;
-    display:grid;place-items:center;border-radius:2px;
+    display:grid;place-items:center;border-radius:2px;text-decoration:none;
     font-family:var(--mincho);font-size:1.45rem;font-weight:700;line-height:1;padding-bottom:.08em}
+  .hanko:focus-visible{outline:2px solid var(--sumi);outline-offset:2px}
+  /* Explicit route home — the seal alone is not discoverable enough. */
+  .homelink{display:inline-flex;align-items:center;gap:.4rem;margin-top:.9rem;
+    font-family:var(--data);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sumi-3);text-decoration:none;
+    border:1px solid var(--rule);border-radius:2px;padding:.5rem .8rem;
+    transition:color .12s,border-color .12s}
+  .homelink .jp{font-family:var(--mincho);font-size:.875rem;letter-spacing:.06em;text-transform:none}
+  .homelink:hover,.homelink:focus-visible{color:var(--sumi);border-color:var(--sumi)}
   .mast-t{flex:1;min-width:0}
   h1{font-family:var(--mincho);font-size:1.5rem;font-weight:700;letter-spacing:.05em;line-height:1.15}
   h1 .en{display:block;font-family:var(--data);font-size:.625rem;font-weight:400;
@@ -92,7 +101,7 @@
   /* ================= PATTERN ROWS ================= */
   .card{border-bottom:1px solid var(--rule);transition:background .12s}
   .card.open{background:var(--paper-2)}
-  .head{display:flex;align-items:baseline;gap:.75rem;padding:.9rem .1rem;cursor:pointer;user-select:none}
+  .head{display:flex;align-items:baseline;gap:.75rem;padding:.95rem .9rem;cursor:pointer;user-select:none}
   .rank{font-family:var(--data);font-size:.6875rem;color:var(--sumi-3);min-width:1.6rem;
     font-variant-numeric:tabular-nums}
   .pat{flex:1;min-width:0}
@@ -101,14 +110,14 @@
   .cnt{font-family:var(--data);font-size:1.05rem;color:var(--sumi);min-width:2.2rem;text-align:right;
     font-variant-numeric:tabular-nums}
   .cnt .x{font-size:.625rem;color:var(--sumi-3)}
-  .bar{height:3px;background:var(--paper-3);margin:0 .1rem .8rem;overflow:hidden}
+  .bar{height:3px;background:var(--paper-3);margin:0 .9rem .85rem;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--shu)}
   .lowtag{display:inline-block;font-family:var(--data);font-size:.5625rem;color:var(--sumi-3);
     border:1px solid var(--rule);border-radius:2px;padding:0 .3rem;margin-left:.4rem;
     vertical-align:middle;letter-spacing:.06em}
 
   /* ================= EXAMPLES ================= */
-  .exs{display:none;padding:0 .1rem .5rem}
+  .exs{display:none;padding:0 .9rem .6rem}
   .card.open .exs{display:block}
   .ex{padding:.9rem 0;border-top:1px solid var(--rule-soft);display:flex;gap:.75rem;align-items:flex-start}
   .ex .body{flex:1;min-width:0}
@@ -141,7 +150,7 @@
 <body>
   <header>
     <div class="mast">
-      <div class="hanko" aria-hidden="true">文</div>
+      <a class="hanko" href="index.html" aria-label="Kembali ke Junbi">文</a>
       <div class="mast-t">
         <h1>文法スポットライト<span class="en">GRAMMAR SPOTLIGHT · N5</span></h1>
       </div>
@@ -167,6 +176,7 @@
   <div class="foot">
     Dari transkrip <b>Japanese with Shun</b> &middot; pola ditandai otomatis.<br>
     Ketuk baris untuk melihat kalimat aslinya.
+    <div><a class="homelink" href="index.html">&larr; <span class="jp">準備</span> Junbi</a></div>
   </div>
 
 <script>
