@@ -13,55 +13,55 @@
 :root{
   --paper:#FAF9F5; --paper-2:#F1EFE6; --paper-3:#E7E4D8;
   --sumi:#16150F; --sumi-2:#4A473C; --sumi-3:#807B6C;
-  --shu:#C8302A; --shu-wash:rgba(200,48,42,.09);
-  --grid:#7A9A7E; --grid-line:rgba(122,154,126,.42); --ai:#26456E;
+  --shu:#C8302A; --shu-wash:rgba(200,48,42,.09); --hanada:#1A5A8A; --hanada-wash:rgba(26,90,138,.10);
+  --grid:#7A9A7E; --grid-line:rgba(122,154,126,.42); --ai:#5B6B7A;
   --wakatake:#3F7D57; --yamabuki:#9A6B12;
   --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
   --overlay:rgba(250,249,245,.93);
   --tint-1:rgba(22,21,15,.03); --tint-2:rgba(22,21,15,.06); --tint-3:rgba(22,21,15,.10);
   --belt-white:#9A958A; --belt-yellow:#B8860B; --belt-green:#3F7D57;
-  --belt-blue:#26456E; --belt-brown:#7A5230; --belt-black:#16150F;
+  --belt-blue:#5B6B7A; --belt-brown:#7A5230; --belt-black:#16150F;
   --belt-master:#C8302A;
 }
 @media (prefers-color-scheme:dark){
   :root{
     --paper:#14130F; --paper-2:#1C1A15; --paper-3:#26231C;
     --sumi:#EDE9DA; --sumi-2:#B3AD9B; --sumi-3:#807A6B;
-    --shu:#E8574A; --shu-wash:rgba(232,87,74,.14);
-    --grid:#7FA285; --grid-line:rgba(127,162,133,.32); --ai:#8FB0D6;
+    --shu:#E8574A; --shu-wash:rgba(232,87,74,.14); --hanada:#6FA8D6; --hanada-wash:rgba(111,168,214,.15);
+    --grid:#7FA285; --grid-line:rgba(127,162,133,.32); --ai:#93A3B2;
     --wakatake:#79B894; --yamabuki:#DCAE4E;
     --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
   --overlay:rgba(20,19,15,.93);
   --tint-1:rgba(237,233,218,.04); --tint-2:rgba(237,233,218,.07); --tint-3:rgba(237,233,218,.12);
   --belt-white:#EDE9DA; --belt-yellow:#DCAE4E; --belt-green:#79B894;
-  --belt-blue:#8FB0D6; --belt-brown:#B08050; --belt-black:#6B6558;
+  --belt-blue:#93A3B2; --belt-brown:#B08050; --belt-black:#6B6558;
   --belt-master:#E8574A;
   }
 }
 :root[data-theme="dark"]{
   --paper:#14130F; --paper-2:#1C1A15; --paper-3:#26231C;
   --sumi:#EDE9DA; --sumi-2:#B3AD9B; --sumi-3:#807A6B;
-  --shu:#E8574A; --shu-wash:rgba(232,87,74,.14);
-  --grid:#7FA285; --grid-line:rgba(127,162,133,.32); --ai:#8FB0D6;
+  --shu:#E8574A; --shu-wash:rgba(232,87,74,.14); --hanada:#6FA8D6; --hanada-wash:rgba(111,168,214,.15);
+  --grid:#7FA285; --grid-line:rgba(127,162,133,.32); --ai:#93A3B2;
   --wakatake:#79B894; --yamabuki:#DCAE4E;
   --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
   --overlay:rgba(20,19,15,.93);
   --tint-1:rgba(237,233,218,.04); --tint-2:rgba(237,233,218,.07); --tint-3:rgba(237,233,218,.12);
   --belt-white:#EDE9DA; --belt-yellow:#DCAE4E; --belt-green:#79B894;
-  --belt-blue:#8FB0D6; --belt-brown:#B08050; --belt-black:#6B6558;
+  --belt-blue:#93A3B2; --belt-brown:#B08050; --belt-black:#6B6558;
   --belt-master:#E8574A;
 }
 :root[data-theme="light"]{
   --paper:#FAF9F5; --paper-2:#F1EFE6; --paper-3:#E7E4D8;
   --sumi:#16150F; --sumi-2:#4A473C; --sumi-3:#807B6C;
-  --shu:#C8302A; --shu-wash:rgba(200,48,42,.09);
-  --grid:#7A9A7E; --grid-line:rgba(122,154,126,.42); --ai:#26456E;
+  --shu:#C8302A; --shu-wash:rgba(200,48,42,.09); --hanada:#1A5A8A; --hanada-wash:rgba(26,90,138,.10);
+  --grid:#7A9A7E; --grid-line:rgba(122,154,126,.42); --ai:#5B6B7A;
   --wakatake:#3F7D57; --yamabuki:#9A6B12;
   --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
   --overlay:rgba(250,249,245,.93);
   --tint-1:rgba(22,21,15,.03); --tint-2:rgba(22,21,15,.06); --tint-3:rgba(22,21,15,.10);
   --belt-white:#9A958A; --belt-yellow:#B8860B; --belt-green:#3F7D57;
-  --belt-blue:#26456E; --belt-brown:#7A5230; --belt-black:#16150F;
+  --belt-blue:#5B6B7A; --belt-brown:#7A5230; --belt-black:#16150F;
   --belt-master:#C8302A;
 }
 :root{
@@ -78,7 +78,7 @@
   --line:var(--rule);
   --text:var(--sumi);
   --dim:var(--sumi-3);
-  --orange:var(--shu);
+  --orange:var(--hanada);
   --teal:var(--ai);
   --gold:var(--yamabuki);
   --red:var(--shu);
@@ -159,7 +159,7 @@ body.blaze #combo{
   display:none;font-variant-numeric:tabular-nums;
 }
 .chip.show{display:block}
-#chipSlow{color:var(--teal);border-color:rgba(38,69,110,0.4)}
+#chipSlow{color:var(--teal);border-color:rgba(91,107,122,0.4)}
 #chipShield{color:var(--gold);border-color:rgba(154,107,18,0.4)}
 
 /* ---------- FIELD ---------- */
@@ -174,7 +174,7 @@ body.slowmo #field{background:var(--paper-2)}
   transition:color .2s;
 }
 .kanji.target{
-  color:var(--shu);
+  color:var(--hanada);
 }
 .kanji.target::after{
   content:"";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);
@@ -343,7 +343,7 @@ body.slowmo #field{background:var(--paper-2)}
   font-family:var(--mincho);font-size:14px;letter-spacing:.06em;text-transform:none;
 }
 .homelink:hover,.homelink:focus-visible{color:var(--sumi);border-color:var(--sumi)}
-.homelink:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+.homelink:focus-visible{outline:2px solid var(--hanada);outline-offset:2px}
 .stats-row{
   display:flex;gap:22px;justify-content:center;margin-top:26px;flex-wrap:wrap;
 }
@@ -373,7 +373,7 @@ body.slowmo #field{background:var(--paper-2)}
   display:inline-block;font-family:var(--gothic);
   font-size:11px;font-weight:800;letter-spacing:2px;
   padding:3px 10px;border-radius:2px;
-  background:rgba(38,69,110,0.14);border:1px solid rgba(38,69,110,0.4);
+  background:rgba(91,107,122,0.14);border:1px solid rgba(91,107,122,0.4);
   color:var(--teal);margin-left:8px;vertical-align:middle;
 }
 
@@ -479,7 +479,7 @@ body.slowmo #field{background:var(--paper-2)}
 }
 .rev .rk{
   font-family:var(--gothic);font-weight:600;
-  font-size:22px;color:var(--orange);
+  font-size:22px;color:var(--shu);
   min-width:64px;flex-shrink:0;line-height:1.1;
   
 }
@@ -493,12 +493,12 @@ body.slowmo #field{background:var(--paper-2)}
 .rev.tts:active{background:var(--surface2);border-color:var(--teal)}
 .rev-spk{
   flex-shrink:0;width:34px;height:34px;border-radius:50%;
-  background:rgba(38,69,110,0.12);border:1px solid rgba(38,69,110,0.35);
+  background:rgba(91,107,122,0.12);border:1px solid rgba(91,107,122,0.35);
   color:var(--teal);font-size:15px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   transition:transform .1s, background .12s;
 }
-.rev-spk:active{transform:scale(.9);background:rgba(38,69,110,0.22)}
+.rev-spk:active{transform:scale(.9);background:rgba(91,107,122,0.22)}
 .rev-spk.play{animation:spkPulse .55s ease}
 @keyframes spkPulse{
   0%{}
@@ -567,7 +567,7 @@ body.slowmo #field{background:var(--paper-2)}
       <button class="mode-pill" data-level="n4"><span class="jp">四級</span>N4</button>
     </div>
     <div class="howto" id="startHow">
-      Kanji turun dari atas. Tap <b>arti</b> dari kanji yang ditandai <span class="hl">&#9660; oranye</span> (paling deket garis merah).<br>
+      Kanji turun dari atas. Tap <b>arti</b> dari kanji yang ditandai <span class="hl">&#9660; biru</span> (paling deket garis bawah).<br>
       Salah atau kelewatan = <b>-1 nyawa</b>.<br>
       Jawab cepet = poin gede. Jaga <b>combo</b>-mu!
     </div>
@@ -1523,7 +1523,7 @@ const MODES = {
   meaning: {
     id:'meaning', label:'MEANING', jp:'意味',
     sub:'Meaning Rain — tap arti sebelum jatuh',
-    howto:'Kanji turun dari atas. Tap <b>arti (Indonesia)</b> dari kanji yang ditandai <span class="hl">▼ oranye</span>.<br>Salah atau kelewatan = <b>-1 nyawa</b>.<br>Jawab cepet = poin gede. Jaga <b>combo</b>-mu!',
+    howto:'Kanji turun dari atas. Tap <b>arti (Indonesia)</b> dari kanji yang ditandai <span class="hl">▼ biru</span>.<br>Salah atau kelewatan = <b>-1 nyawa</b>.<br>Jawab cepet = poin gede. Jaga <b>combo</b>-mu!',
     prompt:w => w.k,
     answer:w => disp(w.m),
     promptCls:'',
@@ -1533,7 +1533,7 @@ const MODES = {
   reading: {
     id:'reading', label:'READING', jp:'読み',
     sub:'Reading Rain — tap bacaan hiragana',
-    howto:'Kanji turun dari atas. Tap <b>bacaan hiragana</b> dari kanji yang ditandai <span class="hl">▼ oranye</span>.<br>Salah atau kelewatan = <b>-1 nyawa</b>.<br>Latihan buat Reading & Listening N4.',
+    howto:'Kanji turun dari atas. Tap <b>bacaan hiragana</b> dari kanji yang ditandai <span class="hl">▼ biru</span>.<br>Salah atau kelewatan = <b>-1 nyawa</b>.<br>Latihan buat Reading & Listening N4.',
     prompt:w => w.k,
     answer:w => w.r,
     promptCls:'',
@@ -1543,7 +1543,7 @@ const MODES = {
   reverse: {
     id:'reverse', label:'REVERSE', jp:'逆',
     sub:'Reverse Rain — tap kanji dari arti',
-    howto:'<b>Arti Indonesia</b> turun dari atas. Tap <b>kanji</b>-nya yang ditandai <span class="hl">▼ oranye</span>.<br>Salah atau kelewatan = <b>-1 nyawa</b>.<br>Bagus buat active recall &mdash; paling susah!',
+    howto:'<b>Arti Indonesia</b> turun dari atas. Tap <b>kanji</b>-nya yang ditandai <span class="hl">▼ biru</span>.<br>Salah atau kelewatan = <b>-1 nyawa</b>.<br>Bagus buat active recall &mdash; paling susah!',
     prompt:w => disp(w.m),
     answer:w => w.k,
     promptCls:'mode-reverse',

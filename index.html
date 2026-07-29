@@ -14,9 +14,9 @@
 :root{
   --paper:#FAF9F5; --paper-2:#F1EFE6; --paper-3:#E7E4D8;
   --sumi:#16150F; --sumi-2:#4A473C; --sumi-3:#807B6C;
-  --shu:#C8302A; --shu-wash:rgba(200,48,42,.09);
+  --shu:#C8302A; --shu-wash:rgba(200,48,42,.09); --hanada:#1A5A8A; --hanada-wash:rgba(26,90,138,.10);
   --grid:#7A9A7E; --grid-line:rgba(122,154,126,.42);
-  --ai:#26456E;
+  --ai:#5B6B7A;
   --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
   --overlay:rgba(250,249,245,.93);
   --tint-1:rgba(22,21,15,.03); --tint-2:rgba(22,21,15,.06); --tint-3:rgba(22,21,15,.10);
@@ -25,9 +25,9 @@
   :root{
     --paper:#14130F; --paper-2:#1C1A15; --paper-3:#26231C;
     --sumi:#EDE9DA; --sumi-2:#B3AD9B; --sumi-3:#807A6B;
-    --shu:#E8574A; --shu-wash:rgba(232,87,74,.14);
+    --shu:#E8574A; --shu-wash:rgba(232,87,74,.14); --hanada:#6FA8D6; --hanada-wash:rgba(111,168,214,.15);
     --grid:#7FA285; --grid-line:rgba(127,162,133,.32);
-    --ai:#8FB0D6;
+    --ai:#93A3B2;
     --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
   --overlay:rgba(20,19,15,.93);
   --tint-1:rgba(237,233,218,.04); --tint-2:rgba(237,233,218,.07); --tint-3:rgba(237,233,218,.12);
@@ -36,9 +36,9 @@
 :root[data-theme="dark"]{
   --paper:#14130F; --paper-2:#1C1A15; --paper-3:#26231C;
   --sumi:#EDE9DA; --sumi-2:#B3AD9B; --sumi-3:#807A6B;
-  --shu:#E8574A; --shu-wash:rgba(232,87,74,.14);
+  --shu:#E8574A; --shu-wash:rgba(232,87,74,.14); --hanada:#6FA8D6; --hanada-wash:rgba(111,168,214,.15);
   --grid:#7FA285; --grid-line:rgba(127,162,133,.32);
-  --ai:#8FB0D6;
+  --ai:#93A3B2;
   --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
   --overlay:rgba(20,19,15,.93);
   --tint-1:rgba(237,233,218,.04); --tint-2:rgba(237,233,218,.07); --tint-3:rgba(237,233,218,.12);
@@ -46,9 +46,9 @@
 :root[data-theme="light"]{
   --paper:#FAF9F5; --paper-2:#F1EFE6; --paper-3:#E7E4D8;
   --sumi:#16150F; --sumi-2:#4A473C; --sumi-3:#807B6C;
-  --shu:#C8302A; --shu-wash:rgba(200,48,42,.09);
+  --shu:#C8302A; --shu-wash:rgba(200,48,42,.09); --hanada:#1A5A8A; --hanada-wash:rgba(26,90,138,.10);
   --grid:#7A9A7E; --grid-line:rgba(122,154,126,.42);
-  --ai:#26456E;
+  --ai:#5B6B7A;
   --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
   --overlay:rgba(250,249,245,.93);
   --tint-1:rgba(22,21,15,.03); --tint-2:rgba(22,21,15,.06); --tint-3:rgba(22,21,15,.10);
@@ -80,7 +80,7 @@ body{padding:0 clamp(1.1rem,5vw,2rem) 3rem;display:flex;flex-direction:column}
 .theme-t{align-self:center;flex:none;width:40px;height:40px;border-radius:2px;
   border:1px solid var(--rule);background:transparent;color:var(--sumi-2);
   font-family:var(--mincho);font-size:1.05rem;cursor:pointer;line-height:1}
-.theme-t:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+.theme-t:focus-visible{outline:2px solid var(--hanada);outline-offset:2px}
 
 .intro{color:var(--sumi-2);font-size:.9375rem;line-height:1.6;margin:1.1rem 0 0;max-width:44ch}
 
@@ -90,13 +90,13 @@ body{padding:0 clamp(1.1rem,5vw,2rem) 3rem;display:flex;flex-direction:column}
 a.card{display:block;text-decoration:none;color:inherit;background:var(--paper);
   padding:1.25rem .25rem;position:relative;transition:background .12s}
 a.card:hover,a.card:focus-visible{background:var(--paper-2);outline:none}
-a.card:focus-visible{box-shadow:inset 3px 0 0 var(--shu)}
+a.card:focus-visible{box-shadow:inset 3px 0 0 var(--hanada)}
 .card .jp{font-family:var(--mincho);font-weight:700;color:var(--sumi);line-height:1.2}
 .card h2{font-family:var(--latin);font-size:.9375rem;font-weight:700;margin:.3rem 0 .25rem;
   display:flex;align-items:center;gap:.5rem}
 .card p{font-size:.8125rem;color:var(--sumi-2);margin:0;line-height:1.55;max-width:46ch}
 .card .lv{font-family:var(--data);font-size:.625rem;letter-spacing:.14em;
-  color:var(--shu);border:1px solid var(--shu);border-radius:2px;padding:.05rem .3rem}
+  color:var(--hanada);border:1px solid var(--hanada);border-radius:2px;padding:.05rem .3rem}
 
 /* Hero: the daily driver gets the weight. */
 a.hero .jp{font-size:2.1rem;letter-spacing:.04em}

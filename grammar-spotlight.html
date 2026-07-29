@@ -13,8 +13,8 @@
   :root{
     --paper:#FAF9F5; --paper-2:#F1EFE6; --paper-3:#E7E4D8;
     --sumi:#16150F; --sumi-2:#4A473C; --sumi-3:#807B6C;
-    --shu:#C8302A; --shu-wash:rgba(200,48,42,.09);
-    --grid:#7A9A7E; --ai:#26456E;
+    --shu:#C8302A; --shu-wash:rgba(200,48,42,.09); --hanada:#1A5A8A; --hanada-wash:rgba(26,90,138,.10);
+    --grid:#7A9A7E; --ai:#5B6B7A;
     --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
   --overlay:rgba(250,249,245,.93);
   --tint-1:rgba(22,21,15,.03); --tint-2:rgba(22,21,15,.06); --tint-3:rgba(22,21,15,.10);
@@ -23,8 +23,8 @@
     :root{
       --paper:#14130F; --paper-2:#1C1A15; --paper-3:#26231C;
       --sumi:#EDE9DA; --sumi-2:#B3AD9B; --sumi-3:#807A6B;
-      --shu:#E8574A; --shu-wash:rgba(232,87,74,.14);
-      --grid:#7FA285; --ai:#8FB0D6;
+      --shu:#E8574A; --shu-wash:rgba(232,87,74,.14); --hanada:#6FA8D6; --hanada-wash:rgba(111,168,214,.15);
+      --grid:#7FA285; --ai:#93A3B2;
       --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
   --overlay:rgba(20,19,15,.93);
   --tint-1:rgba(237,233,218,.04); --tint-2:rgba(237,233,218,.07); --tint-3:rgba(237,233,218,.12);
@@ -33,8 +33,8 @@
   :root[data-theme="dark"]{
     --paper:#14130F; --paper-2:#1C1A15; --paper-3:#26231C;
     --sumi:#EDE9DA; --sumi-2:#B3AD9B; --sumi-3:#807A6B;
-    --shu:#E8574A; --shu-wash:rgba(232,87,74,.14);
-    --grid:#7FA285; --ai:#8FB0D6;
+    --shu:#E8574A; --shu-wash:rgba(232,87,74,.14); --hanada:#6FA8D6; --hanada-wash:rgba(111,168,214,.15);
+    --grid:#7FA285; --ai:#93A3B2;
     --rule:rgba(237,233,218,.18); --rule-soft:rgba(237,233,218,.09);
   --overlay:rgba(20,19,15,.93);
   --tint-1:rgba(237,233,218,.04); --tint-2:rgba(237,233,218,.07); --tint-3:rgba(237,233,218,.12);
@@ -42,8 +42,8 @@
   :root[data-theme="light"]{
     --paper:#FAF9F5; --paper-2:#F1EFE6; --paper-3:#E7E4D8;
     --sumi:#16150F; --sumi-2:#4A473C; --sumi-3:#807B6C;
-    --shu:#C8302A; --shu-wash:rgba(200,48,42,.09);
-    --grid:#7A9A7E; --ai:#26456E;
+    --shu:#C8302A; --shu-wash:rgba(200,48,42,.09); --hanada:#1A5A8A; --hanada-wash:rgba(26,90,138,.10);
+    --grid:#7A9A7E; --ai:#5B6B7A;
     --rule:rgba(22,21,15,.16); --rule-soft:rgba(22,21,15,.08);
   --overlay:rgba(250,249,245,.93);
   --tint-1:rgba(22,21,15,.03); --tint-2:rgba(22,21,15,.06); --tint-3:rgba(22,21,15,.10);
@@ -85,7 +85,7 @@
   .theme-t{align-self:center;flex:none;width:36px;height:36px;border-radius:2px;
     border:1px solid var(--rule);background:transparent;color:var(--sumi-2);
     font-family:var(--mincho);font-size:.95rem;cursor:pointer;line-height:1}
-  .theme-t:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+  .theme-t:focus-visible{outline:2px solid var(--hanada);outline-offset:2px}
   .sub{font-family:var(--data);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;
     color:var(--sumi-3);margin-top:.75rem}
   .sub b{color:var(--sumi);font-weight:400}
@@ -96,7 +96,7 @@
     font-family:var(--data);font-weight:400;font-size:.625rem;letter-spacing:.1em;
     text-transform:uppercase;padding:.4rem .7rem;cursor:pointer;transition:.12s}
   .seg button.on{background:var(--sumi);color:var(--paper)}
-  .seg button:focus-visible{outline:2px solid var(--shu);outline-offset:-2px}
+  .seg button:focus-visible{outline:2px solid var(--hanada);outline-offset:-2px}
 
   /* ================= PATTERN ROWS ================= */
   .card{border-bottom:1px solid var(--rule);transition:background .12s}
@@ -111,7 +111,7 @@
     font-variant-numeric:tabular-nums}
   .cnt .x{font-size:.625rem;color:var(--sumi-3)}
   .bar{height:3px;background:var(--paper-3);margin:0 .9rem .85rem;overflow:hidden}
-  .bar i{display:block;height:100%;background:var(--shu)}
+  .bar i{display:block;height:100%;background:var(--sumi-3)}
   .lowtag{display:inline-block;font-family:var(--data);font-size:.5625rem;color:var(--sumi-3);
     border:1px solid var(--rule);border-radius:2px;padding:0 .3rem;margin-left:.4rem;
     vertical-align:middle;letter-spacing:.06em}
@@ -122,8 +122,8 @@
   .ex{padding:.9rem 0;border-top:1px solid var(--rule-soft);display:flex;gap:.75rem;align-items:flex-start}
   .ex .body{flex:1;min-width:0}
   .ex .jp{font-family:var(--mincho);font-size:1.0625rem;line-height:2.05}
-  .ex .jp mark{background:var(--shu-wash);color:var(--shu);font-weight:700;
-    border-bottom:2px solid var(--shu);padding-bottom:1px}
+  .ex .jp mark{background:var(--hanada-wash);color:var(--hanada);font-weight:700;
+    border-bottom:2px solid var(--hanada);padding-bottom:1px}
   .ex .jp ruby rt{font-size:.48em;color:var(--grid);font-weight:400;transition:opacity .15s}
   body.nofuri .ex .jp rt{opacity:0}
   .idbox{margin-top:.4rem}
@@ -134,8 +134,8 @@
   .idbox summary::-webkit-details-marker{display:none}
   .idbox summary::marker{content:""}
   .idbox summary::before{content:"意味"}
-  .idbox summary:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
-  .idbox[open] summary{border-color:var(--shu);color:var(--shu)}
+  .idbox summary:focus-visible{outline:2px solid var(--hanada);outline-offset:2px}
+  .idbox[open] summary{border-color:var(--hanada);color:var(--hanada)}
   .ex .id{font-size:.8125rem;color:var(--sumi-2);margin-top:.5rem;line-height:1.5}
   .src{font-family:var(--data);font-size:.5625rem;color:var(--sumi-3);
     white-space:nowrap;flex-shrink:0;margin-top:.5rem;letter-spacing:.06em}
