@@ -308,6 +308,8 @@ body.slowmo #field{background:var(--paper-2)}
   text-align:center;padding:28px;gap:0;
   overflow-y:auto;-webkit-overflow-scrolling:touch;
 }
+/* Start screen is the first view — no game behind to hint at, so keep it opaque. */
+#startOverlay{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
 .overlay.hidden{display:none}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:5px;color:var(--teal);margin-bottom:10px}
 .title-jp{
@@ -345,8 +347,10 @@ body.slowmo #field{background:var(--paper-2)}
 .homelink:hover,.homelink:focus-visible{color:var(--sumi);border-color:var(--sumi)}
 .homelink:focus-visible{outline:2px solid var(--hanada);outline-offset:2px}
 .stats-row{
-  display:flex;gap:22px;justify-content:center;margin-top:26px;flex-wrap:wrap;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin-top:26px;width:100%;max-width:360px;
 }
+.stat{text-align:center;min-width:0}
 .stat .num{font-weight:800;font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}
 .stat .lbl{font-size:10px;font-weight:600;letter-spacing:1.5px;color:var(--dim);margin-top:2px}
 .mini-toggle{
